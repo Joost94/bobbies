@@ -4,11 +4,11 @@ const held=new Set(), pointers=new Map();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const backTo={games:'cover',heroes:'games',guide:'heroes',run:'rest',rest:'resume',end:'heroes'};
 const isField=s=>['run','rest','end'].includes(s);
-const titles=['Ballonpret','Bellenpret'];
+const titles=['Ballonpret','Bellenpret','Red de eenhoorn'];
 const games=[
   {start:startRun,resize:resizeGame,draw,update:(dt,inputs)=>step(dt,inputs[0].axis),
    result:()=>({points:run.meters+5*run.stars,detail:run.meters.toLocaleString('nl-NL')+' m',stars:run.stars})},
-  Bubbles
+  Bubbles,Rescue
 ];
 let mode=0,playerCount=1,boardFrom='games',second=1,pickingSecond=false;
 const taps=new Set();
@@ -47,6 +47,10 @@ function guide(){
     how=touch?'Loop met de pijltjes. Houd de ster vast om te schieten.':playerCount===2?
       '1  ·  A en D + W of spatie\n2  ·  ← en → + ↑ of Enter':'Loop met ← en →. Houd de spatiebalk vast om te schieten.';
     tip='Pak de regenboog voor een schild, trage bellen of twee stralen.';
+  }else{
+    what='Volg de sterren en red de eenhoorn!';
+    how=touch?'Loop met de pijltjes. Houd de roze knop vast om hoger te springen.':'Loop met ← en →. Houd de spatiebalk vast voor een hoge sprong.';
+    tip='Spring op de paarse wolkjes. Bij een vlag kun je verder als je valt.';
   }
   $('auto').textContent=what;$('steer').textContent=how;$('lesson').textContent=tip;demo(0);
 }
