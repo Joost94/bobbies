@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4fbaff">
+<title>De avonturen van Arwen &amp; River</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffcb18' stroke='%23e9800e' stroke-width='3' d='M32 3L41 22L62 25L47 40L51 61L32 51L13 61L17 40L2 25L23 22Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="redHeart" x2="0" y2="1"><stop stop-color="#ff88aa"/><stop offset=".48" stop-color="#ff285d"/><stop offset="1" stop-color="#da0051"/></linearGradient>
+<linearGradient id="shieldGold" x2="0" y2="1"><stop stop-color="#fff570"/><stop offset=".48" stop-color="#ffbb08"/><stop offset="1" stop-color="#f07a00"/></linearGradient>
+<symbol id="heart" viewBox="0 0 52 50">
+ <path d="M26 44C21 40 4 28 4 17C4 3 19 1 26 12C33 1 48 3 48 17C48 28 31 40 26 44Z" fill="var(--heart-fill,url(#redHeart))" stroke="white" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M11 17Q12 11 18 11" fill="none" stroke="#fff9ee" stroke-width="4" stroke-linecap="round"/>
+</symbol>
+<symbol id="shield" viewBox="0 0 54 56">
+ <path d="M27 3Q36 9 50 10C50 33 46 43 27 53C8 43 4 33 4 10Q18 9 27 3Z" fill="url(#shieldGold)" stroke="white" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M27 10Q36 15 43 15Q43 37 27 45Q11 37 11 15Q18 15 27 10Z" fill="#227bf2" stroke="#ce6704" stroke-width="1.5"/>
+ <path d="M27 10V45Q11 37 11 15Q18 15 27 10Z" fill="#59cfff"/>
+ <path d="M27 16L30 23L38 24L32 29L34 36L27 32L20 36L22 29L16 24L24 23Z" fill="white"/>
+</symbol>
+<symbol id="play" viewBox="0 0 48 48"><path d="M12 8Q12 3 17 6L41 21Q45 24 41 27L17 42Q12 45 12 40Z"/></symbol>
+<symbol id="sound" viewBox="0 0 48 48"><path d="M4 19Q4 17 7 17H13L24 8Q27 6 27 10V38Q27 42 24 40L13 31H7Q4 31 4 29Z"/><path d="M33 16Q40 24 33 32M39 10Q51 24 39 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="mute" viewBox="0 0 48 48"><path d="M4 19Q4 17 7 17H13L24 8Q27 6 27 10V38Q27 42 24 40L13 31H7Q4 31 4 29Z"/><path d="M33 18L44 30M44 18L33 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="expand" viewBox="0 0 48 48"><path d="M8 19V8H19M29 8H40V19M8 29V40H19M29 40H40V29" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="shrink" viewBox="0 0 48 48"><path d="M8 18H18V8M30 8V18H40M8 30H18V40M30 40V30H40" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="home" viewBox="0 0 48 48"><path d="M3 22L22 5Q24 3 26 5L45 22Q47 25 43 25H40V40Q40 43 37 43H29V30H19V43H11Q8 43 8 40V25H5Q1 25 3 22Z"/></symbol>
+<symbol id="back" viewBox="0 0 48 48"><path d="M4 22L20 7Q23 5 23 9V17C38 17 45 26 44 39Q44 43 41 40Q35 30 23 31V39Q23 42 20 40L4 26Q2 24 4 22"/></symbol>
+<symbol id="pause" viewBox="0 0 48 48"><rect x="10" y="7" width="11" height="34" rx="4"/><rect x="27" y="7" width="11" height="34" rx="4"/></symbol>
+<symbol id="lock" viewBox="0 0 48 48"><rect x="7" y="19" width="34" height="25" rx="6"/><path fill="none" stroke="currentColor" stroke-width="6" d="M14 24V15a10 10 0 1 1 20 0V24"/></symbol>
+<symbol id="left" viewBox="0 0 48 48"><path d="M5 22L21 6Q24 4 24 8V17H40Q44 17 44 21V27Q44 31 40 31H24V40Q24 44 21 42L5 26Q3 24 5 22Z"/></symbol>
+<symbol id="again" viewBox="0 0 48 48"><path d="M8 19A17 17 0 1 1 10 34" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="6"/><path d="M3 6V24H21Z"/></symbol>
+</defs>
+</svg>
+<main id="app" data-screen="cover">
+<div class="landscape"></div>
+<canvas id="world" aria-label="Ballonpret" hidden></canvas>
+<div id="magic" aria-hidden="true"></div>
+<section id="cover" class="screen" aria-label="Titel">
+ <img id="scene" src="assets/cover.webp" alt="Arwen, River en Bobbie rennen door de bloementuin." fetchpriority="high">
+ <div class="brand">
+  <h1><img id="logo" src="assets/logo.webp" alt="De avonturen van Arwen &amp; River" fetchpriority="high"></h1>
+  <div id="loader" role="status" aria-label="Het spel wordt geladen"><i></i><i></i><i></i></div>
+  <button class="main" id="start" data-go="games" hidden><svg><use href="#play"/></svg>Spelen</button>
+ </div>
+</section>
+<section class="screen choose" id="games" hidden>
+ <h2>Kies een spel</h2>
+ <div class="tiles">
+  <button class="game live" data-go="heroes"><canvas width="500" height="452" id="thumb0"></canvas><span class="caption"><svg><use href="#play"/></svg>Ballonpret</span></button>
+  <div class="game soon"><canvas width="500" height="452" id="thumb1"></canvas><span class="caption">Bellenpret</span><small><svg><use href="#lock"/></svg>Binnenkort</small></div>
+  <div class="game soon"><canvas width="500" height="452" id="thumb2"></canvas><span class="caption">Red de eenhoorn</span><small><svg><use href="#lock"/></svg>Binnenkort</small></div>
+ </div>
+</section>
+<section class="screen choose" id="heroes" hidden>
+ <h2>Wie springt er mee?</h2>
+ <div class="tiles">
+  <button class="hero arwen" data-hero="0"><canvas width="480" height="604"></canvas><span class="caption">Arwen</span></button>
+  <button class="hero river" data-hero="1"><canvas width="480" height="604"></canvas><span class="caption">River</span></button>
+  <button class="hero bobbie" data-hero="2"><canvas width="480" height="604"></canvas><span class="caption">Bobbie</span></button>
+ </div>
+</section>
+<section class="screen" id="guide" hidden>
+ <div class="paper guide">
+  <canvas id="demo" width="400" height="540"></canvas>
+  <div class="story">
+   <h2>Zo speel je!</h2>
+   <p id="auto"></p>
+   <div class="keys"><div><kbd><svg><use href="#left"/></svg></kbd>Links</div><div><kbd><svg class="flip"><use href="#left"/></svg></kbd>Rechts</div></div>
+   <p id="steer">Stuur met de pijltjestoetsen.</p>
+   <p>Pak de sterren! Vanaf de maan<br>kost een val één hartje.</p>
+   <button class="main" data-go="run"><svg><use href="#play"/></svg>Start!</button>
+  </div>
+ </div>
+</section>
+<section class="screen" id="run" hidden>
+ <div id="hud" role="img" aria-label="Vijf hartjes">
+  <span id="guard"><svg><use href="#shield"/></svg></span>
+  <div id="hearts"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></div>
+ </div>
+ <div class="touch"><button aria-label="Links" data-dir="-1" class="round"><svg><use href="#left"/></svg></button><button aria-label="Rechts" data-dir="1" class="round"><svg class="flip"><use href="#left"/></svg></button></div>
+</section>
+<section class="screen shade" id="rest" hidden>
+ <div class="paper result"><h2>Pauze</h2>
+  <button class="main" data-go="resume"><svg><use href="#play"/></svg>Verder</button>
+  <button class="secondary" data-go="heroes">Ander vriendje</button>
+  <button class="secondary" data-go="games"><svg><use href="#home"/></svg>Spelletjes</button>
+ </div>
+</section>
+<section class="screen shade" id="end" hidden>
+ <div class="paper result"><canvas width="380" height="300" id="prize"></canvas>
+  <h2 id="congrats">Goed gedaan!</h2>
+  <div class="summary"><span>Jouw score<strong id="score"></strong></span><span>Highscore<strong id="best"></strong></span></div>
+  <div class="detail"><span id="height"></span><canvas width="84" height="84" id="gold"></canvas><span id="stars"></span></div>
+  <button class="main" data-go="run"><svg><use href="#again"/></svg>Nog eens</button>
+  <button class="secondary" data-go="heroes">Ander vriendje</button>
+  <button class="secondary" data-go="games"><svg><use href="#home"/></svg>Spelletjes</button>
+ </div>
+</section>
+<button id="return" class="round" aria-label="Terug" title="Terug" hidden><svg><use href="#back"/></svg></button>
+<div id="tools">
+ <button class="round" id="music" aria-label="Geluid uit" title="Geluid uit"><svg><use href="#sound"/></svg></button>
+ <button class="round" id="full" aria-label="Volledig scherm" title="Volledig scherm"><svg><use href="#expand"/></svg></button>
+ <button class="round" id="hold" aria-label="Pauze" title="Pauze" data-go="rest" hidden><svg><use href="#pause"/></svg></button>
+</div>
+</main>
+<script src="music.js"></script>
+<script src="game.js"></script>
+<script src="main.js"></script>
+</body></html>
