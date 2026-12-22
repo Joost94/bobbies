@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#4fbaff">
 <title>De avonturen van Arwen &amp; River</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffcb18' stroke='%23e9800e' stroke-width='3' d='M32 3L41 22L62 25L47 40L51 61L32 51L13 61L17 40L2 25L23 22Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=games2">
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -31,8 +32,10 @@
 <symbol id="home" viewBox="0 0 48 48"><path d="M3 22L22 5Q24 3 26 5L45 22Q47 25 43 25H40V40Q40 43 37 43H29V30H19V43H11Q8 43 8 40V25H5Q1 25 3 22Z"/></symbol>
 <symbol id="back" viewBox="0 0 48 48"><path d="M4 22L20 7Q23 5 23 9V17C38 17 45 26 44 39Q44 43 41 40Q35 30 23 31V39Q23 42 20 40L4 26Q2 24 4 22"/></symbol>
 <symbol id="pause" viewBox="0 0 48 48"><rect x="10" y="7" width="11" height="34" rx="4"/><rect x="27" y="7" width="11" height="34" rx="4"/></symbol>
+<symbol id="shoot" viewBox="0 0 48 48"><path d="M24 3L30 16L45 18L34 29L37 44L24 37L11 44L14 29L3 18L18 16Z" fill="#ffef65" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></symbol>
 <symbol id="lock" viewBox="0 0 48 48"><rect x="7" y="19" width="34" height="25" rx="6"/><path fill="none" stroke="currentColor" stroke-width="6" d="M14 24V15a10 10 0 1 1 20 0V24"/></symbol>
 <symbol id="left" viewBox="0 0 48 48"><path d="M5 22L21 6Q24 4 24 8V17H40Q44 17 44 21V27Q44 31 40 31H24V40Q24 44 21 42L5 26Q3 24 5 22Z"/></symbol>
+<symbol id="cup" viewBox="0 0 48 48"><path d="M12 5H36V10H45C45 22 40 27 33 27Q30 32 27 32V38H35V44H13V38H21V32Q17 31 15 27C8 27 3 21 3 10H12ZM12 14H8Q9 21 14 22ZM36 14L34 22Q39 21 40 14Z" fill-rule="evenodd"/></symbol>
 <symbol id="again" viewBox="0 0 48 48"><path d="M8 19A17 17 0 1 1 10 34" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="6"/><path d="M3 6V24H21Z"/></symbol>
 </defs>
 </svg>
@@ -51,13 +54,24 @@
 <section class="screen choose" id="games" hidden>
  <h2>Kies een spel</h2>
  <div class="tiles">
-  <button class="game live" data-go="heroes"><canvas width="500" height="452" id="thumb0"></canvas><span class="caption"><svg><use href="#play"/></svg>Ballonpret</span></button>
-  <div class="game soon"><canvas width="500" height="452" id="thumb1"></canvas><span class="caption">Bellenpret</span><small><svg><use href="#lock"/></svg>Binnenkort</small></div>
+  <button class="game live" data-game="0"><canvas width="500" height="452" id="thumb0"></canvas><span class="caption"><svg><use href="#play"/></svg>Ballonpret</span></button>
+  <button class="game bubbles" data-game="1"><canvas width="500" height="452" id="thumb1"></canvas><span class="caption"><svg><use href="#play"/></svg>Bellenpret</span></button>
   <div class="game soon"><canvas width="500" height="452" id="thumb2"></canvas><span class="caption">Red de eenhoorn</span><small><svg><use href="#lock"/></svg>Binnenkort</small></div>
+ </div>
+ <button class="secondary cup" data-go="ranking"><svg><use href="#cup"/></svg>Top 10</button>
+</section>
+<section class="screen" id="ranking" hidden>
+ <div class="paper board">
+  <h2>Top 10</h2>
+  <div id="charts" aria-label="Spel kiezen"></div>
+  <ol id="ranks"></ol>
+  <p id="where"></p>
+  <button class="secondary" data-go="back"><svg><use href="#back"/></svg>Terug</button>
  </div>
 </section>
 <section class="screen choose" id="heroes" hidden>
- <h2>Wie springt er mee?</h2>
+ <h2 id="who">Wie springt er mee?</h2>
+ <div id="team" hidden><button data-players="1" aria-pressed="true">1 speler</button><button data-players="2" aria-pressed="false">2 spelers</button></div>
  <div class="tiles">
   <button class="hero arwen" data-hero="0"><canvas width="480" height="604"></canvas><span class="caption">Arwen</span></button>
   <button class="hero river" data-hero="1"><canvas width="480" height="604"></canvas><span class="caption">River</span></button>
@@ -70,9 +84,9 @@
   <div class="story">
    <h2>Zo speel je!</h2>
    <p id="auto"></p>
-   <div class="keys"><div><kbd><svg><use href="#left"/></svg></kbd>Links</div><div><kbd><svg class="flip"><use href="#left"/></svg></kbd>Rechts</div></div>
+   <div class="keys" id="keys"><div><kbd><svg><use href="#left"/></svg></kbd>Links</div><div><kbd><svg class="flip"><use href="#left"/></svg></kbd>Rechts</div></div>
    <p id="steer">Stuur met de pijltjestoetsen.</p>
-   <p>Pak de sterren! Vanaf de maan<br>kost een val één hartje.</p>
+   <p id="lesson">Pak de sterren! Vanaf de maan<br>kost een val één hartje.</p>
    <button class="main" data-go="run"><svg><use href="#play"/></svg>Start!</button>
   </div>
  </div>
@@ -82,7 +96,8 @@
   <span id="guard"><svg><use href="#shield"/></svg></span>
   <div id="hearts"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></div>
  </div>
- <div class="touch"><button aria-label="Links" data-dir="-1" class="round"><svg><use href="#left"/></svg></button><button aria-label="Rechts" data-dir="1" class="round"><svg class="flip"><use href="#left"/></svg></button></div>
+ <div id="status"><span id="level"></span><span id="points"></span></div>
+ <div id="controls" class="touch"></div>
 </section>
 <section class="screen shade" id="rest" hidden>
  <div class="paper result"><h2>Pauze</h2>
@@ -92,14 +107,23 @@
  </div>
 </section>
 <section class="screen shade" id="end" hidden>
- <div class="paper result"><canvas width="380" height="300" id="prize"></canvas>
+ <div class="paper finish">
+ <div class="result"><canvas width="380" height="300" id="prize"></canvas>
   <h2 id="congrats">Goed gedaan!</h2>
   <div class="summary"><span>Jouw score<strong id="score"></strong></span><span>Highscore<strong id="best"></strong></span></div>
   <div class="detail"><span id="height"></span><canvas width="84" height="84" id="gold"></canvas><span id="stars"></span></div>
+  <form id="names" autocomplete="off">
+    <label for="name1" id="nameLabel">Naam (mag ook leeg)</label>
+    <div><input id="name1" placeholder="Jouw naam" maxlength="16" spellcheck="false"><input id="name2" placeholder="Speler 2" aria-label="Naam speler 2" maxlength="16" spellcheck="false" hidden><button type="submit" class="secondary" aria-label="Naam bewaren">OK</button></div>
+  </form>
+  <p id="saved" role="status"></p>
+ </div>
+ <div class="result actions">
   <button class="main" data-go="run"><svg><use href="#again"/></svg>Nog eens</button>
+  <button class="secondary" data-go="ranking"><svg><use href="#cup"/></svg>Top 10</button>
   <button class="secondary" data-go="heroes">Ander vriendje</button>
   <button class="secondary" data-go="games"><svg><use href="#home"/></svg>Spelletjes</button>
- </div>
+ </div></div>
 </section>
 <button id="return" class="round" aria-label="Terug" title="Terug" hidden><svg><use href="#back"/></svg></button>
 <div id="tools">
@@ -108,7 +132,10 @@
  <button class="round" id="hold" aria-label="Pauze" title="Pauze" data-go="rest" hidden><svg><use href="#pause"/></svg></button>
 </div>
 </main>
-<script src="music.js"></script>
-<script src="game.js"></script>
-<script src="main.js"></script>
+<script src="music.js?v=games2"></script>
+<script src="game.js?v=games2"></script>
+<script src="arcade.js?v=games2"></script>
+<script src="bubbles.js?v=games2"></script>
+<script src="scores.js?v=games2"></script>
+<script src="main.js?v=games2"></script>
 </body></html>

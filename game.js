@@ -96,22 +96,13 @@ function thumbnails(){
     }else if(i===1){
       sprite(c,'bobbie',248,275,349);
       for(const [x,y,r] of [[116,169,66],[290,121,34],[430,312,51],[54,361,30],[394,94,22],[230,245,21]]){
-        let g=c.createRadialGradient(x,y,r*.45,x,y,r);
-        g.addColorStop(0,'#dffaff44');g.addColorStop(.83,'#ffd7fd88');g.addColorStop(.96,'#84ffeedd');g.addColorStop(1,'#fff');
-        c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();
-        c.beginPath();c.arc(x,y,r*.8,3.8,4.6);c.strokeStyle='white';c.lineWidth=r*.11;c.lineCap='round';c.stroke();
+        Bubbles.orb(c,x,y,r,Math.floor(x)%3);
       }
     }else{
       rainbow(c,259,384,356,.55);sprite(c,'unicorn',248,260,413);
     }
     for(const [x,y] of [[49,113],[394,204],[144,359],[457,99],[439,382]])sparkle(c,x,y,20);
   }
-  document.querySelectorAll('.hero canvas').forEach((el,i)=>{
-    const c=el.getContext('2d');
-    for(const [x,y] of [[64,180],[386,358],[133,93],[87,442],[387,207]])sparkle(c,x,y,26,'#fffcdd');
-    sprite(c,'cloud',240,548,455);
-    hero(c,i,221,519,[2.27,2.4,2.69][i],0);
-  });
   sprite($('gold').getContext('2d'),'star',42,42,82);
   sprite($('prize').getContext('2d'),'unicorn',190,150,352);
 }
@@ -133,7 +124,7 @@ function startRun(){
   resizeGame();
   run={x:0,y:0,vx:0,vy:RISE,face:1,clock:0,rows:[],high:0,landed:0,cam:0,stars:0,tries:0,
     recovering:0,fromX:0,fromY:0,particles:[],steered:false,assisted:false,done:false,ending:0,
-    lives:LIVES,meters:0,friends:[],seed:Math.floor(Math.random()*2147483645)+1,grace:0};
+    lives:LIVES,meters:0,spaceTime:0,friends:[],seed:Math.floor(Math.random()*2147483645)+1,grace:0};
   fillRows();
   run.last=run.rows[0].ledges[0];
   for(const el of hearts)el.classList.remove('empty','lost');
@@ -268,6 +259,7 @@ function fall(){
 }
 function step(dt,axis){
   const r=run;r.clock+=dt;
+  if(r.meters>=SPACE)r.spaceTime+=dt;
   for(const p of r.particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=380*dt}
   r.particles=r.particles.filter(p=>p.life>0);
   if(r.done){
@@ -353,6 +345,43 @@ function planets(c,h,t,w){
   if(n%3!==1)ring(0,Math.PI);
   c.restore();
 }
+// Loop traffic independently of climbing speed, even when waiting on a cloud.
+function spaceTraffic(c,w,t){
+  const cycle=Math.floor(t/6),p=(t%6)/6,dir=cycle%2?-1:1;
+  const scale=Math.min(1.05,w/840+.18), x=mix(-105,w+105,dir===1?p:1-p);
+  const y=390-198*p+90*Math.sin(5*p+cycle*.6)+45*Math.sin(cycle*3);
+  c.save();c.translate(x,y);c.scale(dir*scale,scale);
+  c.globalAlpha=.91;
+  if(cycle%3===1){
+    c.rotate(.09*Math.cos(8*p));sprite(c,'visitor',0,0,131);
+  }else{
+    c.rotate(-.43+.19*Math.cos(5*p));
+    const red=cycle%3===0, trim=red?'#fa4152':'#26bdcc',ink='#502352';
+    const part=(path,color,stroke=ink,width=2.8)=>{
+      const shape=new Path2D(path);c.fillStyle=color;c.fill(shape);
+      if(stroke){c.lineJoin='round';c.lineWidth=width;c.strokeStyle=stroke;c.stroke(shape)}
+    };
+    for(let i=0;i<7;i++){
+      const q=(i/7+t*1.3)%1;
+      sparkle(c,-74-106*q,Math.sin(i*12+q)*25*q,8*(1-q),i%2?'#ffde6e':'white');
+    }
+    const flame=92+9*Math.sin(t*23);
+    part('M-42 -12 Q-69 -20 -'+flame+' 0 Q-69 20 -42 12Z','#ff9921','#f56600');
+    part('M-42 -7 Q-64 -10 -78 0 Q-64 10 -42 7Z','#fff97e',null);
+    part('M-4 -14 Q-22 -46 -54 -40 L-37 -13 L-37 13 L-54 40 Q-22 46 -4 14Z',trim);
+    part('M-46 -14 L-34 -15 L-34 15 L-46 14Z','#9483ac');
+    const hull=c.createLinearGradient(0,-24,0,24);
+    hull.addColorStop(0,'#d7eaff');hull.addColorStop(.28,'#fff');hull.addColorStop(.68,'#ffeede');hull.addColorStop(1,'#aaa5dc');
+    part('M-36 -16 Q14 -39 61 0 Q14 39 -36 16Z',hull);
+    part('M29 -19 Q47 -13 61 0 Q47 13 29 19 Q38 0 29 -19Z',trim);
+    part('M-14 0 L-48 -5 L-54 0 L-48 5Z',trim);
+    for(const [r,color] of [[15,ink],[12.6,'#ffc452'],[10,ink],[8,'#2cbcf6']]){
+      c.fillStyle=color;c.beginPath();c.arc(8,0,r,0,TAU);c.fill();
+    }
+    sparkle(c,5,-3,6,'#fff');
+  }
+  c.restore();
+}
 // Paint deep layers at different speeds, keeping the play path readable in front.
 function background(c){
   const r=run,h=r.cam/GAP*10,t=r.clock,w=WIDTH;
@@ -423,6 +452,7 @@ function background(c){
 function draw(){
   const c=ctx,r=run,t=r.clock,base=FLOOR+r.cam;
   background(c);
+  if(r.meters>=SPACE)spaceTraffic(c,WIDTH,r.spaceTime);
   c.save();c.translate(WIDTH/2,0);
   for(const f of r.friends){
     const [x,y,land]=friendLocation(f),sy=base-y;
@@ -481,4 +511,3 @@ function draw(){
   hero(c,chosen,r.x,y,scale,t,r.face,tilt);
   c.restore();
 }
-
