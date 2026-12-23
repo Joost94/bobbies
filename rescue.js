@@ -1,7 +1,7 @@
 'use strict';
 const Rescue=(()=>{
   // Each island starts after a gap, measured from the end of the last one.
-  // The fourth entry marks a checkpoint, a patrolling rain cloud or a lift.
+  // The fourth entry marks a checkpoint, rain cloud, lift or springboard.
   const stages=[
     {name:'De bloementuin',path:[
       [0,570,0],[65,340,36],[88,420,0,'cloud'],[70,230,63],
@@ -18,6 +18,25 @@ const Rescue=(()=>{
       [110,220,49],[128,232,95,'lift'],[99,369,158,'flag'],
       [138,380,70,'cloud'],[121,198,122],[117,189,72,'lift'],
       [118,292,154],[120,380,99,'cloud'],[124,530,48]
+    ]},
+    {name:'De springweide',path:[
+      [0,480,0],[90,255,42],[86,310,4,'spring'],[255,440,64],
+      [98,330,116,'cloud'],[110,345,55,'flag'],[100,223,105,'lift'],
+      [112,326,23,'spring'],[280,388,76],[105,346,110,'cloud'],
+      [103,222,72],[104,462,28]
+    ]},
+    {name:'Het snoepjesbos',path:[
+      [0,440,0],[100,208,64,'lift'],[115,220,116],[112,205,69,'lift'],
+      [120,379,17,'cloud'],[115,305,93,'flag'],[104,210,154,'lift'],
+      [125,184,80],[98,310,30,'spring'],[268,416,90],
+      [114,219,155],[125,350,68,'cloud'],[124,510,0]
+    ]},
+    {name:'Het kristalpaleis',path:[
+      [0,504,0],[109,362,59,'cloud'],[122,201,125,'lift'],[124,320,53,'spring'],
+      [275,411,109],[125,347,55,'flag'],[118,354,100,'cloud'],
+      [110,220,147,'lift'],[126,227,71],[115,332,0,'spring'],
+      [290,403,59],[125,315,120,'flag'],[122,224,69,'lift'],
+      [112,343,34,'cloud'],[110,545,96]
     ]}
   ];
   let a;
@@ -26,7 +45,7 @@ const Rescue=(()=>{
   function reset(){
     const p=a.checkpoint;
     a.x=p.x+(p.index?88:120);a.y=ground(p);a.vx=0;a.vy=0;a.face=1;
-    a.returning=0;a.on=p;a.safe=1.5;a.buffer=0;a.grace=.13;a.held=false;a.walk=0;
+    a.returning=0;a.spring=false;a.on=p;a.safe=1.5;a.buffer=0;a.grace=.13;a.held=a.clock>0;a.walk=0;
     a.cam=clamp(a.x-arcade.w*.33,0,Math.max(0,a.width-arcade.w));
   }
   function stage(){
@@ -40,7 +59,7 @@ const Rescue=(()=>{
         // Golden arcs indicate where to take off and land.
         for(let i=0;i<3;i++){
           const f=i/2;
-          a.coins.push({x:mix(edge-39,x+39,f),y:mix(prev.base,base,f)+79+68*Math.sin(f*Math.PI),taken:false});
+          a.coins.push({x:mix(edge-39,x+39,f),y:mix(prev.base,base,f)+79+(prev.type==='spring'?208:68)*Math.sin(f*Math.PI),taken:false});
         }
       }else for(let i=0;i<3;i++)a.coins.push({x:227+i*60,y:47,taken:false});
       if(type==='cloud')a.mobs.push({p,x:x+w*.55,v:58+11*a.level,dead:false});
@@ -67,7 +86,7 @@ const Rescue=(()=>{
     a.win=a.level===stages.length;
     a.transition=a.win?3.5:1.75;
     a.points+=a.win?500+a.lives*40:150;
-    if(!a.win){a.lives=Math.min(5,a.lives+1);livesUI(a)}
+    if(!a.win){a.lives=5;livesUI(a)}
     scoreUI(a);Sound.fx(a.win?'record':'bonus');
     fireworks(a,a.goal,a.on.base+87,65);
   }
@@ -91,15 +110,26 @@ const Rescue=(()=>{
     // A buffered tap just before landing and a late jump just off the edge both count.
     a.buffer=fire&&!a.held?.16:Math.max(0,a.buffer-dt);
     a.grace=a.on?.14:Math.max(0,a.grace-dt);
-    if(a.buffer&&a.grace){
-      a.vy=jump;a.on=null;a.buffer=0;a.grace=0;Sound.fx('bounce');
+    // Holding jump helps young players repeat a jump at each take-off.
+    if(a.on&&fire&&axis>0&&a.on!==a.platforms.at(-1)){
+      const cloud=a.mobs.find(m=>m.p===a.on&&!m.dead);
+      if(a.on.x+a.on.w-a.x<90||cloud&&cloud.x>a.x&&cloud.x-a.x<140)a.buffer=.12;
     }
-    if(!fire&&a.held&&a.vy>625)a.vy=625;
+    if(a.buffer&&a.grace){
+      a.spring=a.on?.type==='spring';
+      a.vy=a.spring?1040:jump;a.on=null;a.buffer=0;a.grace=0;
+      Sound.fx(a.spring?'spring':'jump',chosen);
+    }
+    if(!a.spring&&!fire&&a.held&&a.vy>625)a.vy=625;
     a.held=fire;
     a.vx=mix(a.vx,axis*speed,1-Math.exp(-dt*(axis?18:24)));
     a.x=clamp(a.x+a.vx*dt,27,a.width-29);
     if(axis)a.face=axis;
     if(a.on)a.walk+=Math.abs(a.vx)*dt*.043;
+    if(a.on?.type==='spring'&&a.vx>0&&a.x>a.on.x+a.on.w-68){
+      a.spring=true;a.on=null;a.vy=1040;a.grace=0;Sound.fx('spring');
+      fireworks(a,a.x,a.y+15);
+    }
     const prev=a.y;
     if(a.on){
       const p=a.on;
@@ -111,13 +141,14 @@ const Rescue=(()=>{
       if(a.vy<=0)for(const p of a.platforms){
         const top=ground(p);
         if(prev>=top-1&&a.y<=top&&a.x>=p.x-11&&a.x<=p.x+p.w+11){
-          a.y=top;a.vy=0;a.on=p;break;
+          a.y=top;a.vy=0;a.on=p;a.spring=false;Sound.fx('land',chosen);break;
         }
       }
     }
     if(a.y< -112){hurt();return}
     if(a.on?.type==='flag'&&!a.on.lit&&a.x>=a.on.x+32){
-      a.checkpoint=a.on;a.on.lit=true;fireworks(a,a.on.x+86,a.y+108);Sound.fx('bonus');
+      a.checkpoint=a.on;a.on.lit=true;
+      a.lives=Math.min(5,a.lives+1);livesUI(a);fireworks(a,a.on.x+86,a.y+108);Sound.fx('flag');
     }
     for(const s of a.coins){
       if(!s.taken&&Math.abs(s.x-a.x)<41&&s.y>a.y-15&&s.y<a.y+104){
@@ -132,7 +163,7 @@ const Rescue=(()=>{
       if(Math.abs(m.x-a.x)>49||a.y>top+4||a.y+68<m.p.base)continue;
       if(a.vy<0&&prev>=top-14){
         m.dead=true;a.vy=540;a.y=top;a.on=null;a.points+=50;
-        scoreUI(a);fireworks(a,m.x,top,27);Sound.fx('bonus');
+        scoreUI(a);fireworks(a,m.x,top,27);Sound.fx('squish');
       }else if(!a.safe){hurt();return}
     }
     const target=clamp(a.x-arcade.w*.33,0,Math.max(0,a.width-arcade.w));
@@ -155,8 +186,8 @@ const Rescue=(()=>{
     c.lineCap='round';c.lineWidth=2;c.beginPath();c.arc(4,13,4,Math.PI,TAU);c.stroke();
     c.restore();
   }
-  function island(c,p,top,t){
-    const {x,w}=p,soil=a.level===1,night=a.level===3;
+  function island(c,p,top,t,level=a.level){
+    const {x,w}=p,soil=level%3===1,night=level%3===0;
     const depth=soil?280:night?76:49;
     c.save();c.translate(x,top);
     if(soil||night){
@@ -175,6 +206,17 @@ const Rescue=(()=>{
     if(p.type==='lift'){
       for(let i=0;i<5;i++)sparkle(c,(i+.5)*w/5,51+Math.sin(t*3+i)*8,9,hues[i]);
     }
+    if(p.type==='spring'){
+      for(let j=0;j<3;j++){
+        const pad=w-100+26*j;
+        c.lineCap=c.lineJoin='round';
+        for(const [color,width] of [['#8b3618',20],['#ffac14',15],['#fff99c',7]]){
+          c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(pad-9,15);
+          c.lineTo(pad,4);c.lineTo(pad+9,15);c.stroke();
+        }
+      }
+      sparkle(c,w-73,-22+Math.cos(t*6)*8,13);
+    }
     if(p.type==='flag'){
       const color=p.lit?'#11bf87':'#ff5385';
       c.lineCap='round';c.strokeStyle='#faf9e6';c.lineWidth=9;c.beginPath();c.moveTo(80,0);c.lineTo(80,-129);c.stroke();
@@ -184,8 +226,8 @@ const Rescue=(()=>{
     }
     c.restore();
   }
-  function portal(c,x,y,t){
-    if(a.level===stages.length){
+  function portal(c,x,y,t,final=a.level===stages.length){
+    if(final){
       const k=a.win?smooth((3.5-a.transition)/1.5):0;
       if(a.win)rainbow(c,x-85,y,309,k);
       c.save();c.translate(x-20*k,y-83-63*k+5*Math.sin(3*t));
@@ -204,10 +246,45 @@ const Rescue=(()=>{
       for(let i=0;i<8;i++)sparkle(c,x+75*Math.sin(t+i*6.2),y-(i*29+30*t)%148,9,'white');
     }
   }
+  function enchanted(c,w,h,base,cam,t){
+    c.save();
+    // Parallax props sit behind the playable islands.
+    for(let i=0;i<Math.ceil(w/185)+2;i++){
+      const n=i+Math.floor(cam*.32/185);
+      const x=n*185-cam*.32, y=base-124-85*Math.cos(n*5);
+      decoration(c,a.level,n,x,y,base,h);
+    }
+    c.fillStyle=['#e3ffac54','#ffdcf372','#38257866'][a.level-4];c.fillRect(0,0,w,h);
+    for(let i=0;i<22;i++)sparkle(c,(i*183.9+t*16)%(w+20),base-(t*32+i*111)%base,5+3*Math.sin(t+i),'#fff4bf');
+    c.restore();
+  }
+  function decoration(c,level,n,x,y,base,h){
+      const color=hues[n%7];
+      if(level===4){
+        c.strokeStyle='#529524';c.lineWidth=12;
+        c.beginPath();c.moveTo(x,base+50);c.quadraticCurveTo(x+42,y+75,x,y);c.stroke();
+        for(let j=0;j<7;j++)oval(c,x+35*Math.cos(j*TAU/7),y+35*Math.sin(j*TAU/7),24,24,color,'#fff9',3);
+        oval(c,x,y,27,27,'#ffdb25','#fffbe1',5);
+      }else if(level===5){
+        c.lineWidth=14;c.strokeStyle='#fffbea';c.beginPath();c.moveTo(x,y);c.lineTo(x,h);c.stroke();
+        oval(c,x,y,64,64,color,'white',5);c.lineWidth=10;c.beginPath();
+        for(let k=0;k<200;k++)c.lineTo(x+k*.282*Math.cos(k*.095),y+k*.282*Math.sin(k*.095));
+        c.stroke();
+      }else{
+        const top=y-47-103*(n%3===0);
+        c.fillStyle=band(c,x-71,0,x+71,0,['#54359d','#978fff','#4f56b6']);
+        c.fillRect(x-71,top,142,h);
+        c.beginPath();c.moveTo(x-87,top);c.lineTo(x,top-121);c.lineTo(x+87,top);
+        c.fillStyle=band(c,x-66,0,x+63,0,['#a848c4','#ff9ef6','#7535a4']);c.fill();
+        star(c,x,top-121,34);
+        for(let j=-1;j<2;j++)oval(c,x+j*38,top+55,10,26,'#ffe28a','#6654b4',5);
+      }
+  }
   function draw(){
     const c=ctx,{w,h,floor}=arcade,t=a.clock,base=floor,cam=a.cam;
-    skyScene(c,w,h,t,a.level-1,cam);
-    if(a.level===2)for(let i=0;i<7;i++)puff(c,((i*567-cam*.31+4100)%(w+600))-240,base+35+64*Math.sin(i),500,.5);
+    skyScene(c,w,h,t,(a.level-1)%3,cam);
+    if(a.level>3)enchanted(c,w,h,base,cam,t);
+    if(a.level%3===2)for(let i=0;i<7;i++)puff(c,((i*567-cam*.31+4100)%(w+600))-240,base+35+64*Math.sin(i),500,.5);
     c.save();c.translate(-cam,0);
     for(const p of a.platforms){
       if(p.x+p.w<cam-15||p.x>cam+w+15)continue;
@@ -225,8 +302,8 @@ const Rescue=(()=>{
       if(a.on)oval(c,a.x,feet,33,5,'#19276355');
       if(a.safe>0&&a.lives<5)halo(c,a.x,feet-43,53,t);
       const heroX=a.win?mix(a.x,a.goal-173,smooth((3.5-a.transition)/1.5)):a.x;
-      buddy(c,chosen,heroX,feet-2-(a.on?5*Math.abs(Math.sin(a.walk)):0),90,a.face,
-        a.on?Math.sin(a.walk)*.06:clamp(-a.vy/5300,-.17,.13));
+      actor(c,chosen,heroX,feet-2,90,a.face,t,Math.abs(a.vx)>25?a.walk:0,
+        a.transition?'cheer':a.on?'ground':'jump',a.vy);
     }
     // Particle positions are stored as height above the path.
     c.save();c.translate(0,base);c.scale(1,-1);drawBits(c,a);c.restore();
@@ -243,7 +320,7 @@ const Rescue=(()=>{
     sprite(c,'turf',201,464,394,70);sprite(c,'unicorn',303,146,175);
     puffling(c,189,414,-1,t);
     star(c,119,215,48,.25*Math.sin(t*4));
-    buddy(c,chosen,56+283*cycle,444-193*4*cycle*(1-cycle),129);
+    actor(c,chosen,56+283*cycle,444-193*4*cycle*(1-cycle),129,1,t,0,'jump',740-1480*cycle);
   }
-  return {start,resize,update,draw,preview,result:()=>({win:a.win,points:a.points,stars:a.stars,detail:'Level '+a.level})};
+  return {start,resize,update,draw,preview,puffling,island,portal,decoration,result:()=>({win:a.win,points:a.points,stars:a.stars,detail:'Level '+a.level})};
 })();

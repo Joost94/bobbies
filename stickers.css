@@ -1,0 +1,106 @@
+/* A resizable sheet with a separate sticker album and glitter paints. */
+#studio{
+  --gap:clamp(10px,2.4vmin,30px);
+  --control:clamp(42px,6.8vmin,70px);
+  --edge:#fffdf1;
+  --blue:#0861b6;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap);
+  justify-items:center;justify-content:stretch;align-items:stretch;
+  padding:max(var(--space),env(safe-area-inset-top)) max(3.2vw,env(safe-area-inset-left),env(safe-area-inset-right)) max(2vmin,env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#21a9fe2b,#d3fcff70 45%,#4dacd129);
+}
+#studio h2{font-size:min(6.6vmin,65px);align-self:center;line-height:var(--round)}
+.workbench{width:min(100%,170dvh,1800px);display:grid;grid-template-columns:minmax(0,1fr) min(31%,52dvh);gap:calc(var(--gap)*1.5);min-height:0}
+.sheetArea{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:calc(var(--gap)*1.2)}
+.sheetSlot{container-type:size;display:grid;place-items:center;min-height:0;min-width:0}
+.sheetFrame{position:relative;width:min(99cqw,148cqh);aspect-ratio:3/2;background:#fff;border-radius:2%;
+ box-shadow:0 0 0 4px #fff,0 0 0 8px #fcb828,0 0 0 11px #fffdeb,0 7px 0 10px #d77911,0 17px 20px #163c8577}
+.sheetFrame:before{content:"";position:absolute;right:5%;top:-2.2%;width:17%;height:4.7%;rotate:6deg;
+ background:repeating-linear-gradient(45deg,#ff7caa 0 8px,#ffaac7 8px 16px);opacity:.85;
+ box-shadow:0 1px 2px #99386a33;pointer-events:none;z-index:1}
+#sheet{width:100%;height:auto;pointer-events:auto;touch-action:none;cursor:copy;border-radius:inherit}
+#sheet.paint{cursor:crosshair}
+#sheet:focus-visible{outline:4px solid #1669d1}
+#selection{position:absolute;pointer-events:none;aspect-ratio:1;transform:translate(-50%,-50%);border:2px dashed #1290eb;border-radius:19%;box-shadow:0 0 0 1px #fff9}
+#dragStamp{position:fixed;z-index:15;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 6px #19336766);width:min(22vw,23vh);pointer-events:none}
+.artBox,.drawingTools,#artHint{
+  background:linear-gradient(#fffefb,#fff8e6);border:clamp(2px,.4vmin,5px) solid #ffc335;
+  box-shadow:0 0 0 4px #fff,0 6px 0 3px #d17b08,0 12px 19px #12518a55;
+}
+.artBox{border-radius:clamp(20px,4vmin,50px);padding:clamp(9px,1.8vmin,26px);display:grid;grid-template-rows:auto minmax(0,1fr);
+ gap:clamp(6px,1.7vmin,21px);min-height:0;max-height:100%;height:min(73dvh,65vw);align-self:center}
+.artModes,.drawingTools,.albumNav,#widths{display:flex;align-items:center;justify-content:center;gap:clamp(4px,.95vmin,12px)}
+.artBox button,.drawingTools button{display:flex;align-items:center;justify-content:center;gap:.22em;flex-shrink:0;color:#125ea6;border-radius:100px}
+.artModes button,.drawingTools button,.albumNav button:not(#albumTitle),#widths button{background:linear-gradient(#fff,#d5efff);box-shadow:inset 0 0 0 2px #a5dbfc,0 3px 0 #83bbec}
+.artModes button{font-size:clamp(15px,min(1.7vw,2.8dvh),31px);height:2.4em;flex:1}
+.artModes [aria-pressed=true],#widths [aria-pressed=true],.albumNav button:not(#albumTitle){
+  color:white;background:linear-gradient(#47d6ff,#1696fd 47%,#096bd6);box-shadow:inset 0 0 0 2px #097ddd,inset 0 5px 0 #cffaff77,0 3px 0 #0556ac;
+  text-shadow:0 2px #064f98;
+}
+#brushTab[aria-pressed=true],#removeArt{color:#fff;background:linear-gradient(#ff89b7,#f32275);box-shadow:inset 0 0 0 2px #ef2e73,0 3px 0 #b61762}
+#saveArt{color:#fff;background:linear-gradient(#44dec1,#00a882);box-shadow:inset 0 0 0 2px #01ae8c,0 3px 0 #00715d}
+.drawingTools{justify-self:center;align-self:start;padding:clamp(4px,.75vmin,10px) clamp(6px,1.5vmin,18px) clamp(7px,1vmin,14px);border-radius:80px;gap:clamp(4px,1.4vmin,16px)}
+.drawingTools button{width:var(--control);height:var(--control);font-size:calc(var(--control)*.56);font-weight:900;line-height:1}
+.drawingTools button svg{width:1em;height:1em}
+.drawingTools button:disabled{opacity:.42;filter:grayscale(.45);cursor:default;scale:1;translate:none}
+#stickerBox,#paintBox{display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(7px,1.7vmin,21px);min-height:0}
+#stamps,#sheetsList,#inks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(6px,1.15vmin,18px);min-height:0}
+#sheetsList{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:clamp(4px,1vmin,11px)}
+#sheetsList button{background:#e1f3ff;border-radius:14px;font-size:min(1.68vw,2.44dvh);line-height:1.04}
+#sheetsList button:hover{background:#ffed93}
+#stamps button{background:#e7f6ff;border-radius:22%;overflow:hidden;touch-action:none;cursor:grab}
+#stamps button:nth-child(3n+2){background:#ffe9f3}
+#stamps button:nth-child(3n){background:#eeebff}
+#stamps [aria-pressed=true]{background:#fff1b7!important;box-shadow:inset 0 0 0 clamp(3px,.52vmin,6px) #ffab0c}
+#stamps canvas{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #32518b42)}
+.albumNav{justify-content:space-between}
+.albumNav button:not(#albumTitle){width:calc(var(--control)*.84);aspect-ratio:1;font-size:calc(var(--control)*.41)}
+#albumTitle{font-size:min(1.93vw,3dvh);line-height:1.2;flex:1}
+#paintBox{grid-template-rows:minmax(0,1fr) auto}
+#inks button{background:var(--ink);border:3px solid #fff;box-shadow:inset 0 -.5vmin .5vmin #41133345,0 .4vmin .42vmin #21497555;
+  position:relative;width:85%;height:85%;align-self:center;justify-self:center;border-radius:38%;overflow:hidden}
+#inks button:first-child{background:linear-gradient(115deg,#ff527e 8%,#ff9629 22%,#ffde3d 32%,#4ddd83 48%,#46cbff 61%,#7568ff 78%,#eb6ff3)}
+#inks button:not(:last-child):before{content:"";position:absolute;inset:5% 13% 41%;border-radius:60%;background:linear-gradient(white,transparent);opacity:.79}
+#inks button:not(:last-child):after{content:"";position:absolute;inset:30% 16% 12% 36%;background:#fff;clip-path:polygon(50% 0,61% 36%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 36%)}
+#inks button[aria-pressed=true]{outline:4px solid #096cd4;outline-offset:1px}
+#inks svg{width:65%;height:65%}
+#widths button{flex:1;height:var(--control)}
+#widths button:after{content:"";height:var(--dot);aspect-ratio:1;background:currentColor;border-radius:50%}
+#artHint{padding:.32em 1.1em .45em;text-align:center;border-radius:3em;font-size:clamp(15px,2.5vmin,30px);box-shadow:0 3px 0 #e18b16,0 6px 11px #12477638;line-height:1.19}
+@media(min-aspect-ratio:1/1) and (max-height:540px){
+ #studio{--gap:10px;--control:min(9.2dvh,40px);padding-block:7px 9px}
+ .artBox{padding:7px;gap:5px;height:100%}
+ .workbench{width:100%;grid-template-columns:minmax(0,1fr) min(36%,68dvh);gap:14px}
+ .sheetFrame{width:min(98cqw,139cqh);box-shadow:0 0 0 3px #fff,0 0 0 6px #ffbd24,0 5px 0 5px #ce7513}
+ .drawingTools{padding:2px 6px 5px;gap:6px;box-shadow:0 0 0 2px #fff,0 4px 0 2px #bf6d12}
+ .artModes button{font-size:min(2vw,3.8dvh);height:2em}
+ #albumTitle{font-size:min(2.15vw,3.9dvh)}
+ #artHint{font-size:3.45dvh}
+ #sheetsList button{font-size:min(1.8vw,3.45dvh)}
+}
+@media(max-aspect-ratio:1/1){
+ #studio{--control:min(10.3vw,6.25dvh,58px);--gap:clamp(10px,2.2dvh,24px);padding: max(9px,env(safe-area-inset-top)) 4.7vw max(11px,env(safe-area-inset-bottom))}
+ [data-screen=studio] #return,[data-screen=studio] #tools{--round:clamp(34px,9vw,54px)!important;top:max(10px,env(safe-area-inset-top))}
+ #studio h2{font-size:min(6vw,4dvh);line-height:clamp(35px,10vw,55px);padding-right:7vw}
+ .workbench{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.07fr) minmax(0,1fr);gap:var(--gap)}
+ .artBox{height:100%;width:100%;padding:min(2.6vw,1.3dvh);border-radius:23px;gap:1dvh}
+ #stickerBox,#paintBox{gap:1dvh}
+ #stamps,#inks{grid-template-columns:repeat(3,minmax(0,1fr));gap:min(1.7vw,.95dvh)}
+ .artModes button{font-size:min(4.5vw,2.3dvh);height:2.05em}
+ #albumTitle{font-size:min(4.55vw,2.32dvh)}
+ .sheetArea{gap:2.4dvh}
+ .drawingTools{gap:min(1.65vw,1dvh);padding:4px 7px 6px}
+ .drawingTools button{font-size:calc(var(--control)*.59)}
+ #artHint{font-size:min(3.7vw,1.84dvh);padding-inline:.8em;max-width:100%}
+ #stamps button,#inks button{border-radius:16px}
+ #inks button{width:83%;height:78%}
+ #sheetsList{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+ #sheetsList button{font-size:min(3.56vw,1.98dvh)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:680px){
+ #studio{--gap:12px}
+ .artBox{gap:6px;padding:6px}
+ #stickerBox,#paintBox{gap:6px}
+ .sheetArea{gap:14px}
+ .drawingTools{box-shadow:0 0 0 2px #fff,0 3px 0 2px #bf6d12}
+}

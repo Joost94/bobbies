@@ -41,18 +41,23 @@ function star(c,x,y,size,angle=0){
   c.save();c.translate(x,y);c.rotate(angle);c.shadowColor='#ffbf10';c.shadowBlur=size*.22;
   sprite(c,'star',0,0,size);c.restore();
 }
-function hero(c,id,x,y,size,t,dir=1,tilt=0){
+function hero(c,id,x,y,size,t,dir=1,tilt=0,vy=225){
   // Local origin is the landing point. Hold the ribbon at the fist or muzzle.
   c.save();c.translate(x,y);c.scale(dir*size,size);c.rotate(tilt);
-  const [name,h,w,handX,handY,bw,bh]=[
+  // Switch grips during the descent and let the balloon trail the jump.
+  const hanging=vy<0;
+  const [name,h,w,handX,handY,bw,bh]=hanging?[
+    ['arwen',113,69,26,-109,61,83],['river',105,64,23,-100,70,78],['bobbie',85,66,21,-74,71,79]
+  ][id]:[
     ['arwen',111,82,33,-105,61,83],['river',101,71,26,-89,70,78],['bobbie',73,102,38,-55,71,79]
   ][id];
-  const bx=handX+6+Math.sin(t*2.35)*5-tilt*36;
+  const bx=handX+6+Math.sin(t*[2.35,2.9,3.8][id])*[6,8,11][id]-tilt*36;
   const by=handY-26+Math.sin(t*2.9)*3;
   const knot=bx+(id===0?3.5:0);
   c.beginPath();c.moveTo(handX,handY);c.bezierCurveTo(handX+7,handY-6,knot-8,by+10,knot,by-6);
   c.lineWidth=2.3;c.strokeStyle='#7b4160';c.stroke();c.lineWidth=1.05;c.strokeStyle='#fff9e6';c.stroke();
-  sprite(c,name,0,-h/2,w,h);
+  if(hanging)frame(c,'poses',poses[id][3],0,0,h);
+  else sprite(c,name,0,-h/2,w,h);
   c.translate(bx,by-bh/2);c.scale(dir,1);
   sprite(c,id===0?'cat':'pups',0,0,bw,bh);
   c.restore();
@@ -82,7 +87,7 @@ function previews(t){
   sprite(c,'cloud',200,482,380);
   const x=200-90*side*Math.cos(hop*Math.PI),y=463-108*4*hop*(1-hop);
   star(c,200,270,53,Math.sin(t)*.18);
-  hero(c,chosen,x,y,1.52,t,side);
+  hero(c,chosen,x,y,1.52,t,side,0,1-2*hop);
   document.querySelectorAll('kbd').forEach((el,i)=>el.style.translate=i===(side>0?1:0)?'0 4px':'');
 }
 function thumbnails(){
@@ -92,7 +97,7 @@ function thumbnails(){
     if(i===0){
       rainbow(c,161,361,406,.68);
       sprite(c,'cloud',200,426,435);star(c,95,160,91,-.28);star(c,370,304,68,.22);
-      hero(c,0,221,409,1.81,0);
+      hero(c,0,221,409,1.72,0);
     }else if(i===1){
       sprite(c,'bobbie',248,275,349);
       for(const [x,y,r] of [[116,169,66],[290,121,34],[430,312,51],[54,361,30],[394,94,22],[230,245,21]]){
@@ -103,8 +108,9 @@ function thumbnails(){
     }
     for(const [x,y] of [[49,113],[394,204],[144,359],[457,99],[439,382]])sparkle(c,x,y,20);
   }
+  for(let i=3;i<games.length;i++)games[i].tile($('thumb'+i).getContext('2d'));
+  Stickers.tile($('thumb5').getContext('2d'));
   sprite($('gold').getContext('2d'),'star',42,42,82);
-  sprite($('prize').getContext('2d'),'unicorn',190,150,352);
 }
 const GAP=146, HEIGHT=900, FLOOR=756, RISE=654, G=1020, SPACE=250, MOON=330, LIVES=5;
 const field=$('world'),ctx=field.getContext('2d');
@@ -273,7 +279,7 @@ function step(dt,axis){
     const p=smooth(1-r.recovering);
     r.x=mix(r.fromX,px(last),p);r.y=mix(r.fromY,last.y,p)+Math.sin(p*Math.PI)*58;
     if(!r.recovering){
-      r.vy=RISE;r.vx=0;r.assisted=r.meters<MOON;r.grace=.27;Sound.fx('bounce');
+      r.vy=RISE;r.vx=0;r.assisted=r.meters<MOON;r.grace=.27;Sound.fx('bounce',chosen);
     }
     return;
   }
@@ -305,7 +311,7 @@ function step(dt,axis){
         r.landed=l.i;r.tries=0;r.steered=false;r.assisted=false;burst(r.x,r.y,5);
         fillRows();
       }else r.tries++;
-      Sound.fx('bounce');break;
+      Sound.fx('bounce',chosen);break;
     }
     if(r.y<last.y-124)fall();
   }
@@ -350,6 +356,10 @@ function spaceTraffic(c,w,t){
   const cycle=Math.floor(t/6),p=(t%6)/6,dir=cycle%2?-1:1;
   const scale=Math.min(1.05,w/840+.18), x=mix(-105,w+105,dir===1?p:1-p);
   const y=390-198*p+90*Math.sin(5*p+cycle*.6)+45*Math.sin(cycle*3);
+  trafficSprite(c,x,y,scale,dir,t,cycle);
+}
+function trafficSprite(c,x,y,scale,dir,t,cycle){
+  const p=(t%6)/6;
   c.save();c.translate(x,y);c.scale(dir*scale,scale);
   c.globalAlpha=.91;
   if(cycle%3===1){
@@ -508,6 +518,6 @@ function draw(){
   const tilt=clamp(r.vx*r.face*.00015+r.vy*.000058,-.12,.12);
   c.shadowBlur=6;c.shadowColor='rgba(255,255,255,.92)';
   if(r.done)c.globalAlpha=clamp(1-r.ending*.95,.2,1);
-  hero(c,chosen,r.x,y,scale,t,r.face,tilt);
+  hero(c,chosen,r.x,y,scale,t,r.face,tilt*[.87,1.22,1.64][chosen],r.vy);
   c.restore();
 }

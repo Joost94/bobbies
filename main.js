@@ -2,13 +2,13 @@
 let screenName='cover',ready=false,lastFrame=0,remainder=0;
 const held=new Set(), pointers=new Map();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const backTo={games:'cover',heroes:'games',guide:'heroes',run:'rest',rest:'resume',end:'heroes'};
+const backTo={studio:'games',games:'cover',heroes:'games',guide:'heroes',run:'rest',rest:'resume',end:'heroes'};
 const isField=s=>['run','rest','end'].includes(s);
-const titles=['Ballonpret','Bellenpret','Red de eenhoorn'];
+const titles=['Ballonpret','Bellenpret','Red de eenhoorn','Ruimteredding','Sterrensprint'];
 const games=[
   {start:startRun,resize:resizeGame,draw,update:(dt,inputs)=>step(dt,inputs[0].axis),
    result:()=>({points:run.meters+5*run.stars,detail:run.meters.toLocaleString('nl-NL')+' m',stars:run.stars})},
-  Bubbles,Rescue
+  Bubbles,Rescue,Space,Race
 ];
 let mode=0,playerCount=1,boardFrom='games',second=1,pickingSecond=false;
 const taps=new Set();
@@ -22,12 +22,7 @@ function choice(){
     const c=el.querySelector('canvas').getContext('2d');c.clearRect(0,0,480,604);
     for(const [x,y] of [[64,180],[386,358],[133,93],[87,442],[387,207]])sparkle(c,x,y,26,'#fffcdd');
     sprite(c,'cloud',240,548,455);
-    if(!mode)hero(c,i,221,519,[2.27,2.4,2.69][i],0);
-    else{
-      if(mode===1){Bubbles.orb(c,99,137,69,i);Bubbles.orb(c,371,81,38,i+1)}
-      else rainbow(c,210,345,308,.6);
-      buddy(c,i,239,515,i===2?410:435);
-    }
+    choiceArt(c,i);
   });
 }
 function demo(t){
@@ -47,10 +42,12 @@ function guide(){
     how=touch?'Loop met de pijltjes. Houd de ster vast om te schieten.':playerCount===2?
       '1  ·  A en D + W of spatie\n2  ·  ← en → + ↑ of Enter':'Loop met ← en →. Houd de spatiebalk vast om te schieten.';
     tip='Pak de regenboog voor een schild, trage bellen of twee stralen.';
-  }else{
+  }else if(mode===2){
     what='Volg de sterren en red de eenhoorn!';
-    how=touch?'Loop met de pijltjes. Houd de roze knop vast om hoger te springen.':'Loop met ← en →. Houd de spatiebalk vast voor een hoge sprong.';
-    tip='Spring op de paarse wolkjes. Bij een vlag kun je verder als je valt.';
+    how=touch?'Loop met de pijltjes. Houd de roze knop vast om door te springen.':'Loop met ← en →. Houd de spatiebalk vast om door te springen.';
+    tip='Spring op de paarse wolkjes. Vlaggen zijn startpunten. De gele pijlen geven je een supersprong!';
+  }else{
+    [what,how,tip]=games[mode].guide(touch);
   }
   $('auto').textContent=what;$('steer').textContent=how;$('lesson').textContent=tip;demo(0);
 }
@@ -78,9 +75,12 @@ function go(name){
   $(screenName).hidden=true;$(name).hidden=false;
   screenName=name;$('app').dataset.screen=name;
   $('world').hidden=!isField(name);
-  $('magic').hidden=isField(name);
+  $('magic').hidden=isField(name)||name==='studio';
   $('hold').hidden=name!=='run';
-  $('return').hidden=!['heroes','games','guide','ranking'].includes(name);
+  $('return').hidden=!['heroes','games','guide','ranking','studio'].includes(name);
+  if(previous==='studio')Stickers.leave();
+  if(name==='studio')Stickers.open();
+  if(name!=='run')Sound.motor(0);
   Sound.quiet(name==='rest'||name==='end'||name==='ranking');
   if(name==='ranking')Scores.board(mode);
   if(name==='heroes'){pickingSecond=false;choice()}
@@ -88,6 +88,7 @@ function go(name){
   if(name==='run'){
     $('world').setAttribute('aria-label',titles[mode]);
     $('status').hidden=!mode;
+    $('hud').hidden=mode>=4;
     mapControls();
     if(!resume)games[mode].start();else games[mode].resize();
     lastFrame=performance.now();remainder=0;games[mode].draw();
@@ -145,6 +146,7 @@ document.addEventListener('click',e=>{
     playerCount=Number(button.dataset.players);pickingSecond=false;choice();
   }else if(button.hasAttribute('data-hero')){
     const id=Number(button.dataset.hero);
+    if(id===2)Sound.fx('bark');
     if(pickingSecond)second=id;
     else if(playerCount===2){chosen=id;pickingSecond=true;choice();return}
     else chosen=id;
@@ -159,7 +161,13 @@ document.addEventListener('fullscreenchange',()=>{
 if(!document.fullscreenEnabled)$('full').hidden=true;
 window.addEventListener('keydown',e=>{
   if(e.target instanceof HTMLInputElement){if(e.code==='Escape')e.target.blur();return}
-  if(e.ctrlKey||e.altKey||e.metaKey||!ready)return;
+  if(!ready)return;
+  if(screenName==='studio'){
+    if(e.code==='Escape')back();
+    else Stickers.keydown(e);
+    return;
+  }
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
   const key=e.code;
   if(screenName==='run'&&(['ArrowLeft','ArrowRight','KeyA','KeyD'].includes(key)||mode&&['Space','KeyW','ArrowUp','Enter','NumpadEnter'].includes(key))){
     e.preventDefault();held.add(key);if(!e.repeat)taps.add(key);return;
@@ -217,7 +225,7 @@ for(let i=0;i<19;i++){
 }
 async function load(){
   audioIcon();
-  await Promise.all(['cover','logo','players','blue','pink','friends','garden','stars','sky'].map(async name=>{
+  await Promise.all(['cover','logo','players','blue','pink','friends','garden','stars','sky','poses','crew','roadside'].map(async name=>{
     const a=art[name]=name==='cover'?$('scene'):name==='logo'?$('logo'):new Image();
     if(!a.src)a.src='assets/'+name+'.webp';
     await a.decode();

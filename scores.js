@@ -31,7 +31,12 @@ const Scores=(()=>{
     const rank=list.indexOf(item)+1;
     current={id,game:mode,rank,duo};
     if(rank)save(mode,list);
-    $('congrats').textContent=win?'Eenhoorn gered!':record?'Nieuw record!':'Goed gedaan!';
+    const prize=$('prize').getContext('2d');prize.clearRect(0,0,380,300);
+    if(mode===2)sprite(prize,'unicorn',190,150,352);
+    else if(mode>=3)games[mode].prize(prize);
+    else actor(prize,chosen,190,285,237,1,0,0,'cheer');
+    $('congrats').textContent=win?['','','Eenhoorn gered!','Iedereen gered!','Finish!'][mode]:
+      record?'Nieuw record!':'Goed gedaan!';
     $('score').textContent=format(points);
     $('best').textContent=format(list[0].points);
     $('height').textContent=detail;

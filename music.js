@@ -112,18 +112,56 @@ const Sound=(()=>{
       next+=sixteenth;tick=(tick+1)%512;
     }
   }
-  function fx(type){
+  // One continuous, quiet engine voice follows speed. Silence it on every exit.
+  let engine,engineGain,lastSpeed=-1;
+  function motor(speed){
+    if(!audio||!engine&&!speed)return;
+    if(!engine){
+      engine=audio.createOscillator();engine.type='triangle';
+      engineGain=audio.createGain();engineGain.gain.value=0;
+      engine.connect(engineGain);engineGain.connect(master);engine.start();
+    }
+    if(Math.abs(speed-lastSpeed)<.014&&!!speed===!!lastSpeed)return;
+    lastSpeed=speed;
+    engine.frequency.setTargetAtTime(52+speed*71,audio.currentTime,.065);
+    engineGain.gain.setTargetAtTime(speed?.033+speed*.04:0,audio.currentTime,.044);
+  }
+  const lastFx=new Map();
+  function fx(type,id=0){
     if(!audio||muted)return;
     const t=audio.currentTime;
-    if(type==='bounce')return note(59,t,.105,.054,'sine',master,71);
+    // Cap overlapping pops and impacts in busy two-player rounds.
+    if(t-(lastFx.get(type)??-1)<(type==='boing'?.13:.032))return;
+    lastFx.set(type,t);
+    const slide=(a,b,d,v=.08,w='sine',at=0)=>note(a,t+at,d,v,w,master,b,.006,.035);
+    switch(type){
+      case 'bounce':return slide(60-id*2,73-id*3,.11,.056);
+      case 'jump':return slide([65,59,56][id],[79,76,68][id],.155,.076,'triangle');
+      case 'land':return slide(50+id,37,.064,.062);
+      case 'pop':slide(71-id*3,90-id*4,.065,.13);return slide(84,58,.062,.07,'sine',.043);
+      case 'boing':return slide(57-id*3,66-id*3,.084,.044);
+      case 'beam':return slide(85-id*2,68-id*2,.1,.062,'triangle');
+      case 'spring':slide(48,85,.24,.135);return slide(69,92,.18,.065,'sine',.07);
+      case 'squish':return slide(74,38,.14,.12,'triangle');
+      case 'impact':percussion(t,true,.19);return slide(53,26,.24,.16,'triangle');
+      case 'launch':percussion(t,false,.1);return slide(35,69,.55,.09,'triangle');
+      case 'boost':slide(44,68,.4,.1,'triangle');return slide(56,80,.47,.057);
+      case 'paste':slide(69,83,.056,.09);return slide(87,79,.077,.055,'sine',.051);
+      case 'peel':return slide(78,61,.118,.065);
+      case 'paint':return slide(71+id,83+id,.12,.038);
+      case 'brake':return slide(64,43,.17,.06,'triangle');
+      case 'bark':slide(64,52,.077,.108,'triangle');return slide(67,51,.1,.091,'triangle',.11);
+      case 'tick':return slide(67,67,.12,.1);
+    }
     if(type==='lift')return note(64,t,.48,.086,'sine',master,83);
     if(type==='lost')return note(76,t,.28,.103,'triangle',master,59);
-    const seq={tap:[71,76],star:[83,88],bonus:[79,83,86,91],moon:[76,83,88],
+    const seq={flag:[72,76,79,84],rescue:[79,86,91,95],shield:[64,71,76,83],
+      gate:[72,79,84],go:[72,76,79],tap:[71,76],star:[83,88],bonus:[79,83,86,91],moon:[76,83,88],
       record:[67,71,74,79,76,79,83,88],finish:[71,69,67,64,71,76]}[type]||[];
     const long=type==='finish'||type==='record';
     seq.forEach((n,i)=>note(n,t+i*(long?.14:.064),long?.39:.18,long?.15:.095,'sine',master));
   }
-  return {init,fx,get muted(){return muted},toggle(){
+  return {init,fx,motor,get muted(){return muted},toggle(){
     muted=!muted;init();if(audio)master.gain.setTargetAtTime(muted?0:.55,audio.currentTime,.015);
     try{localStorage.setItem('ballonpret-muted',muted?'yes':'no')}catch{}
     fx('tap')

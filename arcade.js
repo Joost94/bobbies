@@ -32,11 +32,14 @@ function label(c,text,x,y,size,color='#154ca3'){
   c.lineJoin='round';c.lineWidth=size*.19;c.strokeStyle='#fffef4';c.strokeText(text,x,y);
   c.fillStyle=color;c.fillText(text,x,y);c.restore();
 }
-function buddy(c,id,x,y,height,dir=1,angle=0){
-  c.save();c.translate(x,y);c.scale(dir,1);c.rotate(angle);
-  const h=height*[1,.96,.72][id],w=h*[.74,.70,1.4][id];
-  c.shadowBlur=4;c.shadowColor='#fff';
-  sprite(c,avatars[id],0,-h/2,w,h);c.restore();
+function actionReady(fraction){
+  const button=$('controls').querySelector('.fire');
+  if(!button)return;
+  const pct=Math.ceil(100*clamp(fraction,0,1));
+  if(+button.dataset.charge===pct)return;
+  button.dataset.charge=pct;
+  button.classList.toggle('charging',pct<100);
+  button.style.setProperty('--charge',pct+'%');
 }
 function halo(c,x,y,r,t){
   oval(c,x,y,r,r,'#c7ffff42','#fff',9);
@@ -111,7 +114,11 @@ function mapControls(){
     if(duo){const n=document.createElement('b');n.textContent=i+1;pack.append(n)}
     button(pack,i+'L','left',prefix+'Links');
     button(pack,i+'R','left',prefix+'Rechts','right');
-    if(mode)button(pack,i+'F',mode===1?'shoot':'left',prefix+(mode===1?'Schiet':'Spring'),mode===1?'fire':'fire jump');
+    if(mode){
+      const [icon,action]=[null,['shoot','Schiet'],['left','Spring'],['shield','Schild'],
+        ['bolt','Turbo']][mode];
+      button(pack,i+'F',icon,prefix+action,mode===2?'fire jump':'fire');
+    }
     el.append(pack);
   }
 }

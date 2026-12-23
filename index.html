@@ -7,7 +7,8 @@
 <meta name="theme-color" content="#4fbaff">
 <title>De avonturen van Arwen &amp; River</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffcb18' stroke='%23e9800e' stroke-width='3' d='M32 3L41 22L62 25L47 40L51 61L32 51L13 61L17 40L2 25L23 22Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=games3">
+<link rel="stylesheet" href="style.css?v=stickers1">
+<link rel="stylesheet" href="stickers.css?v=stickers1">
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -35,6 +36,13 @@
 <symbol id="shoot" viewBox="0 0 48 48"><path d="M24 3L30 16L45 18L34 29L37 44L24 37L11 44L14 29L3 18L18 16Z" fill="#ffef65" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></symbol>
 <symbol id="left" viewBox="0 0 48 48"><path d="M5 22L21 6Q24 4 24 8V17H40Q44 17 44 21V27Q44 31 40 31H24V40Q24 44 21 42L5 26Q3 24 5 22Z"/></symbol>
 <symbol id="cup" viewBox="0 0 48 48"><path d="M12 5H36V10H45C45 22 40 27 33 27Q30 32 27 32V38H35V44H13V38H21V32Q17 31 15 27C8 27 3 21 3 10H12ZM12 14H8Q9 21 14 22ZM36 14L34 22Q39 21 40 14Z" fill-rule="evenodd"/></symbol>
+<symbol id="bolt" viewBox="0 0 48 48"><path d="M25 3H40L28 19H41L12 46L20 27H7Z" fill="#ffef65" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></symbol>
+<symbol id="brush" viewBox="0 0 48 48"><path d="M17 27Q35 2 43 4Q48 8 24 33ZM15 29Q23 30 22 37Q21 46 3 43Q9 40 9 35Q9 31 15 29Z"/></symbol>
+<symbol id="decal" viewBox="0 0 48 48"><path d="M44 23Q44 2 23 3A21 21 0 1 0 25 45L44 25H32Q25 25 25 34V45M13 18H14M27 18H28M13 26Q17 31 22 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="bin" viewBox="0 0 48 48"><path d="M6 12H42M17 11V6H31V11M11 13L14 42H34L37 13M20 21V34M28 21V34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="clean" viewBox="0 0 48 48"><path d="M9 5H30L39 14V43H9ZM29 5V15H39M17 28H31M24 21V35" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="save" viewBox="0 0 48 48"><path d="M7 29V41H41V29M24 5V31M13 20L24 31L35 20" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="rubber" viewBox="0 0 48 48"><path d="M6 28L28 5L43 19L22 41H17ZM15 19L30 33M19 41H43" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 <symbol id="again" viewBox="0 0 48 48"><path d="M8 19A17 17 0 1 1 10 34" stroke="currentColor" stroke-linecap="round" fill="none" stroke-width="6"/><path d="M3 6V24H21Z"/></symbol>
 </defs>
 </svg>
@@ -56,8 +64,54 @@
   <button class="game live" data-game="0"><canvas width="500" height="452" id="thumb0"></canvas><span class="caption"><svg><use href="#play"/></svg>Ballonpret</span></button>
   <button class="game bubbles" data-game="1"><canvas width="500" height="452" id="thumb1"></canvas><span class="caption"><svg><use href="#play"/></svg>Bellenpret</span></button>
   <button class="game rescue" data-game="2"><canvas width="500" height="452" id="thumb2"></canvas><span class="caption"><svg><use href="#play"/></svg>Red de eenhoorn</span></button>
+  <button class="game space" data-game="3"><canvas width="500" height="452" id="thumb3"></canvas><span class="caption"><svg><use href="#play"/></svg>Ruimteredding</span></button>
+  <button class="game race" data-game="4"><canvas width="500" height="452" id="thumb4"></canvas><span class="caption"><svg><use href="#play"/></svg>Sterrensprint</span></button>
+  <button class="game craft" data-go="studio"><canvas width="500" height="452" id="thumb5"></canvas><span class="caption"><svg><use href="#play"/></svg>Stickers plakken</span></button>
  </div>
  <button class="secondary cup" data-go="ranking"><svg><use href="#cup"/></svg>Top 10</button>
+</section>
+<section class="screen" id="studio" aria-label="Stickers plakken" hidden>
+ <h2>Stickers plakken</h2>
+ <div class="workbench">
+  <div class="sheetArea">
+   <div class="sheetSlot">
+    <div class="sheetFrame">
+     <canvas id="sheet" width="1500" height="1000" tabindex="0" aria-label="Wit tekenvel. Plak een sticker of teken met de kwast."></canvas>
+     <div id="selection" hidden></div>
+    </div>
+   </div>
+   <div class="drawingTools" role="group" aria-label="Tekening bewerken">
+    <button id="undoArt" title="Ongedaan maken" aria-label="Ongedaan maken"><svg><use href="#back"/></svg></button>
+    <button id="redoArt" title="Opnieuw" aria-label="Opnieuw"><svg class="flip"><use href="#back"/></svg></button>
+    <button id="smaller" title="Kleiner" aria-label="Kleiner">−</button>
+    <button id="bigger" title="Groter" aria-label="Groter">+</button>
+    <button id="removeArt" title="Sticker weghalen" aria-label="Sticker weghalen"><svg><use href="#bin"/></svg></button>
+    <button id="newArt" title="Nieuw vel" aria-label="Nieuw vel"><svg><use href="#clean"/></svg></button>
+    <button id="saveArt" title="Tekening downloaden" aria-label="Tekening downloaden"><svg><use href="#save"/></svg></button>
+   </div>
+  </div>
+  <div class="artBox">
+   <div class="artModes">
+    <button id="stampTab" aria-pressed="true"><svg><use href="#decal"/></svg>Stickers</button>
+    <button id="brushTab" aria-pressed="false"><svg><use href="#brush"/></svg>Kwast</button>
+   </div>
+   <div id="stickerBox">
+    <div class="albumNav">
+     <button id="prevSet" aria-label="Vorige stickers"><svg><use href="#left"/></svg></button>
+     <button id="albumTitle" aria-label="Kies een stickervel"></button>
+     <button id="nextSet" aria-label="Volgende stickers"><svg class="flip"><use href="#left"/></svg></button>
+    </div>
+    <div id="stamps"></div>
+    <div id="sheetsList" hidden></div>
+   </div>
+   <div id="paintBox" hidden>
+    <div id="inks" role="group" aria-label="Glitterverf"></div>
+    <div id="widths" role="group" aria-label="Dikte van de kwast"></div>
+   </div>
+  </div>
+ </div>
+ <p id="artHint" role="status"></p>
+ <canvas id="dragStamp" width="240" height="240" hidden></canvas>
 </section>
 <section class="screen" id="ranking" hidden>
  <div class="paper board">
@@ -131,11 +185,16 @@
  <button class="round" id="hold" aria-label="Pauze" title="Pauze" data-go="rest" hidden><svg><use href="#pause"/></svg></button>
 </div>
 </main>
-<script src="music.js?v=games3"></script>
-<script src="game.js?v=games3"></script>
-<script src="arcade.js?v=games3"></script>
-<script src="bubbles.js?v=games3"></script>
-<script src="rescue.js?v=games3"></script>
-<script src="scores.js?v=games3"></script>
-<script src="main.js?v=games3"></script>
+<script src="music.js?v=stickers1"></script>
+<script src="game.js?v=stickers1"></script>
+<script src="arcade.js?v=stickers1"></script>
+<script src="characters.js?v=stickers1"></script>
+<script src="space.js?v=stickers1"></script>
+<script src="race.js?v=stickers1"></script>
+<script src="album.js?v=stickers1"></script>
+<script src="stickers.js?v=stickers1"></script>
+<script src="bubbles.js?v=stickers1"></script>
+<script src="rescue.js?v=stickers1"></script>
+<script src="scores.js?v=stickers1"></script>
+<script src="main.js?v=stickers1"></script>
 </body></html>

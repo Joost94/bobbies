@@ -251,3 +251,41 @@ button{color:#13467c}
  #end .finish{width:85vw;padding:16px}
 }
 
+
+/* Six games, all visible at once in either orientation. */
+#games{gap:2.55vmin}
+#games h2{font-size:min(6.7vmin,66px)}
+#games .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:3vmin 3.5vmin;width:min(87vw,112dvh,1360px)}
+#games .game{width:100%;height:auto;flex-direction:column;border-radius:10% / 11%;border-width:clamp(3px,.55vmin,7px);transform:none}
+#games .game canvas{width:100%;height:auto;aspect-ratio:500/405;object-fit:cover}
+#games .caption{width:100%;height:2.1em;line-height:1.12;padding:.05em .2em .15em;flex-direction:row;font-size:min(2.56vw,3.04dvh,36px);letter-spacing:-.03em}
+.space{background:#302280;box-shadow:0 .7vmin 0 #442386,0 1.1vmin 1.7vmin #2127747a}
+.space .caption{background:linear-gradient(#8263ff,#4b2ecb);text-shadow:0 .08em #321193}
+.race{background:#81e4fa;box-shadow:0 .7vmin 0 #027067,0 1.1vmin 1.7vmin #06545277}
+.race .caption{background:linear-gradient(#11cb98,#049780);text-shadow:0 .08em #00584a}
+.craft{background:linear-gradient(145deg,#fff284,#ff9ad7);box-shadow:0 .7vmin 0 #ad133b,0 1.1vmin 1.7vmin #91152677}
+.craft .caption{background:linear-gradient(#ff69bb,#e61a74);text-shadow:0 .08em #a50e57}
+#charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:1em}
+#charts button{padding:.37em .1em}
+.fire.charging{background:linear-gradient(to top,#f12070 var(--charge),#65588b var(--charge));box-shadow:0 3px #4e3466}
+.fire.charging svg{opacity:.63}
+[data-game="3"] #demo,[data-game="4"] #demo{border-radius:8%;overflow:hidden}
+@media(max-aspect-ratio:1/1){
+ #games{gap:2.5dvh;padding-top:clamp(42px,5.7dvh,68px)}
+ #games h2{font-size:min(7vw,5dvh)}
+ #games .tiles{grid-template-columns:repeat(2,1fr);width:min(90vw,48dvh);gap:2.1dvh 4vw}
+ #games .caption{font-size:min(4vw,2.18dvh)}
+ #games .cup{font-size:min(4.5vw,2.6dvh)}
+ #charts button{font-size:.77em}
+ #end h2{font-size:min(6.75vw,1.8em)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #games .tiles{width:108dvh}
+ #games .cup{font-size:3.6dvh}
+ .guide .story{font-size:.93em}
+}
+@media(max-width:375px) and (orientation:portrait){
+ #games .tiles{gap:2dvh 3vw}
+ #games{gap:2dvh}
+ .guide .story{font-size:.91em}
+}

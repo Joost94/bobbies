@@ -1,6 +1,7 @@
 'use strict';
 const Bubbles=(()=>{
   let a;
+  const bubbleSpeed=.70; // Slow both axes together to preserve the height of every bounce.
   const powers=['Dubbelstraal','Regenboogschild','Trage bellen'];
   const radii=[19,31,48,69];
   const colors=['#ff388c','#04bcfa','#8e59ff','#05cfa9','#ff8527'];
@@ -40,8 +41,8 @@ const Bubbles=(()=>{
     const x=duo?118:190;
     const frac=(t*1.1)%1;
     ray(c,x,409-frac*242,417);orb(c,x,129+Math.cos(t*2)*23,67,0);orb(c,316,231+Math.sin(t*3)*42,41,1);
-    buddy(c,chosen,x,461,140);
-    if(duo)buddy(c,second,286,461,140,-1);
+    actor(c,chosen,x,461,140,1,t,0,frac<.65?'cast':'ground',.28*(1-frac));
+    if(duo)actor(c,second,286,461,140,-1,t,t*12,'ground');
     for(let i=0;i<3;i++)gem(c,75+65*i,282+Math.sin(t*2+i)*6,i,.94);
   }
   function add(x,y,tier,dir,vy){
@@ -52,7 +53,7 @@ const Bubbles=(()=>{
     const n=a.level,w=arcade.w,h=arcade.floor;
     a.balls=[];a.shots=[];a.drops=[];a.clear=0;a.intro=1.18;a.safe=2;a.popped=0;
     a.theme=Math.floor((n-1)/3)%3;
-    a.players.forEach((p,i)=>{p.x=w*(a.players.length===1?.5:i?.72:.28);p.cool=0});
+    a.players.forEach((p,i)=>{p.x=w*(a.players.length===1?.5:i?.72:.28);p.cool=0;p.cast=0;p.walk=0;p.moving=false});
     const count=Math.min(4,1+Math.floor(n/3)),base=n<=1?1:n<=4?2:3;
     // The total number of fragments is bounded. Positions, timing and colours vary forever.
     for(let i=0;i<count;i++){
@@ -79,7 +80,7 @@ const Bubbles=(()=>{
   }
   function pop(b){
     a.balls.splice(a.balls.indexOf(b),1);
-    fireworks(a,b.x,b.y);a.stars++;a.popped++;a.points+=10*(b.tier+1);Sound.fx('star');
+    fireworks(a,b.x,b.y);a.stars++;a.popped++;a.points+=10*(b.tier+1);Sound.fx('pop',b.tier);
     if(b.tier>0){
       for(const sign of [-1,1])add(b.x+sign*b.r*.38,b.y,b.tier-1,sign,-360-b.tier*52);
     }
@@ -101,21 +102,21 @@ const Bubbles=(()=>{
     a.intro=Math.max(0,a.intro-dt);a.safe=Math.max(0,a.safe-dt);
     for(let i=0;i<3;i++)a.boost[i]=Math.max(0,a.boost[i]-dt);
     a.players.forEach((p,i)=>{
-      const {axis,fire}=inputs[i];p.cool-=dt;
+      const {axis,fire}=inputs[i];p.cool-=dt;p.cast=Math.max(0,p.cast-dt);p.moving=!!axis;
       if(axis){p.face=axis;p.walk+=dt*14}
       p.x=clamp(p.x+axis*dt*Math.min(417,w*.49),33,w-33);
       if(fire&&p.cool<=0){
-        p.cool=a.boost[0]?.22:.45;
+        p.cast=.28;p.cool=a.boost[0]?.22:.45;
         for(const offset of a.boost[0]?[-32,32]:[0])a.shots.push({x:clamp(p.x+offset,9,w-9),y:h-45,i});
-        Sound.fx('bounce');
+        Sound.fx('beam',p.id);
       }
     });
     if(a.intro<.5)for(const b of a.balls){
-      const step=dt*(a.boost[2]?.48:1);
+      const step=dt*bubbleSpeed*(a.boost[2]?.48:1);
       b.x+=b.vx*step;b.vy+=890*step;b.y+=b.vy*step;
       if(b.x<b.r||b.x>w-b.r){b.x=clamp(b.x,b.r,w-b.r);b.vx*=-1}
       if(b.y>h-b.r){
-        b.y=h-b.r;
+        b.y=h-b.r;Sound.fx('boing',b.tier);
         const height=Math.min(h-b.r*2-74,(.34+.115*b.tier)*h);
         b.vy=-Math.sqrt(1780*Math.max(88,height));
       }
@@ -158,7 +159,7 @@ const Bubbles=(()=>{
       oval(c,p.x,y,36,6,'#26447955');
       if(a.boost[1]>0||a.safe>0)halo(c,p.x,y-41,50,t);
       c.save();if(a.safe>0&&a.intro<=0&&Math.cos(22*t)<0)c.globalAlpha=.57;
-      buddy(c,p.id,p.x,y-3-Math.abs(Math.sin(p.walk))*5,85,p.face,Math.sin(p.walk)*.07);c.restore();
+      actor(c,p.id,p.x,y-3,85,p.face,t,p.moving?p.walk:0,p.cast?'cast':'ground',p.cast);c.restore();
       if(a.players.length>1)label(c,i+1,p.x,y-105,23,i?'#095ecf':'#dc207b');
     });
     drawBits(c,a);
@@ -168,5 +169,5 @@ const Bubbles=(()=>{
     });
     if(a.intro>0||a.clear>0)label(c,a.clear>0?'Alle bellen weg!':'Level '+a.level,w/2,y*.54,Math.min(w*.078,62),'#e32c73');
   }
-  return {start,resize,update,draw,preview,orb,result:()=>({points:a.points,stars:a.stars,detail:'Level '+a.level})};
+  return {start,resize,update,draw,preview,orb,gem,ray,result:()=>({points:a.points,stars:a.stars,detail:'Level '+a.level})};
 })();
