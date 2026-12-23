@@ -1,0 +1,118 @@
+/* Bobbie versieren: Bobbie on a stage, beside a wardrobe with six racks. */
+.dress{background:linear-gradient(145deg,#ffc6ea,#ffe9a0);box-shadow:0 .7vmin 0 #0a6a73,0 1.1vmin 1.7vmin #07505877}
+.dress .caption{background:linear-gradient(#27cdbf,#068a92);text-shadow:0 .08em #045a62}
+.game.dress .caption svg{filter:drop-shadow(0 2px 0 #045a62)}
+#dressup{
+  --gap:clamp(10px,2.3vmin,28px);
+  --size:clamp(44px,7.6vmin,80px);--control:var(--size);
+  display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--gap);
+  justify-items:center;justify-content:stretch;align-items:stretch;
+  padding:max(var(--space),env(safe-area-inset-top)) max(2.6vw,env(safe-area-inset-left),env(safe-area-inset-right)) max(2.8vmin,env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#ff9ccf33,#fff4d480 45%,#ffc45c33);
+}
+#dressup h2{font-size:min(6.6vmin,5.6vw,65px);align-self:center;line-height:var(--round)}
+.salon{width:min(100%,184dvh,1840px);display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:calc(var(--gap)*1.5);min-height:0}
+.stageArea{container-type:inline-size;min-width:0;min-height:0;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:calc(var(--gap)*1.15)}
+/* The row of buttons never gets wider than the stage. */
+.stageArea .dollTools{--control:min(var(--size),11.2cqw)}
+.dollFrame{position:relative;min-height:0;min-width:0;background:#cdeeea;border-radius:clamp(18px,3.4vmin,40px);
+ box-shadow:0 0 0 4px #fff,0 0 0 8px #fcb828,0 0 0 11px #fffdeb,0 7px 0 10px #d77911,0 17px 20px #163c8577}
+#doll{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:auto;touch-action:none;cursor:pointer}
+.salon.target .dollFrame{box-shadow:0 0 0 4px #fff,0 0 0 11px #ff6cae,0 0 0 14px #fffdeb,0 7px 0 12px #c22a72,0 17px 20px #163c8577}
+#dollWait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2vmin}
+#dollWait i{width:7vmin;aspect-ratio:1;background:linear-gradient(#fff48b,#ffae00);clip-path:polygon(50% 0,64% 34%,100% 36%,72% 61%,81% 98%,50% 78%,19% 98%,28% 61%,0 36%,36% 34%);animation:shine .75s infinite alternate}
+#dollWait i:nth-child(2){animation-delay:.15s}#dollWait i:last-child{animation-delay:.3s}
+.wardrobe,.dollTools{background:linear-gradient(#fffefb,#fff8e6);border:clamp(2px,.4vmin,5px) solid #ffc335;box-shadow:0 0 0 4px #fff,0 6px 0 3px #d17b08,0 12px 19px #12518a55}
+.wardrobe button,.dollTools button{display:flex;align-items:center;justify-content:center;color:#125ea6}
+.dollTools{justify-self:center;align-self:start;display:flex;align-items:center;justify-content:center;gap:calc(var(--control)*.16);padding:calc(var(--control)*.1) calc(var(--control)*.2) calc(var(--control)*.17);border-radius:80px}
+.dollTools button{flex:none;width:var(--control);height:var(--control);border-radius:100px;font-size:calc(var(--control)*.56);line-height:1;background:linear-gradient(#fff,#d5efff);box-shadow:inset 0 0 0 2px #a5dbfc,0 3px 0 #83bbec}
+.dollTools button svg{width:1em;height:1em}
+.dollTools button:disabled{opacity:.42;filter:grayscale(.45);cursor:default;scale:1;translate:none}
+/* The surprise comes first for the keyboard, but stands in the middle. */
+#undoLook{order:-2}#stripLook{order:-1}
+.dollTools #luck{width:auto;gap:.3em;padding:0 .72em 0 .5em;color:#fff;background:linear-gradient(#ff89b7,#f32275);box-shadow:inset 0 0 0 2px #ef2e73,inset 0 5px 0 #ffc3da88,0 3px 0 #b61762;text-shadow:0 2px #a80f52;white-space:nowrap}
+#luck span{font-size:.62em}#luck svg{width:1.14em;height:1.14em}
+.busy #luck svg{animation:roll .5s infinite linear}
+@keyframes roll{to{rotate:360deg}}
+.dollTools :is(#snap,#photoSave,#photoWear){color:#fff;background:linear-gradient(#44dec1,#00a882);box-shadow:inset 0 0 0 2px #01ae8c,0 3px 0 #00715d}
+.wardrobe{border-radius:clamp(20px,4vmin,48px);padding:clamp(8px,1.7vmin,24px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(8px,1.7vmin,24px);min-width:0;min-height:0}
+#racks{display:grid;grid-template-rows:repeat(6,minmax(0,1fr));gap:clamp(5px,1.1vmin,14px);width:clamp(56px,12vmin,128px);min-height:0}
+#racks button{position:relative;flex-direction:column;min-height:0;min-width:0;padding:4% 4% 6%;border-radius:clamp(12px,2.6vmin,30px);background:linear-gradient(#fff,#d5efff);box-shadow:inset 0 0 0 2px #a5dbfc,0 3px 0 #83bbec}
+#racks canvas{flex:1;min-height:0;width:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #32518b42)}
+#racks span{font-size:clamp(10px,1.85vmin,20px);line-height:1.05}
+#racks [aria-selected=true]{color:#fff;background:linear-gradient(#47d6ff,#1696fd 47%,#096bd6);box-shadow:inset 0 0 0 2px #097ddd,inset 0 5px 0 #cffaff77,0 3px 0 #0556ac;text-shadow:0 2px #064f98}
+.shelf{container-type:inline-size;display:flex;flex-direction:column;gap:clamp(5px,1.3vmin,16px);min-width:0;min-height:0}
+/* The line above the clothes gets smaller in a narrow wardrobe, so that it always fits. */
+#dollHint{--line:clamp(14px,2.75vmin,32px);text-align:center;color:#c01b62;font-size:min(var(--line),7.3cqw);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+#furParts{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,.95vmin,12px);height:clamp(40px,9vmin,96px)}
+#furParts button{min-width:0;min-height:0;border-radius:clamp(10px,2.1vmin,24px);background:#eef6fc;box-shadow:inset 0 0 0 2px #c5dff2}
+#furParts canvas{width:100%;height:100%;object-fit:contain}
+#furParts [aria-pressed=true]{background:#fff1b7;box-shadow:inset 0 0 0 clamp(3px,.52vmin,6px) #ffab0c}
+#clothes{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(5px,1.1vmin,16px);min-height:0}
+#clothes button{position:relative;min-width:0;min-height:0;overflow:hidden;touch-action:none;cursor:grab;border-radius:clamp(12px,2.8vmin,34px);background:#e7f6ff}
+#clothes button:nth-child(3n+2){background:#ffe9f3}#clothes button:nth-child(3n){background:#eeebff}
+#clothes canvas{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 2px 2px #32518b42)}
+#clothes [aria-pressed=true]{background:#fff1b7!important;box-shadow:inset 0 0 0 clamp(3px,.6vmin,7px) #ffab0c}
+#clothes [aria-pressed=true]:after{content:"";position:absolute;right:5%;bottom:5%;width:clamp(13px,3.1vmin,34px);aspect-ratio:1;border-radius:50%;background:#18b562 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5L10.5 17L18 8' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;box-shadow:0 0 0 2px #fff,0 2px 4px #0006}
+/* Nothing on: a cross at the top in place of the tick. */
+#clothes [data-wear=""]:after{content:"";position:absolute;z-index:2;right:5%;top:5%;bottom:auto;width:clamp(15px,3.3vmin,36px);aspect-ratio:1;border-radius:50%;background:#ee2f63 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 7.5L16.5 16.5M16.5 7.5L7.5 16.5' stroke='white' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100%;box-shadow:0 0 0 2px #fff,0 2px 4px #0006}
+#clothes.rack-place{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+#clothes:is(.rack-place,.rack-jacket) canvas{inset:0;width:100%;height:100%;object-fit:cover;filter:none}
+#clothes:is(.rack-place,.rack-jacket) [aria-pressed=true]:before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 clamp(4px,.8vmin,9px) #ffab0c}
+#clothes:is(.rack-place,.rack-jacket) [aria-pressed=true]:after{z-index:2}
+#carry{position:fixed;z-index:15;translate:-50% -50%;width:min(24vw,24vh);pointer-events:none;filter:drop-shadow(0 8px 7px #19336777)}
+/* The photo album: one large photo, small ones beside it. */
+#photobook{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:auto auto;place-content:center;place-items:center;gap:clamp(16px,4.5vmin,60px);background:#1a1a5abf;padding:var(--space)}
+.photoCard{background:linear-gradient(#fff,#fffaf0);border-radius:clamp(5px,1vmin,12px);padding:clamp(8px,2.2vmin,26px) clamp(8px,2.2vmin,26px) 0;rotate:-2.2deg;box-shadow:0 2px 0 #d9cdb8,0 18px 34px #0009;position:relative}
+.photoCard:before{content:"";position:absolute;left:36%;top:-2.6%;width:28%;height:5.2%;rotate:2deg;background:repeating-linear-gradient(45deg,#ff7caa 0 8px,#ffaac7 8px 16px);opacity:.92;box-shadow:0 1px 2px #99386a55;z-index:1}
+#photo{width:min(66dvh,50vw);height:auto;border-radius:3px}
+#photoName{font-size:clamp(20px,4.6vmin,54px);line-height:1.75;text-align:center;color:#c01b62}
+#photobook.fresh .photoCard{animation:develop .8s ease-out}
+@keyframes develop{0%{scale:.35;rotate:14deg;opacity:0;filter:brightness(2.4) saturate(.1)}55%{scale:1.04;opacity:1;filter:brightness(1.7) saturate(.4)}}
+.photoSide{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3.4vmin,40px)}
+#photoStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1.3vmin,16px)}
+#photoStrip button{background:#fff;padding:clamp(3px,.6vmin,8px);border-radius:clamp(4px,.8vmin,10px);box-shadow:0 3px 6px #0006}
+#photoStrip canvas{width:clamp(38px,11.2vmin,128px);height:auto}
+#photoStrip [aria-pressed=true]{background:#ffc21f}
+@media(max-aspect-ratio:13/10) and (min-aspect-ratio:1/1){.salon{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#racks{width:clamp(50px,10vmin,110px)}}
+@media(min-aspect-ratio:1/1) and (max-height:540px){
+ #dressup{--gap:9px;--size:min(10.6dvh,42px);padding-block:7px 11px}
+ .salon{width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+ .dollFrame{box-shadow:0 0 0 3px #fff,0 0 0 6px #ffbd24,0 5px 0 5px #ce7513}
+ .dollTools{box-shadow:0 0 0 2px #fff,0 4px 0 2px #bf6d12}
+ .wardrobe{padding:7px;gap:7px}
+ #racks{width:clamp(44px,14dvh,64px);gap:4px}#racks button{border-radius:11px}#racks span{display:none}
+ .shelf{gap:4px}#dollHint{--line:min(4.2dvh,17px)}
+ #furParts{height:min(12.4dvh,46px)}
+ #clothes{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:5px}
+ #clothes.rack-place{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ #clothes button{border-radius:12px}
+}
+@media(max-aspect-ratio:1/1){
+ #dressup{--size:min(6.4dvh,66px);--gap:clamp(9px,1.7dvh,24px);padding:max(9px,env(safe-area-inset-top)) 4.2vw max(13px,env(safe-area-inset-bottom))}
+ [data-screen=dressup] #return,[data-screen=dressup] #tools{--round:clamp(34px,9vw,54px)!important;top:max(10px,env(safe-area-inset-top))}
+ #dressup h2{font-size:min(5.2vw,4dvh);line-height:clamp(35px,10vw,55px);translate:calc(var(--extra)*-.5*(clamp(34px,9vw,54px) + 1.75vw)) 0}
+ .salon{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.14fr) minmax(0,1fr);gap:calc(var(--gap)*1.1)}
+ .stageArea{gap:calc(var(--gap)*1.25)}
+ .wardrobe{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:min(2.6vw,1.3dvh);gap:min(2vw,1dvh);border-radius:23px}
+ #racks{grid-template-rows:none;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;height:clamp(40px,min(15vw,8.4dvh),104px);gap:min(1.5vw,10px)}
+ #racks button{border-radius:clamp(10px,3vw,22px)}#racks span{font-size:min(2.9vw,1.6dvh)}
+ .shelf{gap:min(1.6vw,.8dvh)}#dollHint{--line:min(4.3vw,2.2dvh)}
+ #furParts{height:clamp(32px,min(12vw,6dvh),84px)}
+ #clothes{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:min(1.6vw,.9dvh)}
+ #clothes.rack-fur,#clothes.rack-eyes{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ #clothes.rack-place{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ #clothes button{border-radius:clamp(10px,3.2vw,24px)}
+ #photobook{grid-template-columns:auto}#photo{width:min(80vw,52dvh)}
+ #photoStrip{grid-template-columns:repeat(6,1fr)}#photoStrip canvas{width:min(11.4vw,80px)}
+}
+/* A tablet that stands upright has room for a larger stage. */
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:6/10){
+ .salon{grid-template-rows:minmax(0,1.45fr) minmax(0,1fr)}
+ #clothes{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+}
+@media(max-aspect-ratio:1/1) and (max-height:680px){
+ .dollTools{box-shadow:0 0 0 2px #fff,0 3px 0 2px #bf6d12}#racks span{display:none}
+ .dollFrame{box-shadow:0 0 0 3px #fff,0 0 0 6px #ffbd24,0 5px 0 5px #ce7513}
+}
+@media(prefers-reduced-motion:reduce){#photobook.fresh .photoCard,.busy #luck svg,#dollWait i{animation:none}}

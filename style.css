@@ -42,6 +42,8 @@ h1,#logo{width:100%}#logo{filter:drop-shadow(0 .6vh .35vh #10477838)}
 .round,.secondary,kbd{--dark:#063e90;background:linear-gradient(#4ee3ff,#149bfa 49%,#0765db 97%);border-width:3px;box-shadow:inset 0 0 0 2px #0872dc,inset 0 5px 0 #aaf8ffab,inset 0 -4px 0 #064dc0,0 3px 0 var(--dark),0 6px 6px #07407550;filter:drop-shadow(0 1px 1px #0637753d)}
 .round{width:var(--round);height:var(--round);font-size:calc(var(--round)*.45)}.round svg,.secondary svg,kbd svg{filter:drop-shadow(0 2px 0 #00529c)}
 .round:before{left:16%;transform:rotate(-35deg);width:.39em}
+.round.off{--dark:#4b617f;background:linear-gradient(#dfe8f2,#a3b5cb 49%,#7288a5 97%);box-shadow:inset 0 0 0 2px #7288a5,inset 0 5px 0 #ffffffab,inset 0 -4px 0 #5d7390,0 3px 0 var(--dark),0 6px 6px #07407550}
+.round.off svg{filter:drop-shadow(0 2px 0 #4b617f)}
 .choose{flex-direction:column;gap:clamp(20px,6vmin,80px);padding-bottom:3vh}
 h2{font-size:min(8.4vmin,8vw);line-height:1.15;letter-spacing:-.03em;font-weight:900;color:#0752af;text-align:center;-webkit-text-stroke:.15em #fffdf2;paint-order:stroke fill;filter:drop-shadow(0 .055em 0 #ffbb38) drop-shadow(0 .07em .045em #1d54874d)}
 .tiles{width:min(88vw,137vh,1490px);display:flex;gap:3.3%;justify-content:center;align-items:center}
@@ -135,13 +137,20 @@ button{color:#13467c}
 #charts button{font-size:.84em;border-radius:1.4em;padding:.35em .87em;line-height:1.2}
 #charts [aria-pressed=true]{background:linear-gradient(#209efa,#0566cf);color:#fff;text-shadow:0 2px #075293}
 #ranks{font-size:.95em;list-style:none;padding:0;margin:0;width:100%;min-height:8em;display:flex;flex-direction:column;justify-content:center;gap:.18em}
-#ranks li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;text-align:left;background:#e6f4ff;border-radius:2em;padding:.16em .7em .16em .28em;gap:.52em;font-variant-numeric:tabular-nums}
+#ranks li{display:grid;grid-template-columns:2em auto minmax(0,1fr) auto;align-items:center;text-align:left;background:#e6f4ff;border-radius:2em;padding:.16em .7em .16em .28em;gap:.52em;font-variant-numeric:tabular-nums}
 #ranks li:nth-child(odd){background:#d3edff}
 #ranks .mine{box-shadow:inset 0 0 0 .11em #f7920d}
 #ranks li span:first-child{border-radius:1em;background:#197fdd;color:white;text-align:center;line-height:1.58}
 #ranks li:first-child{background:#ffefb0;color:#7e410e}
 #ranks li:first-child span:first-child{background:#ffac14;color:#6b3200}
-#ranks li span:nth-child(2){font-size:.91em;overflow-wrap:anywhere;line-height:1.08;unicode-bidi:plaintext}
+#ranks li span:nth-child(2){display:flex}
+#ranks:has(canvas+canvas) li span:nth-child(2){width:2.74em}
+#ranks li span:nth-child(3){font-size:.91em;overflow-wrap:anywhere;line-height:1.08;unicode-bidi:plaintext}
+#ranks small{font-size:.95em;font-weight:400}
+#ranks canvas{width:1.58em;height:1.58em}
+#ranks canvas+canvas,#holder canvas+canvas{margin-left:-.42em}
+#holder{display:inline-flex;vertical-align:middle;margin:-.5em .3em -.4em 0}
+#holder canvas{width:1.6em;height:1.6em}
 #where,#saved{font-size:.78em;color:#205d8b}
 .finish{width:min(84vw,133vh,1330px);padding:4vmin 2vmin;gap:3vmin}
 #end .result{padding:0;min-width:0;width:50%;gap:1.6vmin}
@@ -198,15 +207,18 @@ button{color:#13467c}
 .duo .pack:nth-child(2) b{background:#1262cf}
 .touch.duo{bottom:max(2vmin,env(safe-area-inset-bottom));inset-inline:max(2vw,env(safe-area-inset-left)) max(2vw,env(safe-area-inset-right))}
 #controls.arcade:not(.duo){inset-inline:max(4vmin,env(safe-area-inset-left)) max(4vmin,env(safe-area-inset-right))}
+/* Level and points move to a second row where the first one is too narrow for them. */
+@media(max-aspect-ratio:14/10){
+ #status{top:calc(max(env(safe-area-inset-top),var(--space)) + var(--round) + max(2.4vh,4vmin))}
+}
 @media(max-aspect-ratio:1/1){
  .guide .story{max-width:94%}
- #status{left:50%;top:calc(max(env(safe-area-inset-top),var(--space)) + var(--round) + 2.4vh)}
  #team{font-size:min(4vw,2.5vh)}
  [data-game="1"] #heroes .hero{height:17vh}
  [data-game="1"] #heroes{gap:2.1vh}
  [data-game="1"] #heroes .tiles{gap:1.85vh}
  #tools:not(:has(#hold[hidden])){gap:1.75vw}
- #hud{font-size:min(8vw,calc(var(--round)*.82))}
+ #hud{font-size:min(7.3vw,calc(var(--round)*.82))}
 }
 @media(min-aspect-ratio:1/1) and (max-aspect-ratio:13/10){
  #hud{font-size:min(5vw,calc(var(--round)*.8))}
@@ -243,7 +255,7 @@ button{color:#13467c}
 }
 @media(max-height:710px) and (max-aspect-ratio:1/1){
  #games,#heroes{padding-top:46px}
- #app:not([data-screen="cover"]) #tools,#return{--round:40px}
+ #app:not([data-screen="cover"]) #tools,#return,#games h2,#tracks h2{--round:40px}
  #games h2,#heroes h2{font-size:min(7vw,5.5vh)}
  #end .finish{margin:auto}
 }
@@ -252,40 +264,72 @@ button{color:#13467c}
 }
 
 
-/* Six games, all visible at once in either orientation. */
+/* Eight tiles, all visible at once in either orientation. */
 #games{gap:2.55vmin}
 #games h2{font-size:min(6.7vmin,66px)}
-#games .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:3vmin 3.5vmin;width:min(87vw,112dvh,1360px)}
-#games .game{width:100%;height:auto;flex-direction:column;border-radius:10% / 11%;border-width:clamp(3px,.55vmin,7px);transform:none}
+/* Four tiles in a row, or two on an upright screen. A last row that is not full stays in the middle. */
+#games .tiles{flex-wrap:wrap;gap:2.6vmin;width:min(93vw,150dvh,1720px)}
+#games .game{width:calc(25% - 2vmin);height:auto;flex-direction:column;border-radius:10% / 11%;border-width:clamp(3px,.55vmin,7px);transform:none}
 #games .game canvas{width:100%;height:auto;aspect-ratio:500/405;object-fit:cover}
-#games .caption{width:100%;height:2.1em;line-height:1.12;padding:.05em .2em .15em;flex-direction:row;font-size:min(2.56vw,3.04dvh,36px);letter-spacing:-.03em}
+#games .caption{width:100%;height:2.1em;line-height:1.12;padding:.05em .2em .15em;flex-direction:row;font-size:min(1.85vw,2.95dvh,34px);letter-spacing:-.03em}
 .space{background:#302280;box-shadow:0 .7vmin 0 #442386,0 1.1vmin 1.7vmin #2127747a}
 .space .caption{background:linear-gradient(#8263ff,#4b2ecb);text-shadow:0 .08em #321193}
-.race{background:#81e4fa;box-shadow:0 .7vmin 0 #027067,0 1.1vmin 1.7vmin #06545277}
-.race .caption{background:linear-gradient(#11cb98,#049780);text-shadow:0 .08em #00584a}
+.sling{background:linear-gradient(#7fd6ff,#d9f7b0);box-shadow:0 .7vmin 0 #2c6b1e,0 1.1vmin 1.7vmin #1f5a2a77}
+.sling .caption{background:linear-gradient(#7ed23c,#2f9a2f);text-shadow:0 .08em #1c6420}
+.game.sling .caption svg{filter:drop-shadow(0 2px 0 #1c6420)}
 .craft{background:linear-gradient(145deg,#fff284,#ff9ad7);box-shadow:0 .7vmin 0 #ad133b,0 1.1vmin 1.7vmin #91152677}
 .craft .caption{background:linear-gradient(#ff69bb,#e61a74);text-shadow:0 .08em #a50e57}
 #charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:1em}
 #charts button{padding:.37em .1em}
+/* Four tabs next to each other keep eight games in two rows, so that all ten scores stay in view. */
+@media(min-aspect-ratio:1/1){
+ #charts{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #charts button{font-size:.77em;padding-block:.47em}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #charts button{font-size:.88em;padding-block:.4em}
+}
 .fire.charging{background:linear-gradient(to top,#f12070 var(--charge),#65588b var(--charge));box-shadow:0 3px #4e3466}
 .fire.charging svg{opacity:.63}
-[data-game="3"] #demo,[data-game="4"] #demo{border-radius:8%;overflow:hidden}
+[data-game="3"] #demo,[data-game="6"] #demo{border-radius:8%;overflow:hidden}
 @media(max-aspect-ratio:1/1){
- #games{gap:2.5dvh;padding-top:clamp(42px,5.7dvh,68px)}
- #games h2{font-size:min(7vw,5dvh)}
- #games .tiles{grid-template-columns:repeat(2,1fr);width:min(90vw,48dvh);gap:2.1dvh 4vw}
- #games .caption{font-size:min(4vw,2.18dvh)}
- #games .cup{font-size:min(4.5vw,2.6dvh)}
+ #games{gap:2dvh;padding-top:max(var(--space),env(safe-area-inset-top))}
+ #games h2{font-size:min(5vw,5dvh);line-height:var(--round)}
+ #games .tiles{flex-direction:row;width:min(90vw,39dvh);gap:1.6dvh 3.4vw}
+ #games .game{width:calc(50% - 1.8vw)}
+ #games .caption{font-size:min(3.7vw,1.75dvh)}
+ #games .cup{font-size:min(4.5vw,2.3dvh)}
  #charts button{font-size:.77em}
  #end h2{font-size:min(6.75vw,1.8em)}
 }
 @media(max-height:540px) and (orientation:landscape){
- #games .tiles{width:108dvh}
+ #games{gap:2.2dvh;padding-top:0}#games h2{font-size:7.4dvh;line-height:1.1}
+ #games .tiles{gap:2.6dvh;width:min(80vw,146dvh)}
  #games .cup{font-size:3.6dvh}
  .guide .story{font-size:.93em}
 }
 @media(max-width:375px) and (orientation:portrait){
- #games .tiles{gap:2dvh 3vw}
- #games{gap:2dvh}
  .guide .story{font-size:.91em}
 }
+
+/* More than eight tiles: main.js deals them out over pages that lie on top of each other. */
+#games .tiles{display:grid}
+#games .page{grid-area:1/1;width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:inherit;transition:translate .32s ease-out,opacity .32s,visibility .32s}
+#games .page[inert]{visibility:hidden;opacity:0;translate:14vw 0}#games .page.before{translate:-14vw 0}
+.shelfBar{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3.4vmin,44px)}
+#pager{display:flex;align-items:center;gap:clamp(8px,1.6vmin,20px)}
+#pager .round{font-size:calc(var(--round)*.5);background:linear-gradient(#ffe44e,#ffab00 60%,#ff9302);--dark:#bf5704;box-shadow:inset 0 0 0 2px #f58b02,inset 0 5px 0 #fff387b0,inset 0 -4px 0 #ed6900,0 3px 0 var(--dark),0 6px 6px #71420766}
+#pager .round svg{filter:drop-shadow(0 2px 0 #b65a00)}
+#pager .round:disabled{opacity:.38;filter:saturate(.3);cursor:default}
+#nextGames:not(:disabled){animation:nudge 2.4s infinite ease-in-out}
+@keyframes nudge{0%,62%,100%{translate:0}74%{translate:.16em 0}86%{translate:-.03em 0}}
+#dots{display:flex;gap:.45em;font-size:clamp(14px,2.7vmin,30px)}
+#dots i{width:.8em;height:.8em;border-radius:50%;background:#fffdf2b8;box-shadow:0 0 0 .13em #17498f66;transition:background .2s,scale .2s}
+#dots .on{background:#ffb31c;box-shadow:0 0 0 .13em #b65a00;scale:1.2}
+/* On an upright phone the title stands halfway between the button on the left and those on the right. */
+#app{--extra:1}#app:has(#full:not([hidden])){--extra:2}
+@media(max-aspect-ratio:1/1) and (max-width:560px){
+ #tools{gap:1.75vw}
+ #games h2,#tracks h2{translate:calc(var(--extra)*-.5*(var(--round) + 1.75vw)) 0}
+}
+@media(max-aspect-ratio:1/1){#games.paged{gap:1.5dvh}#games.paged .tiles{width:min(90vw,37dvh)}}

@@ -1,0 +1,65 @@
+/* Graven: tile, energy, backpack, shop and controls. */
+.dig{background:linear-gradient(#ffd36b,#a9612d);box-shadow:0 .7vmin 0 #6b3416,0 1.1vmin 1.7vmin #5a2c1277}
+.dig .caption{background:linear-gradient(#c9803f,#8a4a1f);text-shadow:0 .08em #562a0e}
+.game.dig .caption svg{filter:drop-shadow(0 2px 0 #562a0e)}
+#app:not([data-game="8"]) :is(#dig,.digging),[data-game="8"] #status{display:none}
+[data-game="8"] #demo{border-radius:8%;overflow:hidden}
+
+/* Cookies are his energy. They sit where other games show hearts. */
+#dig .stock{position:absolute;top:max(var(--space),env(safe-area-inset-top));left:max(var(--space),env(safe-area-inset-left));right:calc(var(--corner,30vw) + var(--space)*.7);min-height:var(--round);display:flex;flex-wrap:wrap;align-items:center;gap:.5em .7em;pointer-events:none;font-size:clamp(15px,3.2vmin,36px);font-variant-numeric:tabular-nums}
+#dig.under .stock{top:calc(max(var(--space),env(safe-area-inset-top)) + var(--round) + var(--space)*.7);right:max(var(--space),env(safe-area-inset-right))}
+#larder{display:flex;padding:0 .3em;border-radius:3em;border:.12em solid #fffdf6;background:#154c9cb8;box-shadow:0 .12em .26em #083d7c4a}#larder canvas{width:calc(var(--round)*.8);height:calc(var(--round)*.8);margin:0 calc(var(--round)*-.045);filter:drop-shadow(0 2px 2px #12305a66)}
+.low #larder{animation:hungry .8s infinite ease-in-out}
+@keyframes hungry{50%{scale:1.07;filter:drop-shadow(0 0 7px #ff3b6b)}}
+.pill{display:flex;align-items:center;gap:.3em;height:1.75em;padding:0 .75em .06em .3em;border-radius:3em;border:.12em solid #fffdf6;color:#fff;background:#154c9cdf;box-shadow:0 .12em .26em #083d7c4a;text-shadow:0 .1em #123979;white-space:nowrap}
+.pill canvas{width:2.1em;height:2.1em;margin:-.3em 0 -.2em -.25em}
+#coins{background:#ffbb24;color:#743913;text-shadow:0 1px #ffdb91}
+.pill i{width:1.3em;height:1.3em;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fffbd0 0 9%,#ffe36a 24%,#ffc02c 60%,#e58b0d);box-shadow:inset 0 0 0 .1em #fff2a5,0 0 0 .1em #a3570a}
+#pouch.full{background:#e8246bdf;text-shadow:0 .1em #8f0c3e}#pouch.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-.22em) rotate(-3deg)}40%,80%{transform:translateX(.22em) rotate(3deg)}}
+#digNote{position:absolute;left:50%;top:21%;translate:-50% 0;margin:0;max-width:86vw;text-align:center;text-wrap:balance;opacity:0;pointer-events:none;font-size:clamp(17px,4.1vmin,46px);line-height:1.15;padding:.24em .9em .3em;color:#fff;border:.1em solid #fffdf6;border-radius:1.2em;background:#8a3fc9e8;text-shadow:0 .07em #4c1a7d;box-shadow:0 .12em .3em #0a2a4a55}
+#digNote.show{animation:tell 2.8s ease-out both}
+
+.digging{align-items:flex-end}.digging>div{display:flex;gap:clamp(8px,1.8vmin,20px)}.digging>div:last-child{flex-direction:column}
+.digging .round{flex:none;touch-action:none}.digging .right svg{transform:scaleX(-1)}.digging .rise svg{transform:rotate(90deg)}.digging .dive svg{transform:rotate(-90deg)}
+.digging .den{background:linear-gradient(#ff89bc,#f12070);box-shadow:inset 0 0 0 2px #de297a,inset 0 5px 0 #ffdeea99,inset 0 -4px 0 #df0056,0 3px 0 #990944,0 6px 6px #07407550}
+.digging .den svg{filter:drop-shadow(0 2px 0 #9c2163)}
+.touch.away{opacity:0;pointer-events:none;transition:opacity .4s}.away .round{pointer-events:none}
+.digging .call{animation:call .8s infinite ease-in-out;opacity:1}
+@keyframes call{50%{scale:1.16;filter:brightness(1.12) drop-shadow(0 0 9px #fff29a)}}
+
+/* The shop. */
+#shop{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;background:#2b165259;animation:open .25s ease-out;pointer-events:auto}
+#shop .paper{position:relative;flex-direction:column;gap:clamp(8px,2.2vmin,24px);width:min(92vw,158dvh,1420px);padding:3vmin 2.6vmin 3.4vmin}
+#shop h2{font-size:min(7.4vmin,64px);line-height:1}
+#shop header{display:flex;align-items:center;justify-content:center;gap:1em}
+#shop header .pill{font-size:clamp(16px,3.6vmin,38px)}
+#wares{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.4vmin,18px);width:100%}
+.ware{position:relative;display:flex;flex-direction:column;align-items:center;gap:.12em;min-width:0;padding:.35em .3em .6em;border-radius:1.1em;background:linear-gradient(#e6f5ff,#c8e6fb);border:.16em solid #fff;box-shadow:0 .22em 0 #7fb2da,0 .3em .5em #0b3f6c44;font-size:clamp(12px,min(2.5vmin,1.75vw),27px);line-height:1.15;color:#13467c}
+.ware canvas{width:min(100%,8.2em);height:auto}.ware b{font-size:1.14em}.ware small{font-size:.86em;color:#3b6793;white-space:nowrap}
+.dots{display:flex;gap:.28em;margin:.2em 0 .25em}.dots i{width:.72em;height:.72em;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 .13em #8db7d8}.dots .on{background:#ffb31c;box-shadow:inset 0 0 0 .13em #d97a06}
+.cost{display:flex;align-items:center;gap:.3em;padding:.12em .8em .18em .5em;border-radius:2em;font-weight:900;font-size:1.12em;color:#5c7090;background:#fff;font-variant-numeric:tabular-nums}
+.cost:before{content:"";width:1em;height:1em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffbd0 0 9%,#ffe36a 24%,#ffc02c 60%,#e58b0d);box-shadow:0 0 0 .08em #a3570a;filter:grayscale(.75)}
+.ready{background:linear-gradient(#fffbe0,#ffe48a);box-shadow:0 .22em 0 #e09a16,0 0 0 .2em #ffc62f,0 .5em .8em #7a4a1066}
+.ready .cost{color:#fff;background:linear-gradient(#5fd35a,#1f9e3f);text-shadow:0 .08em #0c6424}.ready .cost:before{filter:none}
+.ready canvas{animation:beckon 1.4s infinite ease-in-out}
+.top .cost{color:#b45f00;background:#fff3c0}.top .cost:before{display:none}.top .cost{padding-left:.8em}
+.bought{animation:bought .55s ease-out}@keyframes bought{30%{scale:1.13;rotate:-2deg;filter:brightness(1.25)}60%{scale:.97;rotate:1.4deg}}
+.poor{animation:shake .4s}
+#shop .main{font-size:clamp(20px,4.4vmin,50px);margin:0}
+#shop .main svg{transform:rotate(90deg)}
+@media(max-aspect-ratio:1/1){
+ #shop .paper{width:min(92vw,62dvh);padding:2.4dvh 3vw 2.8dvh;gap:1.7dvh}
+ #shop h2{font-size:min(8vw,4.6dvh)}
+ #wares{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.3dvh 2.2vw}
+ .ware{grid-column:span 2;font-size:min(3.35vw,2dvh)}.ware:nth-child(4){grid-column:2/span 2}
+ .ware canvas{width:min(100%,6.6em)}
+ #dig .stock{font-size:clamp(14px,4vw,30px)}
+ #digNote{top:19%}
+}
+@media(max-width:350px) and (orientation:portrait){.touch.digging .round{font-size:27px}}
+@media(max-height:540px) and (orientation:landscape){
+ #shop .paper{padding:2.6dvh 2vw 3dvh;gap:2dvh}.ware{font-size:min(3.3dvh,1.75vw)}.ware canvas{width:7em}
+ #dig .stock{font-size:clamp(13px,4.2dvh,22px)}
+ #shop .main{font-size:5.4dvh}
+}

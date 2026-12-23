@@ -45,6 +45,16 @@ function actor(c,id,x,y,size,dir,t,walk=0,state='ground',power=0){
   }
   c.restore();
 }
+// A round portrait from the cover, with a ring in the color of the hero. Without a hero it shows a question mark.
+function face(c,id,x,y,size){
+  const box=[[954,150,226],[1236,200,222],[1040,494,232]][id];
+  if(box){
+    c.save();c.beginPath();c.arc(x,y,size*.46,0,TAU);c.clip();
+    c.drawImage(art.cover,box[0],box[1],box[2],box[2],x-size/2,y-size/2,size,size);c.restore();
+  }else{oval(c,x,y,size*.46,size*.46,'#e8f1fa');label(c,'?',x,y+size*.03,size*.62,'#5a7898')}
+  oval(c,x,y,size*.475,size*.475,null,'#ffffff',size*.05);
+  oval(c,x,y,size*.42,size*.42,null,paints[id]||'#7d98b5',size*.07);
+}
 // The body, steering wheel and cockpit move about separate pivots.
 function pilot(c,role,id,x,y,h,t,turn=0,joy=0){
   const nod=Math.sin(t*[3.6,4.8,6][id]),dog=id===2;
@@ -78,9 +88,19 @@ function choiceArt(c,id){
     actor(c,id,238,519,396,1,0,0,'cast',.1);
   }else if(mode===2){
     rainbow(c,210,345,308,.6);actor(c,id,235,514,385,1,0,0,'jump',320);
+  }else if(mode===6){
+    Sling.portrait(c,id);
+  }else if(mode===7){
+    Circuit.portrait(c,id);
+  }else if(mode===8){
+    Dig.portrait(c,id);
+  }else if(mode===11){
+    Blocks.portrait(c,id);
+  }else if(mode===10){
+    City.portrait(c,id);
   }else{
     oval(c,240,290,207,207,band(c,0,74,0,502,['#1575de','#8ae7ff']),'white',11);
-    c.save();c.clip();pilot(c,mode-3,id,240,330,375,0);c.restore();
+    c.save();c.clip();pilot(c,0,id,240,330,375,0);c.restore();
     for(let i=0;i<3;i++)star(c,159+i*81,493-(i%2)*18,72);
   }
 }

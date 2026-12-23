@@ -102,6 +102,7 @@ function skyScene(c,w,h,t,theme,pan=0){
 function mapControls(){
   const duo=mode===1&&playerCount===2;
   const el=$('controls');el.replaceChildren();el.className='touch'+(mode?' arcade':'')+(duo?' duo':'');
+  if(games[mode].buttons===false)return;
   function button(parent,key,icon,name,cls=''){
     const b=document.createElement('button');b.type='button';b.className='round '+cls;
     b.dataset.key=key;b.setAttribute('aria-label',name);
@@ -115,8 +116,7 @@ function mapControls(){
     button(pack,i+'L','left',prefix+'Links');
     button(pack,i+'R','left',prefix+'Rechts','right');
     if(mode){
-      const [icon,action]=[null,['shoot','Schiet'],['left','Spring'],['shield','Schild'],
-        ['bolt','Turbo']][mode];
+      const [icon,action]={1:['shoot','Schiet'],2:['left','Spring'],3:['shield','Schild'],7:['brake','Rem']}[mode];
       button(pack,i+'F',icon,prefix+action,mode===2?'fire jump':'fire');
     }
     el.append(pack);

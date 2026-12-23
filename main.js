@@ -2,19 +2,26 @@
 let screenName='cover',ready=false,lastFrame=0,remainder=0;
 const held=new Set(), pointers=new Map();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const backTo={studio:'games',games:'cover',heroes:'games',guide:'heroes',run:'rest',rest:'resume',end:'heroes'};
+const backTo={studio:'games',dressup:'games',games:'cover',heroes:'games',guide:'heroes',tracks:'guide',lands:'guide',run:'rest',rest:'resume',end:'heroes'};
 const isField=s=>['run','rest','end'].includes(s);
-const titles=['Ballonpret','Bellenpret','Red de eenhoorn','Ruimteredding','Sterrensprint'];
+// Saved scores use a game's number, so it never changes. Numbers 4 and 5 belonged
+// to games that were removed. Assign a new game to the next free number, from 6 on.
+const titles=['Ballonvliegen','Bellenpret','Red de eenhoorn','Ruimteredding'];
 const games=[
   {start:startRun,resize:resizeGame,draw,update:(dt,inputs)=>step(dt,inputs[0].axis),
    result:()=>({points:run.meters+5*run.stars,detail:run.meters.toLocaleString('nl-NL')+' m',stars:run.stars})},
-  Bubbles,Rescue,Space,Race
+  Bubbles,Rescue,Space
 ];
+titles[6]='Katapult schieten';games[6]=Sling;
+titles[7]='Autoracen';games[7]=Circuit;
+titles[8]='Graven';games[8]=Dig;
+titles[11]='Blokkenwereld';games[11]=Blocks;
+titles[10]='Stadshelden';games[10]=City;
 let mode=0,playerCount=1,boardFrom='games',second=1,pickingSecond=false;
 const taps=new Set();
 function choice(){
   $('team').hidden=mode!==1;
-  $('who').textContent=playerCount===2?(pickingSecond?'Kies speler 2':'Kies speler 1'):mode===0?'Wie springt er mee?':'Wie speelt er mee?';
+  $('who').textContent=playerCount===2?(pickingSecond?'Kies speler 2':'Kies speler 1'):mode===0?'Wie springt er mee?':mode===8?'Wie gaat er met Bobbie mee?':mode===11?'Wie gaat er bouwen?':mode===10?'Wie helpt de stad?':'Wie speelt er mee?';
   for(const b of document.querySelectorAll('[data-players]'))b.setAttribute('aria-pressed',String(+b.dataset.players===playerCount));
   document.querySelectorAll('[data-hero]').forEach((el,i)=>{
     const taken=pickingSecond&&chosen===i;
@@ -41,7 +48,7 @@ function guide(){
     what='Schiet de bellen stuk. Pas op voor de kleintjes!';
     how=touch?'Loop met de pijltjes. Houd de ster vast om te schieten.':playerCount===2?
       '1  ·  A en D + W of spatie\n2  ·  ← en → + ↑ of Enter':'Loop met ← en →. Houd de spatiebalk vast om te schieten.';
-    tip='Pak de regenboog voor een schild, trage bellen of twee stralen.';
+    tip='Eén straal tegelijk! Pak de regenboog voor een schild, trage bellen of twee stralen.';
   }else if(mode===2){
     what='Volg de sterren en red de eenhoorn!';
     how=touch?'Loop met de pijltjes. Houd de roze knop vast om door te springen.':'Loop met ← en →. Houd de spatiebalk vast om door te springen.';
@@ -51,13 +58,46 @@ function guide(){
   }
   $('auto').textContent=what;$('steer').textContent=how;$('lesson').textContent=tip;demo(0);
 }
+// The menu shows eight tiles at a time. A new tile in index.html is enough: the next pages make themselves.
+const shelf={size:8,page:0,pages:[],turned:0};
+function turnPage(to){
+  shelf.page=clamp(to,0,shelf.pages.length-1);
+  shelf.pages.forEach((page,i)=>{page.inert=i!==shelf.page;page.classList.toggle('before',i<shelf.page)});
+  [...$('dots').children].forEach((dot,i)=>dot.classList.toggle('on',i===shelf.page));
+  $('prevGames').disabled=!shelf.page;$('nextGames').disabled=shelf.page===shelf.pages.length-1;
+}
+function makePages(){
+  const box=document.querySelector('#games .tiles'),tiles=[...box.querySelectorAll('.game')];
+  shelf.pages=Array.from({length:Math.ceil(tiles.length/shelf.size)},(_,i)=>{
+    const page=document.createElement('div');page.className='page';page.append(...tiles.slice(i*shelf.size,(i+1)*shelf.size));return page;
+  });
+  box.replaceChildren(...shelf.pages);
+  $('dots').replaceChildren(...shelf.pages.map(()=>document.createElement('i')));
+  $('pager').hidden=shelf.pages.length<2;$('games').classList.toggle('paged',shelf.pages.length>1);turnPage(0);
+  $('prevGames').addEventListener('click',()=>turnPage(shelf.page-1));
+  $('nextGames').addEventListener('click',()=>turnPage(shelf.page+1));
+  // A sideways swipe turns the page too. The tile under the finger must not start then.
+  let from=null;const menu=$('games');
+  menu.addEventListener('pointerdown',e=>{from=e.isPrimary?[e.clientX,e.clientY]:null});
+  menu.addEventListener('pointerup',e=>{
+    if(!from||!e.isPrimary)return;
+    const dx=e.clientX-from[0],dy=e.clientY-from[1];from=null;
+    if(shelf.pages.length>1&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){shelf.turned=performance.now();turnPage(shelf.page-Math.sign(dx))}
+  });
+  menu.addEventListener('click',e=>{if(shelf.turned&&performance.now()-shelf.turned<350){e.preventDefault();e.stopPropagation()}},true);
+}
+makePages();
 const toggleIcon=(id,icon,label)=>{
   const button=$(id);button.querySelector('use').setAttribute('href','#'+icon);
   button.title=label;button.setAttribute('aria-label',label);
 };
 function audioIcon(){
-  toggleIcon('music',Sound.muted?'mute':'sound',Sound.muted?'Geluid aan':'Geluid uit');
+  for(const [id,name,icon,crossed] of [['music','Muziek','note','noteOff'],['effects','Geluidjes','sound','mute']]){
+    const on=Sound.isOn(id);toggleIcon(id,on?icon:crossed,name+(on?' uit':' aan'));$(id).classList.toggle('off',!on);
+  }
 }
+// The M key: everything quiet, or back to how it was.
+function silence(){Sound.toggle();audioIcon()}
 function release(){
   held.clear();pointers.clear();taps.clear();
   document.querySelectorAll('.down').forEach(el=>el.classList.remove('down'));
@@ -69,26 +109,35 @@ function go(name){
   if(name==='ranking')boardFrom=previous;
   const resume=name==='resume';
   if(resume)name='run';
+  // Racing starts with a choice of course, building with a choice of island.
+  if(name==='run'&&previous==='guide'&&games[mode].list)name=games[mode].lobby||'tracks';
   if(screenName===name)return;
   release();
   if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
   $(screenName).hidden=true;$(name).hidden=false;
   screenName=name;$('app').dataset.screen=name;
-  $('world').hidden=!isField(name);
-  $('magic').hidden=isField(name)||name==='studio';
+  $('world').hidden=!isField(name)||mode===7||mode===10;
+  $('circuit').hidden=$('race').hidden=!isField(name)||mode!==7;
+  $('city').hidden=$('town').hidden=!isField(name)||mode!==10;
+  $('magic').hidden=isField(name)||['studio','dressup'].includes(name);
   $('hold').hidden=name!=='run';
-  $('return').hidden=!['heroes','games','guide','ranking','studio'].includes(name);
+  $('redo').hidden=name!=='run'||mode!==7;
+  $('return').hidden=!['heroes','games','guide','tracks','ranking','studio','dressup','lands'].includes(name);
   if(previous==='studio')Stickers.leave();
   if(name==='studio')Stickers.open();
+  if(previous==='dressup')Dressup.leave();
+  if(name==='dressup')Dressup.open();
   if(name!=='run')Sound.motor(0);
   Sound.quiet(name==='rest'||name==='end'||name==='ranking');
   if(name==='ranking')Scores.board(mode);
+  if(name==='tracks')Circuit.list();
+  if(name==='lands')Blocks.list();
   if(name==='heroes'){pickingSecond=false;choice()}
   if(name==='guide')guide();
   if(name==='run'){
     $('world').setAttribute('aria-label',titles[mode]);
-    $('status').hidden=!mode;
-    $('hud').hidden=mode>=4;
+    $('status').hidden=!mode||mode===7||mode===10;
+    $('hud').hidden=games[mode].hearts===false;
     mapControls();
     if(!resume)games[mode].start();else games[mode].resize();
     lastFrame=performance.now();remainder=0;games[mode].draw();
@@ -131,8 +180,9 @@ document.addEventListener('click',e=>{
   const button=e.target.closest('button');
   if(!button||button.hasAttribute('data-key')||button.disabled)return;
   Sound.init();
-  if(button.id==='music'){Sound.toggle();audioIcon();return}
-  Sound.fx('tap');
+  if(button.id==='music'||button.id==='effects'){Sound.toggle(button.id);audioIcon();return}
+  // A hero answers with a voice. A tap at the same moment makes the word hard to hear.
+  if(!button.dataset.hero)Sound.fx('tap');
   if(button.id==='full'){
     (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())
       .catch(()=>{$('full').hidden=true});
@@ -146,7 +196,7 @@ document.addEventListener('click',e=>{
     playerCount=Number(button.dataset.players);pickingSecond=false;choice();
   }else if(button.hasAttribute('data-hero')){
     const id=Number(button.dataset.hero);
-    if(id===2)Sound.fx('bark');
+    Sound.voice(id);
     if(pickingSecond)second=id;
     else if(playerCount===2){chosen=id;pickingSecond=true;choice();return}
     else chosen=id;
@@ -176,8 +226,8 @@ window.addEventListener('keydown',e=>{
   if(key==='Escape'||key==='KeyP'&&['rest','run'].includes(screenName)){
     e.preventDefault();back();return;
   }
-  if(key==='KeyM')return $('music').click();
-  const buttons=[...$(screenName).querySelectorAll('button:not([hidden]):not([type=submit])')].filter(b=>b.offsetWidth&&!b.disabled);
+  if(key==='KeyM')return silence();
+  const buttons=[...$(screenName).querySelectorAll('button:not([hidden]):not([type=submit])')].filter(b=>b.offsetWidth&&!b.disabled&&!b.closest('[inert]'));
   if(screenName!=='run'&&key.startsWith('Arrow')&&buttons.length){
     e.preventDefault();const index=buttons.indexOf(document.activeElement);
     const dir=key==='ArrowLeft'||key==='ArrowUp'?-1:1;
@@ -192,7 +242,7 @@ window.addEventListener('keyup',e=>held.delete(e.code));
 function point(e){
   const d=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-key]');
   if(d)return d.dataset.key;
-  if(mode===0)return e.clientX<innerWidth*.5?'0L':'0R';
+  if([0,7,10].includes(mode))return e.clientX<innerWidth*.5?'0L':'0R';
   return null;
 }
 function reflect(){
@@ -225,7 +275,7 @@ for(let i=0;i<19;i++){
 }
 async function load(){
   audioIcon();
-  await Promise.all(['cover','logo','players','blue','pink','friends','garden','stars','sky','poses','crew','roadside'].map(async name=>{
+  await Promise.all(['cover','logo','players','blue','pink','friends','garden','stars','sky','poses','crew','roadside','flyers','racepret','graven','grond','versieren','blokken','stad'].map(async name=>{
     const a=art[name]=name==='cover'?$('scene'):name==='logo'?$('logo'):new Image();
     if(!a.src)a.src='assets/'+name+'.webp';
     await a.decode();

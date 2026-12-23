@@ -53,7 +53,7 @@ const Bubbles=(()=>{
     const n=a.level,w=arcade.w,h=arcade.floor;
     a.balls=[];a.shots=[];a.drops=[];a.clear=0;a.intro=1.18;a.safe=2;a.popped=0;
     a.theme=Math.floor((n-1)/3)%3;
-    a.players.forEach((p,i)=>{p.x=w*(a.players.length===1?.5:i?.72:.28);p.cool=0;p.cast=0;p.walk=0;p.moving=false});
+    a.players.forEach((p,i)=>{p.x=w*(a.players.length===1?.5:i?.72:.28);p.cast=0;p.walk=0;p.moving=false});
     const count=Math.min(4,1+Math.floor(n/3)),base=n<=1?1:n<=4?2:3;
     // The total number of fragments is bounded. Positions, timing and colours vary forever.
     for(let i=0;i<count;i++){
@@ -102,11 +102,12 @@ const Bubbles=(()=>{
     a.intro=Math.max(0,a.intro-dt);a.safe=Math.max(0,a.safe-dt);
     for(let i=0;i<3;i++)a.boost[i]=Math.max(0,a.boost[i]-dt);
     a.players.forEach((p,i)=>{
-      const {axis,fire}=inputs[i];p.cool-=dt;p.cast=Math.max(0,p.cast-dt);p.moving=!!axis;
+      const {axis,fire}=inputs[i];p.cast=Math.max(0,p.cast-dt);p.moving=!!axis;
       if(axis){p.face=axis;p.walk+=dt*14}
       p.x=clamp(p.x+axis*dt*Math.min(417,w*.49),33,w-33);
-      if(fire&&p.cool<=0){
-        p.cast=.28;p.cool=a.boost[0]?.22:.45;
+      // One shot at a time. The next one leaves when the last has popped a bubble or left the screen.
+      if(fire&&!p.cast&&!a.shots.some(s=>s.i===i)){
+        p.cast=.28;
         for(const offset of a.boost[0]?[-32,32]:[0])a.shots.push({x:clamp(p.x+offset,9,w-9),y:h-45,i});
         Sound.fx('beam',p.id);
       }

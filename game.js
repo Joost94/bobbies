@@ -108,8 +108,9 @@ function thumbnails(){
     }
     for(const [x,y] of [[49,113],[394,204],[144,359],[457,99],[439,382]])sparkle(c,x,y,20);
   }
-  for(let i=3;i<games.length;i++)games[i].tile($('thumb'+i).getContext('2d'));
-  Stickers.tile($('thumb5').getContext('2d'));
+  games.forEach((game,i)=>game.tile?.($('thumb'+i).getContext('2d')));
+  Stickers.tile($('thumbStudio').getContext('2d'));
+  Dressup.tile($('thumbDressup').getContext('2d'));
   sprite($('gold').getContext('2d'),'star',42,42,82);
 }
 const GAP=146, HEIGHT=900, FLOOR=756, RISE=654, G=1020, SPACE=250, MOON=330, LIVES=5;

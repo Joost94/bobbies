@@ -25,7 +25,7 @@ This is a collection of small browser games made for the creator’s niece Arwen
 | [1. The people and the world](#1-the-people-and-the-world) | Character identity, personalities, preferences and comic continuity |
 | [2. How a game should feel](#2-how-a-game-should-feel) | First interaction, age-sensitive tuning, cooperation and Dutch copy |
 | [3. The visual language](#3-the-visual-language) | Shapes, color values, typography, scene layers, animation and sound direction |
-| [4. The six playable experiences](#4-the-six-playable-experiences) | Exact current behavior, tuning, past feedback and superseded requests |
+| [4. The playable experiences](#4-the-playable-experiences) | Exact current behavior, tuning, past feedback and superseded requests |
 | [5. Story material for future games](#5-story-material-for-future-games) | Original pitches and an example playthrough |
 | [6. The codebase](#6-the-codebase) | File map, loading, screens, loop, input, coordinates and rendering contracts |
 | [7. The art inventory](#7-the-art-inventory) | Every current WebP file, sprite rectangle, pose and drawing helper |
@@ -49,7 +49,7 @@ This is a collection of small browser games made for the creator’s niece Arwen
 
 **Project direction.** Arwen is the older sister, portrayed at about five in the original brief. She is a little taller than River. She is clever, brave, imaginative, often the first to make a plan, and especially fond of unicorns. Pink is her visual signature. She sees a way forward when someone needs help.
 
-**Look.** Long flowing golden-blonde hair, a small pink hair clip, bright expressive eyes, pink or raspberry raincoat with lighter trim, pink leggings and pale trainers. Keep the big open smile, rosy cheeks, soft rounded features and child proportions in the supplied portraits. Her coat hem and hair follow her momentum. In a vehicle, use pink accents and the matching role portrait. In Ballonpret she holds the pink cat-unicorn balloon.
+**Look.** Long flowing golden-blonde hair, a small pink hair clip, bright expressive eyes, pink or raspberry raincoat with lighter trim, pink leggings and pale trainers. Keep the big open smile, rosy cheeks, soft rounded features and child proportions in the supplied portraits. Her coat hem and hair follow her momentum. In a vehicle, use pink accents and the matching role portrait. In Ballonvliegen she holds the pink cat-unicorn balloon.
 
 **Make her recognizable through motion.** Let her lean into a decision, point to a glint, reach high on tiptoes, glide into a jump or trace a short arc with one raised hand. Her existing cheer is one arm stretched high. A satisfying result could open into a rainbow, light Sterre’s horn or turn the path ahead into flowers. Give her real decisions and moments of discovery.
 
@@ -59,7 +59,7 @@ This is a collection of small browser games made for the creator’s niece Arwen
 
 **Project direction.** River is the younger brother, portrayed at about three in the original brief. He is curious and loves animals, especially little creatures and insects. He notices things that other people walk past. Give him short, enthusiastic and sometimes funny observations. Let his discoveries solve real problems.
 
-**Look.** Slightly shorter, with a rounder toddler silhouette, chestnut-brown bowl-cut hair, dark brown eyes in the character brief, bright blue hooded raincoat with small dark dinosaur silhouettes, blue jeans and dark blue trainers with light soles. Keep his hair brown and the dinosaur print recognizable. In Ballonpret he holds the blue balloon. His vehicle trim is blue.
+**Look.** Slightly shorter, with a rounder toddler silhouette, chestnut-brown bowl-cut hair, dark brown eyes in the character brief, bright blue hooded raincoat with small dark dinosaur silhouettes, blue jeans and dark blue trainers with light soles. Keep his hair brown and the dinosaur print recognizable. In Ballonvliegen he holds the blue balloon. His vehicle trim is blue.
 
 **Make him recognizable through motion.** He can crouch to eye level with a beetle, point with both feet planted, tuck his knees in the air or fling both arms up when a tiny friend answers. Let the animal respond. A snail peeks out, a rabbit’s ears spring up, or a beetle copies his little hop. A creature that pauses for him is often more rewarding than a large number on a scoreboard.
 
@@ -69,7 +69,7 @@ This is a collection of small browser games made for the creator’s niece Arwen
 
 **Project direction.** Bobbie is the family’s miniature dachshund, a playful, expressive, cookie-loving companion and occasional accidental hero. Keep the spelling **Bobbie**. Bobbie can lead any game.
 
-**Look.** Black-and-tan long-haired miniature dachshund with a long low body, short legs, tan muzzle, eyebrows and paws, floppy feathered ears, expressive tail, dark reddish collar and a round gold name tag reading “Bobbie” when large enough to see. Preserve the long silhouette. Bobbie’s color accents are warm orange and gold. In Ballonpret the blue balloon string goes in the mouth.
+**Look.** Black-and-tan long-haired miniature dachshund with a long low body, short legs, tan muzzle, eyebrows and paws, floppy feathered ears, expressive tail, dark reddish collar and a round gold name tag reading “Bobbie” when large enough to see. Preserve the long silhouette. Bobbie’s color accents are warm orange and gold. In Ballonvliegen the blue balloon string goes in the mouth.
 
 **Make Bobbie recognizable through motion.** Nose first, body follows, ears trail, paws scurry, tail gives away the discovery. Try a play bow before a leap, a low sniff while searching, a quick rear-up when cheering, or a confused head tilt followed by a bark. Attach props to muzzle, collar, paws or a small harness. A cockpit can have a lower seat opening and room for ears. Keep the tag visible whenever framing allows.
 
@@ -120,7 +120,7 @@ These timings are suggestions. Introduce the first interaction right away, aim f
 
 ### Difficulty choices that fit this family
 
-1. **Start generous.** The creator explicitly slowed Bellenpret and later asked for fewer rocks in Ruimteredding. Vary *what* the player encounters before increasing *how many* or *how fast*. A single memorable moving obstacle can carry a whole lesson.
+1. **Start generous.** The creator explicitly slowed Bellenpret and later asked for fewer rocks in Ruimteredding. The endless Ruimteredding they requested after that still opens at the old, gentle pace. Vary *what* the player encounters before increasing *how many* or *how fast*. A single memorable moving obstacle can carry a whole lesson.
 2. **Ask for one intentional action at a time.** Automatic jumping, automatic acceleration, a guided trajectory or pieces that snap into place leave attention free for the interesting choice. A left/right pair plus one large action button is familiar. Free touch, tap-to-place and drag are natural for making things.
 3. **Support small hands.** A useful starting target is around 48–64 CSS pixels when space permits, with gaps between unrelated actions. Keep interactive art and invisible hit areas closely aligned. Give collectibles a generous reach and dangers a slightly smaller contact area. Try tapping the edge, hovering a finger over the target and holding a button too long.
 4. **Treat delayed reactions kindly.** Leave a clear route to the next safe object. Reserve neighboring lanes during spawns, buffer a jump slightly before landing, accept it a moment after an edge, or let a missed target come around again. Introduce movement slowly enough for a child to change their mind.
@@ -150,7 +150,7 @@ Use warm, everyday Dutch from the Netherlands. Talk directly to the player. Keep
 
 The existing guide has three short fields. Write the goal, the input for this device and one helpful hint. Use `navigator.maxTouchPoints > 0` for the text choice, while keeping keyboard and pointer input working together. Avoid controls that depend on reading a color word. Pair a green pad with chevrons, a jump with an upward arrow, and a shield with a shield shape.
 
-The earlier request to remove in-play text and a progress bar belongs specifically to Ballonpret. Other games already show compact status labels. Keep explanations on the guide, use icons first, and let the play area breathe. Use `nl-NL` number formatting and a comma for fractional seconds.
+The earlier request to remove in-play text and a progress bar belongs specifically to Ballonvliegen. Other games already show compact status labels. Keep explanations on the guide, use icons first, and let the play area breathe. Use `nl-NL` number formatting and a comma for fractional seconds.
 
 ## 3. The visual language
 
@@ -182,11 +182,11 @@ The current cover offers a useful model. A sunny garden and a luminous blue sky 
 | Navigation | `#4ee3ff` → `#149bfa` → `#0765db`, `#063e90` | Round blue buttons, white pictograms, deep lower edge |
 | Special action | `#ff89bc` → `#f12070`, `#65588b` | Pink when available, muted purple while recharging |
 | Hero accents in ID order | `#ff3883` · `#1889fa` · `#ff8316` | Arwen, River, Bobbie. Use for suits, vehicle trim or trails. |
-| Shared seven-color sequence | `#ff527e` `#ff9629` `#ffde3d` `#4ddd83` `#46cbff` `#7568ff` `#eb6ff3` | `hues` in arcade.js, fireworks, highlights and glitter paint |
+| Shared seven-color sequence | `#ff527e` `#ff9629` `#ffde3d` `#4ddd83` `#46cbff` `#7568ff` `#eb6ff3` | `hues` in arcade.js, fireworks, highlights and the sticker brush |
 | Painted rainbow | `#ff5679` `#ff9d37` `#ffe355` `#74e779` `#42ceff` `#7875fd` `#db7df5` | Rounded arc strokes and a subtle creamy glow |
 | Illustrated prop outlines | `#263260`, `#262353`, `#502352` | Deep indigo and plum preserve color in small shapes |
 
-Game captions have their own identities. Ballonpret uses gold, Bellenpret blue, Red de eenhoorn purple, Ruimteredding deep violet, Sterrensprint teal, and Stickers plakken pink. Give a new tile a color with enough contrast for a white caption. Its picture should still identify the game in grayscale.
+Game captions have their own identities. Ballonvliegen uses gold, Bellenpret blue, Red de eenhoorn purple, Ruimteredding deep violet, Katapult schieten grass green, Autoracen red, Graven earth brown, Bobbie versieren turquoise and Stickers plakken pink. Give a new tile a color with enough contrast for a white caption. Its picture should still identify the game in grayscale.
 
 ### Layout and type
 
@@ -228,24 +228,29 @@ This table mixes existing poses with directions for future animation. Check the 
 
 Use the actual supplied illustrations with these briefs. Text alone cannot reproduce a family likeness reliably. Inspect transparency on light and dark backgrounds, edge contamination from neighboring cells, face consistency and the smallest phone preview. For new work, use original designs and assets the creator has provided or cleared. A familiar game reference can describe a mechanic without borrowing a logo, character, level or soundtrack.
 
-## 4. The six playable experiences
+## 4. The playable experiences
 
-This is the working-tree snapshot. The menu has **five scored games and one creative studio**. The first five have numeric game IDs. The sixth opens a separate screen. Keep the distinction when adding a game.
+This is the working-tree snapshot. The menu has **scored games, Blokkenwereld and two creative screens**, Bobbie versieren and Stickers plakken. Each scored game has a numeric game ID. Blokkenwereld has one too, because it uses the hero choice, the guide and the pause menu, but nothing in it is scored. A creative screen has its own name instead, and no hero choice, score or Top 10. Keep the distinction when adding a game. IDs 4 and 5 belonged to removed games and stay unused. Katapult schieten has 6, Autoracen 7, Graven 8 and Stadshelden 10. On 23 December 2026 the numbers 9 to 12 were given to Bobbie versieren, Stadshelden, Blokkenwereld and the learning game Leren. New games count on from there. Bobbie versieren became a creative screen, so 9 is not in use. On 23 December 2026 the creator renamed Ballonpret to **Ballonvliegen**, Katapultpret to **Katapult schieten** and Racepret to **Autoracen**. Only the names that players see have changed. The IDs, file names and storage keys stay, so `ballonpret-muted`, `racepret-v1` and `racepret.webp` are still right.
 
 | Menu title | Entry | File and object | What the player does |
 | --- | --- | --- | --- |
-| Ballonpret | `data-game="0"` | `game.js`, adapter in `main.js` | Steer an endlessly bouncing character from the garden into space |
+| Ballonvliegen | `data-game="0"` | `game.js`, adapter in `main.js` | Steer an endlessly bouncing character from the garden into space |
 | Bellenpret | `data-game="1"` | `bubbles.js`, `Bubbles` | Pop bouncing bubbles, alone or with a second player |
 | Red de eenhoorn | `data-game="2"` | `rescue.js`, `Rescue` | Cross six platform courses to free the unicorn |
-| Ruimteredding | `data-game="3"` | `space.js`, `Space` | Fly the rocket through obstacles and rescue nine animals |
-| Sterrensprint | `data-game="4"` | `race.js`, `Race` | Steer an automatically accelerating car through three courses |
-| Stickers plakken | `data-go="studio"` | `stickers.js`, `Stickers` and `album.js` | Place reusable stickers and draw with glitter paint |
+| Ruimteredding | `data-game="3"` | `space.js`, `Space` | Fly the rocket through obstacles and rescue as many animals as possible |
+| Katapult schieten | `data-game="6"` | `sling.js`, `Sling`, with `tumble.js` | Launch a hero with a slingshot, topple toy blocks and cheer up every grumpy cloud |
+| Autoracen | `data-game="7"` | `circuit.js`, `Circuit`, with four `circuit-*.js` files and `three.min.js` | Race a 3D car to the finish in time and open the next of twelve courses |
+| Graven | `data-game="8"` | `dig.js`, `Dig`, with `dig-art.js` and `dig-ground.js` | Dig down with Bobbie, bring treasures home, buy better gear and find the golden bone |
+| Bobbie versieren | `data-go="dressup"` | `dressup.js`, `Dressup`, with `dressup-art.js` | Give Bobbie another fur color, other eyes and funny clothes, take him to six places and make photos |
+| Blokkenwereld | `data-game="11"` | `blocks.js`, `Blocks`, with twelve other `blocks-*.js` files, `blocks-models.js` and `three.min.js` | Build anything on a floating 3D island, finish an example, walk around in it and discover twelve surprises |
+| Stadshelden | `data-game="10"` | `city.js`, `City`, with nine other `city-*.js` files, `circuit-models.js` and `three.min.js` | Drive through a 3D canal city and save animals as Arwen, put out cheeky flames as River or catch thieves as Bobbie |
+| Stickers plakken | `data-go="studio"` | `stickers.js`, `Stickers` and `album.js` | Place, turn and resize reusable stickers and draw with a soft brush |
 
 ### How to interpret earlier game references
 
-Earlier requests used Doodle Jump as shorthand for automatic vertical bouncing, Bubble Trouble for splitting bubbles, classic Mario-style platformers for a journey with jumps and checkpoints, and Trackmania for a simplified time trial with ramps and boosts. The reusable part is the intuitive action. Build new layouts, art, names, jokes and sound cues around these three heroes. A first-time player should recognize the action from the preview even if they have never played the reference game.
+Earlier requests used Doodle Jump as shorthand for automatic vertical bouncing, Bubble Trouble for splitting bubbles, classic Mario-style platformers for a journey with jumps and checkpoints, Angry Birds for pulling back, letting go and watching things topple, Trackmania for a simplified time trial with ramps and boosts, Motherlode for digging down, coming home in time and buying better gear, and Lego and Minecraft for stacking blocks in a world of your own. The reusable part is the intuitive action. Build new layouts, art, names, jokes and sound cues around these three heroes. A first-time player should recognize the action from the preview even if they have never played the reference game.
 
-### Ballonpret
+### Ballonvliegen
 
 - Automatic bouncing with horizontal steering. Arwen has the pink balloon. River and Bobbie share the blue design. Bobbie holds its ribbon in the mouth. A distinct hanging pose appears on descent. The camera follows the ascent through the garden, clouds, rainbow and space.
 - Keep the in-play view free of explanatory text and a progress bar. Start with several reachable platform routes. Rows through index 32 are deliberately approachable. After that, narrow and moving platforms appear more often. Preserve the endless climb and the route back to safety.
@@ -256,10 +261,11 @@ Earlier requests used Doodle Jump as shorthand for automatic vertical bouncing, 
 
 ### Bellenpret
 
-- One or two players on one device. Choose distinct characters for co-op. The team shares five hearts, the score, power-ups and a single end result. Hold the action to keep shooting upward. Larger bubbles split into two smaller bubbles. Clear a wave to start another. Levels are endless.
+- One or two players on one device. Choose distinct characters for co-op. The team shares five hearts, the score, power-ups and a single end result. Each player has one shot in the air at a time. Holding the action fires the next one by itself. Larger bubbles split into two smaller bubbles. Clear a wave to start another. Levels are endless.
 - Preserve `bubbleSpeed = .70`. The simulation scales the bubble time step on both axes to preserve bounce height. Under Trage bellen the step gets an additional factor of .48. Keep player movement, shot speed and the real-world power-up duration independent of the slower bubbles.
 - Four radii, 19, 31, 48 and 69 logical units. Start with one modest bubble. The number of initial bubbles is capped at four, and the sky changes every three waves. The first pop and every fifth pop can drop a rainbow power-up.
-- Dubbelstraal, Regenboogschild and Trage bellen last nine seconds after pickup. The ordinary shot interval is .45 seconds, or .22 with the double shot. The damage grace period is 2.1 seconds. Recover a heart after every third cleared wave, capped at five.
+- Dubbelstraal, Regenboogschild and Trage bellen last nine seconds after pickup. The damage grace period is 2.1 seconds. Recover a heart after every third cleared wave, capped at five.
+- **One shot at a time.** The creator asked for this on 23 December 2026. A player can shoot when none of their own rays is in the air, so after a hit or when the ray has left the screen, and never within .28 seconds, the time the arm needs. The two rays of Dubbelstraal count as one shot. A miss takes about .6 seconds on a computer and 1 second on an upright phone, where the sky is higher. Players never wait for each other’s shots. Before this a held button filled the sky with rays and a player could hardly lose.
 - Each popped bubble gives `10 × (tier + 1)` points and one star in the result. A collected power-up gives 25 points. A cleared wave gives `25 × level`.
 - **Design lesson.** An older player can chase the smaller pieces while a younger one holds fire. Shared success is easier to understand than two competing score panels.
 
@@ -275,32 +281,130 @@ Earlier requests used Doodle Jump as shorthand for automatic vertical bouncing, 
 
 ### Ruimteredding
 
-- The selected hero is visible through a rocket porthole. Steering moves left and right. Rescue a rabbit, squirrel or unicorn by touching its glowing pod. Save nine animals to win. A star points to the next rescue lane.
-- The latest request was to make it easier, with fewer rocks and more kinds of obstacles. Each group consists of **one clear animal row and two rows with one obstacle each**. There is also a bonus star in the first obstacle row. Obstacle lanes exclude the current and next animal lanes. The first animal is centered. Later lanes are chosen from five positions, no more than half the full span away from the previous one.
-- Rotate through a spinning rock, a swaying satellite with solar panels, a slightly faster diagonally drifting icy comet and a purple storm cloud with moving lightning. Background planets are harmless. Collision is with the visible moving object, calculated after its lateral movement.
-- The normalized descent speed starts at .265 per second and increases by .024 per group of three rescues. Comets multiply this by 1.09. Spawn interval starts at 1.34 seconds and shortens by .06 per three rescues. The ship is at normalized height 1. A pod has 116 units of collection reach. Unshielded danger radii are 46–56.
-- Five hearts. The shield lasts 2.5 seconds and is available five seconds after activation. Show recharge on the pink control. A hit grants two seconds of safety. A rescue grants at least 1.55 seconds of safety. Restore a heart on every third rescue up to five.
-- A pod gives 120 points, a bonus star 15, and a shielded obstacle 20. The successful finish adds 40 per remaining heart. Collected stars and rescued animals have separate counters.
-- **Design lesson.** Reserve a safe route before spawning threats. Test a successful run with no shield. Optional defensive actions should give confidence.
+- The selected hero is visible through a rocket porthole. Steering moves left and right. Rescue a rabbit, squirrel or unicorn by touching its glowing pod. On 23 December 2026 the creator asked for an **infinite game with progressive difficulty**. There is no last level and no win. A run ends when all five hearts are gone, and its score can enter the top ten.
+- Three rescues complete a level. That gives a heart back, up to five, and shows the new level above the rocket. The status line reads “Level 2 · 4 gered”.
+- `pace(level)` holds the numbers that make the flight harder. Tune the game there. The first three levels play at the pace of the earlier nine-animal mission, which the creator had asked to make easier with fewer rocks and more kinds of obstacles. Keep that gentle opening.
+- Objects come down in rows. One animal row is followed by two obstacle rows. The spawner plans a route that shifts by at most one of the five lanes per row, and nothing dangerous comes down in it. In the first three levels the lanes of this animal and the next one stay open as well, and a star points to the next animal. From level 4 a row can close in around the route, and stars mark the route itself.
+- The descent speed is `.241 + .024 × level` play heights per second. The time between rows shortens from 1.34 seconds, but never below `.36 / speed`, and steering speeds up along with the descent. That keeps the route flyable at any level. The shield, its recharge and the safe moments after a rescue or a hit become less generous.
+- The first levels rotate through a spinning rock, a swaying satellite with solar panels, a slightly faster diagonally drifting icy comet and a purple storm cloud with moving lightning. Level 4 adds a fireball that falls 1.9 times as fast, after a warning sign and a glow in its lane. Level 6 adds a spiked ball that swings between two lanes. A new kind first comes down alone. Background planets are harmless. Collision is with the visible moving object, calculated after its lateral movement.
+- The ship is at normalized height 1. A pod has 116 units of collection reach and a star 72. Unshielded danger radii are 46–56. The shield starts at 2.5 seconds with five seconds between two uses. Show recharge on the pink control.
+- A pod gives `100 + 20 × level` points, a star 15 and a shielded obstacle 20. There is no bonus at the end. Collected stars and rescued animals have separate counters. Each level drifts through a haze of its own color.
+- **Design lesson.** Keep one safe route and let everything around it change. Test long runs with no shield. Optional defensive actions should give confidence.
 
-### Sterrensprint
+### Katapult schieten
 
-- A simplified original race with the feel of a time trial. The player steers and chooses when to boost. The car accelerates automatically. A little portrait above the track shows who is driving. The chase camera, bends, perspective road strips and scenery are drawn in 2D.
-- The three courses are **Bloemenbocht**, **Zonsondergang** and **Sterrennacht**. Course lengths are 485, 580 and 680 internal units. Each has a 2.5-second start wait. The combined timer excludes countdowns and finish celebrations.
-- Collect stars, use green-turquoise boost pads, take orange ramps, pass gates near one-third and two-thirds, then cross the checkered finish. Going wide slows the car and helps steer it back. There are no lost hearts or elimination. This is a useful template for a gentle noncombat challenge.
-- Manual turbo lasts 1.48 seconds and recharges in 4.4. A pad gives 1.7 seconds of boost and resets the charge. Ramps give a one-second jump. Gate, star, pad and ramp values are 100, 20, 40 and 60 points respectively. Add `max(0, round((150 - totalSeconds) × 55))` at the finish. The best elapsed time has a separate storage key.
-- **Design lesson.** A child can finish through persistence. More experienced hands can find a faster line, take a jump and improve a time.
+- On 23 December 2026 the creator asked for a game based on Angry Birds in which **the selected hero is shot instead of a bird**, endless, with lives and a hiscore. They described the heroes too. **River sits in a little airplane, Arwen rides a unicorn, and Bobbie hangs upside down while his tail turns like a helicopter rotor.** Keep those three flyers. Later that day they asked to correct Arwen’s legs and Bobbie’s tail. Arwen sits astride, with her thigh forward under the coat, a bent knee and her foot pointing ahead. Bobbie’s tail is one drawing that never leaves his back. The buildings, clouds, art and levels are original. Do not bring in birds, pigs or levels from the reference game.
+- Pull the hero back from anywhere on the screen and let go. The dotted line is the real flight path. Throwing forward works too, and a very short pull cancels. A level is cleared when every grumpy cloud is cheered up. The hero can fly through a cloud, bump it off a building or topple something onto it. Nobody gets hurt. A cheered cloud turns white, floats up and keeps watching from the sky.
+- Each flight has one extra trick, for a tap before the first bump. Sterre leaps again, the airplane speeds up and Bobbie hovers forward. In the first three levels “Tik!” or “Klik!” flies along until someone has tried it.
+- **Every hero has a flight sound**, which the creator asked for on the same day: a helicopter for Bobbie, a propeller plane for River and magic for Arwen. The helicopter speeds up and slows down with the tail, and the airplane rises in pitch with its speed. The magic is a wand along six bells with a trail of fairy dust, and it sounds again, higher, when Sterre leaps once more. The sound dies away after the first bump.
+- Keys work as well. ← and → turn, holding Space stretches the band and letting go launches. Pressing again in the air does the trick. There are no buttons over the scene. The module returns `buttons: false` and listens to pointers on `#run` itself.
+- There are five hearts. A level gives three to five turns, shown as little heroes waiting on the grass. When the turns are used up and a cloud is still grumpy, one heart goes and the turns come back. **The damage stays**, so every new try is easier. The full dotted line and a light pull toward nearby clouds help along as well. Every third cleared level gives a heart back. The run ends when all hearts are gone.
+- `build()` makes each level from `kits`, a list of small buildings with the first level they may appear in. A new building opens on a level of its own. There are fourteen, from a bench in level 1 to a castle in level 13. The simplest ones slowly make room, and from level 12 the first six only fill a spot where nothing else fits. The number of clouds grows from one to about seven.
+- New surprises arrive one at a time. Blocks are made of biscuit and wood at first, ice joins in level 5 and stone in level 8. Balloons carry a cloud from level 4 and sway from level 10. Clouds with an acorn cap take two bumps, from level 9. Every fifth level has one giant grump. The dotted line is complete for three levels and then shortens to just under half. The pull toward clouds is gone by level 7. The scenery changes every three levels. A portrait screen stacks floating islands in its extra sky, a landscape screen sets buildings side by side.
+- `tumble.js` holds the physics and knows nothing about the game. Its units are the units of the drawing, with y downward, the grass at 0 and gravity 850. The blocks sleep until the first bump. The strength of a full pull follows from the size of the scene, so every corner stays within reach. Rotating the device keeps the level and changes only the scale.
+- `flyer()` draws a hero anywhere, also on tiles, cards and stickers. `spin` turns the rotor and the propeller, `step` moves legs and paws. When the power changes, add a little to both in every frame, as `update()` does. A position worked out as clock times speed jumps at every change, and that is what made the tail seem loose before.
+- A cloud gives 100 points, and each next one in the same turn 50 more than the one before. Blocks give 10 to 30, a star 25, an unused turn 75 and a cleared level 25 times its number.
+- **Design lesson.** Let a miss change something. A tower that wobbles and falls a moment later is the best joke in the game, and it helps the next try.
+
+### Autoracen
+
+- On 23 December 2026 the creator asked for a **3D single-player racing game like TrackMania Nations Forever**, with simple 3D shapes, in the style of the other games. The player finishes a course within a certain time, and **a course finished in time opens the next one**. The courses, names, cars, animals and worlds are original. Do not bring in track blocks, names, cars or sounds from the reference game.
+- Every hero has a car. **Arwen drives a pink unicorn car** with a horn, flower wheels and a rainbow wing. **River drives a blue dinosaur car** with eyes, teeth and spikes. **Bobbie drives an orange dachshund car** with a nose, paw wheels and a bone as its wing, and his ears flap in the wind.
+- On the same day the creator asked for **drivers that look closer to the drawn characters, with more detailed faces**. They were made again in Blender after the three racer portraits in `crew.webp`, with the same leather goggles, striped helmets, jackets, freckles, lashes and fur. The enlarged portraits are also the paint on the 3D heads. A shader in `circuit-world.js` moves that paint, so eyes blink, look around and squeeze shut with joy, and mouths open. Hair and ears blow in the wind and the hands follow the steering wheel. The drivers look at the player during the countdown and put their arms up after a cup. Keep that likeness, and do not go back to dolls with dots for eyes.
+- After the guide comes the course map, the `#tracks` screen. Each button has an aerial picture and shows a lock, the time to beat or the cup that was won. The bronze time of a course opens the next one. The cup times below are in seconds, for bronze, silver and gold.
+
+| World | Courses and cup times | What is new there |
+| --- | --- | --- |
+| De bloementuin | Het tuinpad 24, 22, 20 · Het slakkenhuis 32, 30, 28 · De vlinderlooping 26, 24, 23 | Wide roads with soft rails, turbo strips, a spiral, the first looping and the first jump |
+| Het herfstbos | De eekhoornsprong 29, 27, 26 · Rondje molen 35, 33, 31 · De bladerglijbaan 33, 31, 29 | Jumps in a row, wooden bridges, a double bend, a slide |
+| Het toverbos | De maanboog 32, 30, 29 · Sterrenregen 35, 33, 31 · De kasteeltoren 41, 39, 37 | Night, steep banked bends, corkscrews, two loopings, a climb around a castle |
+| Het wolkenrijk | De regenboogbrug 29, 27, 26 · De ijswolk 35, 33, 32 · De eenhoornvlucht 48, 43, 40 | High above the clouds, rainbow roads, ice, pieces without rails |
+
+- The engine is always on. ← and → or A and D steer, ↓, S or Space brakes. On a touch screen each half of the screen steers and both together brake. Braking at speed lets the back wheels slide, which helps in a tight bend. R or Backspace goes back to the last gate. Enter, Delete or the round arrow at the top starts the course again at once.
+- **Nobody loses.** There are no hearts. The rails are soft, a fall brings the car back to the last gate and the fourth fall at the same spot carries it on to the next gate. When the time is up the race goes on to the finish, and the result says which time opens the next course.
+- **Stuurhulp** is on at first and has a switch on the course map. It follows the bend for a moment after each touch, corrects steering that would leave the road, keeps the nose straight before a jump and blows a flying car back above the road. A correction costs speed. A young child nearly always gets to the finish that way, while holding one button does not win a cup.
+- **The hare** runs at the pace of the next cup, so a child can see the time. Every gate says how many seconds the player is ahead of the hare or behind it. Once there is a personal best, a pale car repeats that run. Stars along the road are extra. They give a tiny push and are counted in the result.
+- A course is a chain of pieces in `Tracks.levels`, such as `.go(40)`, `.left(120,44,{bank:18})`, `.loop(11,1)`, `.jump({angle:12,speed:43})`, `.on('ice')` and `.gate()`. Lengths are metres and angles degrees. `jump` lays the landing where a car at that speed comes down. After changing a course, drive it with `Drive.pilot` and set the cup times again. Gold is about one second slower than that practised driver. The pictures on the course map are fixed images and need a new screenshot.
+- **Design lesson.** Give the clock a face. A child follows a running hare long before reading a stopwatch.
+
+### Graven
+
+- On 23 December 2026 the creator asked for a 2D game **in which Bobbie digs a hole, based on the classic online game Motherlode**. The player digs down, collects what lies there, comes home before the energy is gone, sells it, buys something better and goes deeper. The garden, finds, friends, names and art are original. Do not bring in the machine, minerals, texts or buildings of the reference game.
+- **Bobbie always digs**, with a miner’s helmet and a backpack. The hero choice asks “Wie gaat er met Bobbie mee?”. Arwen or River comes along on his red leash, runs behind him, hangs on when he flies and rides on his back in a narrow shaft. Whoever stays at home keeps the shop. Choosing Bobbie means that he goes alone and both children keep the shop. **Every hero has a garden of their own**, and the card shows how deep it is. The creator named only Bobbie as the digger, so this division was worked out while building.
+- ← → and ↓ dig, ↑ flies. His tail then turns like a helicopter rotor. He cannot dig upward. Tapping a spot sends him there by himself, along the easiest way, and holding a finger down makes him follow it. The pink button, Space or Enter flies him home through his own tunnels, which costs no energy. At the shop the same button opens it. The buttons stay on the screen with a mouse too.
+- **Cookies are his energy.** They take the place of hearts, at the top left. When they are gone he yawns and takes a nap. Half of his finds stay behind in a bundle that he can fetch later, and a balloon brings him home. Nothing else is lost and nobody loses. Cookies also lie in the ground.
+- At the shop everything is sold and the cookies are refilled without a button. The shop has five things, each in four steps, and opens by itself the first time that a child can pay for something.
+
+| Shop | What it changes | Values, step 0 to 4 | Prices |
+| --- | --- | --- | --- |
+| Klauwen | Digging speed. From step 4 he digs through boulders | 1, 1.5, 2.3, 3.4, 5 | 50, 380, 1700, 5800 |
+| Koekjes | Energy, five times this number | 6, 9, 14, 21, 32 | 40, 320, 1500, 5200 |
+| Rugzak | How many finds he can carry | 6, 8, 11, 15, 20 | 45, 350, 1600, 5500 |
+| Staart | Flying speed in tiles per second | 4.6, 6.2, 8.2, 10.8, 14 | 35, 260, 1200, 4400 |
+| Helm | Size of the light. Step 2 keeps out stink, step 3 lava | 2.6, 3.3, 4.1, 5, 6.2 | 60, 400, 1800, 6000 |
+
+- The garden is 24 tiles wide and 102 deep, and a tile counts as a metre. The six layers are garden soil, clay from 14, sand from 30, ice from 47, crystal from 64 and fire from 81. The dragon’s cave starts at 96. `hard` holds the seconds per tile and `heavy` the energy. Ten finds, from a bone worth 5 to a diamond worth 500, lie around a depth of their own in `taste`. Every layer has one chest.
+- Boulders are in the way, stink clouds and lava cost some energy. Nothing ends the game. `grow(seed)` makes the whole garden from one number, and opens a boulder where a tile would be locked in otherwise.
+- **Six friends live in the ground, and each has lost something.** Squirrel wants a golden acorn (8 m), rabbit a carrot (22 m), an egg a warm sunstone (39 m), the little visitor a star (56 m), Sterre a moonflower (73 m) and the little dragon a teddy bear (98 m). Each lost thing lies on the other side of the garden. A sign at the edge of the screen shows the way. A helped friend floats up in a bubble and lives in the garden from then on. The bar at the right shows all six and Bobbie’s depth.
+- **The ending.** The little dragon guards the golden bone, a hundred metres down. When it has its teddy back it carries everybody home in a basket, through all the layers, to a party on the grass. That gives 1000 extra points and the results. The next run is a new garden. The pause menu has “Nieuwe tuin” for starting over earlier, with a second tap to confirm.
+- The score is everything that was ever earned. One garden is one entry in the top ten, and it grows along with every sale. The stars in the result are the friends that were helped.
+- To tune, change `hard`, `heavy`, `shop`, `taste` and `cast` at the top of `dig.js`, and let the robot players dig a few dozen gardens afterwards. See section 12.
+- **Design lesson.** Make the way home one button. A child digs deeper when coming back is easy, and a nap that costs half a backpack is a joke instead of a punishment.
+
+### Bobbie versieren
+
+- On 23 December 2026 the creator asked for a game in which **the player changes the color of Bobbie’s fur and of his eyes and gives him funny clothes, like hats, shades and jackets, in the style of his drawing**.
+- It became a dressing room that works like Stickers plakken: a screen to make things on, without a hero choice, a goal, points or a Top 10. That was decided while building, and the creator has not confirmed it.
+- **Bobbie sits large in front of a mirror.** He is put together from his own drawings: body and tail from the sitting pose in `poses.webp`, face and name tag from `cover.webp`, ears from the astronaut in `crew.webp`. He breathes, blinks, wags, looks at the finger and lets his ears swing after his head. A touch makes his nose squeak, his ears flap, his tail wag and his belly tickle. On his head he barks and gets hearts.
+- The wardrobe has six racks. **Vacht** has twelve coats, for all of him or only for his head, ears, body or tail: black with tan, chocolate, blond, white, red, pink, purple, blue, green, rainbow, Dalmatian and tiger. **Ogen** has twelve pairs of eyes. **Hoeden**, **Brillen** and **Jassen** each have eleven things to wear and one tile for nothing. River’s dinosaur coat and Arwen’s pink coat are among the jackets. **Plek** takes him to the dressing room, garden, beach, castle, snow or space.
+- A tap puts something on and a second tap takes it off. Dragging it to Bobbie works too, and a pink ring around the stage shows where to let go. “Verras me!” rolls a whole outfit. One button takes a step back, up to sixty of them, and another takes everything off.
+- **The camera makes a photo**, with a name after the outfit such as Superbobbie, Dino-Bobbie or Kerstbobbie. In half of them somebody sneaks into the picture: Arwen, River, both of them, the rabbit, the squirrel or the unicorn. The photo book keeps the last twelve. There a child can put an outfit on again, save the photo as a PNG or throw it away.
+- The dressed-up Bobbies are for this screen and its stickers. In the other games he stays black and tan.
+- **To add clothes**, draw them in `hats.py`, `glasses.py` or `jackets.py` in the folder `versieren-bron`, outside the game, and run `export.py`. Then add the ID and a Dutch name to `racks` in `dressup.js`. A new coat needs no drawing. It is a line in `coats` with six colors from shade to light for his black hair (`dark`) and six for his tan hair (`tan`). Saved outfits contain the IDs, so do not rename them.
+- **Design lesson.** Leave out wrong choices. Everything goes with everything, every tap gets a cheer, and the same tap takes it back.
+
+### Blokkenwereld
+
+- On 23 December 2026 the creator asked for **a building game inspired by Lego and Minecraft, in the style of the other games, as a sandbox that leaves room for the creativity of the player**, and said yes to the proposal “Bobbies Blokkenwereld”. The blocks, animals, names and sounds are original. Do not bring in logos, figures, textures or sounds of either toy, and no studs on the blocks.
+- **A 3D island floats in the sky and a tap stacks a chunky, rounded block on it.** There is no goal, enemy, clock, heart, score or Top 10, and nothing can go wrong. It has a game ID all the same, because it uses the hero choice, the guide and the pause menu.
+- After the guide a child chooses an island on the `#lands` screen. The upper row has new ones of grass, beach, snow or cookie, and the islands that were made before, twelve at most. “Maak het af!” below it has six half-built examples: a doghouse, castle, tree house, rocket, pirate boat and candy house. Islands are saved by themselves, and “Eilanden” in the pause menu leads back here.
+- **Five trays.** Blokken has 14 kinds. Dingen has 19 ready-made pieces, such as a door, roof, slide, tree, lamp and cake. Verven has 13 colors and a sponge. Dieren has 12 animals. Graven has a paw for one block and one for a big bite. **Arwen paints, River brings the animals and Bobbie digs**, whoever was chosen. The chosen hero helps with stacking and is the one who walks around.
+- A tap or click builds. Dragging turns the island. Holding and then sweeping makes a whole row, which stays in one layer. Two fingers or the wheel zoom. An item can also be dragged out of the tray, and an animal or a hero can be picked up and put down elsewhere. Up to two hundred steps can be taken back.
+- **The pieces think along.** A door or window goes into a wall instead of in front of it. Stairs and slides run on until they reach the floor, roofs join, water falls over an edge, and whatever stands on something that is dug away comes down with it. Eggs with a baby dinosaur and treasure chests are hidden in the earth.
+- **Twelve surprises come from combining things.** A cloud beside water gives rain and a rainbow, three blocks of snow become a snowman that walks, water beside candy turns into pink lemonade. A waterfall, butterflies, a rainbow piano, a Christmas tree, a cake party, an egg, a treasure, Bobbie in his basket and fireflies are the others. The magic book keeps what was found. A tap on a page with a question mark shows what is needed for it.
+- **In an example, lights show where something is missing**, always in the lowest layer that is not finished. The magic block fills in what belongs there, and every other block is right as well. The camera goes along to the next lights. When all are filled there are fireworks, and the island is an ordinary island from then on.
+- The boots button lets the chosen hero walk around: through doors, up stairs, down slides, bouncing on a trampoline, playing the rainbow piano and sitting on a chair. A tap sends the hero there, and arrows with the space bar work too. At night windows and lamps glow and everybody goes to sleep. The camera makes a photo with a white frame, which can be saved as a PNG.
+- These things were decided while building, and the creator has not confirmed them: the six examples, the magic book, the kinds of island, night, the heroes who help, no place in the Top 10.
+- **To add something.** A new block gets a new number in `kinds` in `blocks-world.js`, a painted side in `blocks-paint.js` and a place in `trays` in `blocks.js`. The numbers are saved with every island, so never change or reuse one. Animals are in `species` in `blocks-life.js`, surprises in `list` and `check()` in `blocks-magic.js`, examples in `blocks-plans.js`. Models and pictures are made in the folder `blokken-bron`, outside the game.
+- **Design lesson.** Make every tap land somewhere sensible, and let the game do the fiddly half. A child who taps a wall with a door wants a house with a door.
+
+### Stadshelden
+
+- On 23 December 2026 the creator asked for **a 3D driving game inside a colorful city inspired by old Amsterdam**, with the colors and graphics of the other games. Arwen drives an ambulance and saves animals. River drives a fire engine and puts out fires. Bobbie is a 3D model of himself, a long-haired black-and-tan dachshund, and chases criminals. The creator added that it is **for children aged 3 to 7, so everything stays kid friendly**.
+- **A round has five jobs** and ends with a party on the square in front of the church. A short film shows who needs help. Stars on the road, an arrow and a beam of light lead the way, and the car stops by itself when it arrives. There are no hearts, no clock and no game over, so every child finishes a round. The jobs grow a little: one hurt animal and later two, three flames and at the end seven, one bite and later two.
+- **Arwen** strokes a sad animal until it is happy. It hops into the ambulance, and the animal doctor gives it a plaster. There are eight kinds, such as a cat, a duck and an owl. **River** sprays little flames with naughty faces out of the upper windows. No house is damaged, and the neighbors come out to cheer below a rainbow. **Bobbie** runs after a thief who carries the cheese, sausages, cake, stroopwafel or teddy bear on his head, and bites the seat out of his trousers. The thief sits down in underpants with hearts, says “Sorry!”, and the policeman thanks Bobbie. Nobody gets hurt, and nobody is locked up.
+- **The driving helps small hands.** Without a press the car follows the way by itself. An arrow turns into a side street if there is one on that side, and otherwise the car only moves over in its lane. It keeps away from the edge, slows down for a bend and finds a new way after a detour. Whoever stays lost for long gets more and more help. Stroking starts by itself after three seconds and spraying after four.
+- The pink button gives the siren with extra speed. With Bobbie it is a bark and a sprint, and a thief nearby jumps with fright. Thieves slow down to tease and get tired, so they never escape.
+- **The city is made in code.** `city-map.js` lays out a round town with the church in the middle, three canals, twelve streets and 422 houses with stepped, neck, bell and spout gables. The shops only have ordinary names such as BAKKER and KAAS. There is no real shop, brand or street name in it. Every round has another moment: a sunny day, snow, sunset, or night with lanterns.
+- **Points go to the Top 10**, from 2 for a star to 250 for a thief. Every ride has a fixed number of stars and turns that count, so driving in circles does not pay, and the three heroes earn about the same in a round.
+- These things were decided while building, and the creator has not confirmed them: the name, rounds of five jobs with a party, no hearts, the four moments, how much the car helps, the points, and the thieves with their underpants.
+- **The camera of the short films** looks for its own distance, so that the hero and the faces fit on every screen. It stays out of the houses with `open()` in `city-map.js`, and a lamp post closer than 1.6 m is not drawn. After a change to a film, run `camera.js` in the folder `tests/stadshelden`, outside the game. It plays a whole round and tells when the camera is inside something.
+- **To tune it.** Speeds are in `kinds` in `city-drive.js`, and how fast a thief runs is in `flee()` below it. The numbers of animals, flames and bites are the short lists in `help()`, `douse()` and `chase()` in `city.js`, and `jobs` is the length of a round. Models, pictures and sound recipes are made in the folder `stadshelden-bron`, outside the game.
+- **Design lesson.** Let the game do the driving and the child do the helping. A three-year-old who presses nothing still arrives, and the seven-year-old beside them can steer every bend.
 
 ### Stickers plakken
 
-- A white 1500 × 1000 sheet opens directly from the menu. No character selection, countdown, score or win condition. The starting sticker is the unicorn. The current album has 108 reusable designs from the five games, spread over 12 sheets.
+- A white 1500 × 1000 sheet opens directly from the menu. No character selection, countdown, score or win condition. The starting sticker is the unicorn. The album holds reusable designs from all the games, at most nine to a sheet.
 - Choose a sticker, tap empty paper repeatedly to stamp copies, or drag from the tray. Tap and drag a placed sticker to reposition it and bring it forward. Resize with minus and plus. Remove the selection with the bin or drag it to the bin. Repeated copies remain independent objects.
-- Kwast offers rainbow, pink, orange, yellow, green, blue, purple, lilac and an eraser. Three stroke widths are 16, 36 and 70 in sheet coordinates. Paint has shine and little star glints. Erasing paint leaves stickers intact. New sheet, undo, redo and local autosave are part of the experience. The download control can export a PNG when the browser permits reading the canvas.
+- **Turning a sticker** was a request of 23 December 2026. Drag the round blue knob at the corner of the selection, tap the turn button in the toolbar for 15°, hold it to keep turning, or press R. On a touch screen two fingers turn and resize together. A sticker settles by itself when it is almost upright or at a quarter turn.
+- Kwast offers rainbow, pink, orange, yellow, green, blue, purple, lilac and an eraser. On the same day the creator asked for a brush **like the one in Photoshop, with a soft outside and without the stars**. A stroke has a solid heart and fades out at its edge. Keep glitter, gloss and outlines out of the paint. Three stroke widths are 16, 36 and 70 in sheet coordinates. With a mouse the cursor is a ring as wide as the brush. Erasing paint leaves stickers intact. New sheet, undo, redo and local autosave are part of the experience. The download control can export a PNG when the browser permits reading the canvas.
 - **Design lesson.** Reuse the world the children already love. A new creature becomes more valuable when a child can also use it in a drawing later.
 
 ### Retired content
 
-The creator first described changes to Zwaailicht and then explicitly asked to remove the game and its assets. The removal is the current direction. There is no emergency-vehicle game, city background, rescue-uniform sheet, siren, score tab or help module in this snapshot. The shared crew sheet retains astronaut and racer rows only. The red helicopter is still used by Ballonpret and the album. Preserve it. Avoid restoring old game code from superseded patches. See section 10 for the old numeric ID.
+The creator first described changes to Zwaailicht and then explicitly asked to remove the game and its assets. The removal is the current direction. None of its code, art, sounds or scores are in this snapshot. Stadshelden has an ambulance and a fire engine too, but the creator asked for it later as a new game, and everything in it was newly made. The shared crew sheet retains astronaut and racer rows only. The red helicopter is still used by Ballonvliegen and the album. Preserve it. Avoid restoring old game code from superseded patches. See section 10 for the old numeric ID.
+
+Sterrensprint, the 2D race with game ID 4, was removed on 23 December 2026 at the creator’s request, together with `race.js` and its stickers. Autoracen took its place with new 3D cars and scenery, and uses the old racing sounds. The scenery in `roadside.webp` is now the background of Katapult schieten. The racer portraits in `crew.webp` are the example for the drivers in Autoracen. The creator also wanted the stickers of that scenery gone, so keep those trees, the windmill, the lighthouse and the castle out of the album. The lightning bolt sticker went too, because it was the turbo sign. Its icon in `index.html` is free for another game. A saved sheet opens without the Sterrensprint stickers it contained. Old Sterrensprint scores stay in the browser and are no longer shown.
 
 ## 5. Story material for future games
 
@@ -368,28 +472,67 @@ For a garden rescue, start with one rabbit waving at the center. Show a dew drop
 
 ### Architecture at a glance
 
-A static HTML, CSS and JavaScript application using HTML Canvas 2D and Web Audio. It can run from a local folder or a static web host such as GitHub Pages. There is no bundler, dependency installation, backend, game engine or remote asset service required to play. Earlier conversations discussed other technologies. The running collection is plain browser JavaScript. Keep the low-friction deployment unless a new request genuinely requires a change.
+A static HTML, CSS and JavaScript application using HTML Canvas 2D and Web Audio. Autoracen, Blokkenwereld and Stadshelden also use WebGL through three.js, which is included as a local file. The collection can run from a local folder or a static web host such as GitHub Pages. There is no bundler, dependency installation, backend, game engine or remote asset service required to play. Earlier conversations discussed other technologies. The running collection is plain browser JavaScript. Keep the low-friction deployment unless a new request genuinely requires a change.
 
-Paths in this guide are relative to the project root containing `index.html` and `.nojekyll`. Keep references relative so a Pages project in a subdirectory works. Preserve file name case on a case-sensitive host. The last inspected script/cache suffix is `?v=stickers1`. Update changed resource URLs together when a release needs fresh caches.
+Paths in this guide are relative to the project root containing `index.html` and `.nojekyll`. Keep references relative so a Pages project in a subdirectory works. Preserve file name case on a case-sensitive host. All scripts and stylesheets in `index.html` share one cache suffix, `?v=kerst32` at inspection. Raise the number on all of them together whenever one of these files changes.
 
 | File | Primary responsibilities | Inspect when adding |
 | --- | --- | --- |
 | `index.html` | Cover, inline SVG symbol sheet, menu, screens, canvases, touch controls container, score form, script order | New tile, canvas IDs, alternate screen or action icon |
 | `style.css` | Shared artwork framing, typography, spacing, HUD, controls, responsive overrides | Tile identity, grid growth, guides, safe areas and touch reach |
-| `music.js` | Shared `Sound` engine, music, cues, motor, mute and page visibility | New sounds and stopping loops on exits |
-| `game.js` | Global helpers, `art`, `atlas`, `field`, `ctx`, `chosen`, `hero`, `thumbnails` and Ballonpret | New sprites, game art, thumbnail ownership |
+| `music.js` | Shared `Sound` engine, music, cues, hero voices, motor, a switch each for music and effects, page visibility | New sounds and stopping loops on exits |
+| `game.js` | Global helpers, `art`, `atlas`, `field`, `ctx`, `chosen`, `hero`, `thumbnails` and Ballonvliegen | New sprites, game art, thumbnail ownership |
 | `arcade.js` | `arcade` dimensions, fitting, sky themes, paint, particles, hearts, status and `mapControls` | Most new action games |
-| `characters.js` | `poses`, `crew`, `frame`, `actor`, `pilot`, `roadside`, `choiceArt` and path helpers | Hero portraits, poses and prop drawing |
+| `characters.js` | `poses`, `crew`, `frame`, `actor`, `pilot`, `face`, `roadside`, `choiceArt` and path helpers | Hero portraits, poses and prop drawing |
 | `bubbles.js` | `Bubbles`, wave physics, cooperative players, orb, ray, gem | Local two-player actions and bounded waves |
 | `rescue.js` | `Rescue`, six paths, spring jumps, flags, creatures and magical scenery | Side-scrolling, checkpoints and stage progression |
-| `space.js` | `Space`, safe lanes, spawns, shield, rocket and pods | Lane games, controls with cooldowns, mission completion |
-| `race.js` | `Race`, road projection, courses, boost, time and motor | Vehicle motion, timed performance with no hearts |
+| `space.js` | `Space`, `pace(level)`, the open route, spawns, shield, rocket and pods | Lane games, controls with cooldowns, endless difficulty |
+| `tumble.js` | `Tumble`, a small physics engine with boxes, roofs, balls, friction and sleeping stacks. No drawing and no game rules | Games in which things fall, roll or pile up |
+| `sling.js` | `Sling`, the three flyers, `kits`, block materials in `stuff`, the clouds, aiming with a finger and the camera | Pointer input in a scored game, generated levels |
+| `circuit-tracks.js` | `Tracks`, the pen that builds a course from pieces, and the twelve courses with their cup times. No drawing | New courses |
+| `circuit-drive.js` | `Drive`, rolling, jumping, landing, going back to a gate, the steering help and the practised driver `pilot`. No drawing | Handling and help for young children |
+| `circuit-world.js` | `CircuitWorld`, the WebGL renderer, the four worlds, roads, cars, shadows and sparks | 3D scenery and light |
+| `circuit.js` | `Circuit`, the game itself. Course map, countdown, camera, clock, hare, ghost, cups, menu pictures and stickers | A game with levels to choose from, or with times instead of points |
+| `circuit.css` | Autoracen tile, course map, dashboard and cups | A screen with many buttons |
+| `circuit-models.js` | The 3D models, their texture and the painted faces and outfits of the drivers, packed by a script from Blender models. Do not edit it by hand. The sources are outside the game, in the folder `racepret-bron` | New 3D models |
+| `dig-art.js` | `DigArt`, every drawing of Graven. Bobbie with moving paws, tail and gear, the finds, friends, shop and basket | Small treasures and props, a character made of loose parts |
+| `dig-ground.js` | `DigGround`, the layers, boulders and tunnels with their rounded edges. It keeps the picture in blocks of 6 × 6 tiles and repaints only what changed | A world that the player digs or builds |
+| `dig.js` | `Dig`, the game itself. The garden, finding the way, energy, shop, friends, saving, sounds and the ending | A game with progress that is saved, tapping where to go |
+| `dig.css` | Tile, cookies, backpack, shop and buttons of Graven | A shop or another card over the scene |
+| `dressup.js` | `Dressup`, the dressing room. Coats, eyes and racks, coloring the fur, Bobbie’s movements, the six places, sounds, photos and saving | A character that changes color or clothes, a photo book |
+| `dressup-art.js` | All drawings of Bobbie versieren as text: Bobbie in loose parts with maps for his fur, 33 things to wear and the dressing room. Packed by `export.py` in `versieren-bron`. Do not edit it by hand | New clothes |
+| `dressup.css` | Tile, stage, wardrobe and photo book | A screen with a stage beside a cupboard, also upright |
+| `blocks-world.js` | `BlockWorld`, the island of 24 × 24 columns, all kinds with their fixed numbers, where a piece lands, undo and packing an island for saving. No drawing | New blocks and pieces |
+| `blocks-paint.js` | `BlockPaint`, the painted sides of the blocks, drawn in code on one sheet | How a block looks |
+| `blocks-mesh.js` | `BlockMesh`, rounded blocks with soft shade in the corners, the loose pieces and the materials | 3D shapes and shaders |
+| `blocks-scene.js` | `BlockScene`, the WebGL renderer, sky, water, shadow, night, sparks, the block under a finger and pictures of the island | 3D scenery, light and photos |
+| `blocks-dog.js`, `blocks-life.js` | `BlockLife`, the twelve animals, the walking heroes and how they move and look | New animals |
+| `blocks-walk.js`, `blocks-herd.js` | `BlockWalk`, walking, climbing, sliding and finding the way over blocks. `BlockHerd`, what heroes and animals do by themselves | Characters that live in a world a child builds |
+| `blocks-sound.js` | `BlockSound`, a sound for every kind of block, animal voices, water and bells | Sounds that are calculated |
+| `blocks-magic.js` | `BlockMagic`, the twelve surprises, rain and the rainbow | New surprises |
+| `blocks-plans.js` | `BlockPlans`, the six examples | New examples |
+| `blocks-art.js` | `BlockArt`, the boxes in `blokken.webp`, the menu tile, guide, hero cards, magic book and stickers | Small pictures of blocks and pieces |
+| `blocks.js` | `Blocks`, the game itself. Trays, fingers and keys, camera, examples, saving, photos and the choice of islands | Building with touch, several saved worlds |
+| `blocks-models.js` | The 3D models of the pieces, animals and heroes, packed by a script from Blender models. Do not edit it by hand. The sources are outside the game, in the folder `blokken-bron` | New 3D models |
+| `blocks.css` | Tile, trays, magic book, photo and the choice of islands | A screen with a tray at the bottom |
+| `city-map.js` | `CityMap`, the plan of the round town: streets, canals, bridges, houses, and the way to a goal. No drawing | Another street plan, finding a way |
+| `city-town.js` | `CityTown`, builds the houses, quays, bridges and squares as triangles from that plan | Gables, shop fronts and buildings |
+| `city-props.js` | `CityProps`, trees, lamps, bicycles, stalls, boats, name boards and the people who live there | What stands in the streets |
+| `city-world.js` | `CityWorld`, the WebGL renderer, the four moments of the day, water, snow, shadow, sparks, and dissolving whatever comes too close to the camera | 3D scenery and light |
+| `city-dog.js` | `BobbieRig`, how the 3D Bobbie stands, walks, runs, sits and barks. It knows nothing about drawing | Bobbie in another 3D game |
+| `city-crew.js` | `CityCrew`, the ambulance, the fire engine, Bobbie, the animals, thieves, flames, townspeople and the water jet | Moving characters |
+| `city-drive.js` | `CityDrive`, driving with all its help, and how thieves run away. No drawing | Handling, speed and help for young children |
+| `city-sound.js` | `CitySound`, animal voices, sirens, water, church bells and cheering children, all calculated | Animal voices |
+| `city.js` | `City`, the game itself. Loading, rounds, the three missions, the party, camera, words on the screen, menu pictures and stickers | A new mission |
+| `city-models.js` | The 3D models, packed by a script from Blender models. Do not edit it by hand. The sources are outside the game, in the folder `stadshelden-bron` | New 3D models |
+| `city.css` | Tile, words on the screen and the curtain between scenes | Large, few words over a 3D scene |
+| `three.min.js` | three.js 0.188.0 under the MIT License. Only the parts that Autoracen uses, as one classic script. Blokkenwereld and Stadshelden need no others | Updating the library |
 | `album.js` | `makeAlbum()`, named pages and draws keyed by stable ID | Each reusable new element or menu illustration |
-| `stickers.js` | `Stickers`, sheet, pointer capture, layers, history, save, export | Direct manipulation and separate creative screens |
+| `stickers.js` | `Stickers`, sheet, pointer capture, turning, the brush, layers, history, save, export | Direct manipulation and separate creative screens |
 | `stickers.css` | Sticker-specific responsive paper, controls, tray and palette | More pages or altered tray dimensions |
-| `scores.js` | `Scores`, local top tens, optional names, end image and congratulations | New game score key, prize, victory and board |
+| `scores.js` | `Scores`, local top tens with points or times, who was played, optional names, end image and congratulations | New game score key, prize, victory and board |
 | `main.js` | Game registry, state transitions, guides, hero selection, animation, input, asset loading | All modes and screens |
-| `assets/` | Twelve current local WebP files | New local images, sheet dimensions, crop references |
+| `assets/` | Twenty current local WebP files, and an MP3 for each hero voice | New local images, sheet dimensions, crop references |
 | `.nojekyll` | Static Pages deployment marker | Preserve when packaging the project |
 
 **Classic script order in the snapshot**
@@ -399,13 +542,38 @@ Paths in this guide are relative to the project root containing `index.html` and
 3. `arcade.js`
 4. `characters.js`
 5. `space.js`
-6. `race.js`
-7. `album.js`
-8. `stickers.js`
-9. `bubbles.js`
-10. `rescue.js`
-11. `scores.js`
-12. `main.js`
+6. `tumble.js`
+7. `sling.js`
+8. `dig-art.js`
+9. `dig-ground.js`
+10. `dig.js`
+11. `album.js`
+12. `stickers.js`
+13. `bubbles.js`
+14. `rescue.js`
+15. `scores.js`
+16. `circuit-tracks.js`
+17. `circuit-drive.js`
+18. `circuit-world.js`
+19. `circuit.js`
+20. `dressup.js`
+21. `blocks-world.js`
+22. `blocks-paint.js`
+23. `blocks-mesh.js`
+24. `blocks-scene.js`
+25. `blocks-dog.js`
+26. `blocks-life.js`
+27. `blocks-walk.js`
+28. `blocks-herd.js`
+29. `blocks-sound.js`
+30. `blocks-magic.js`
+31. `blocks-plans.js`
+32. `blocks-art.js`
+33. `blocks.js`
+34. `city.js`
+35. `main.js`
+
+`three.min.js` and `circuit-models.js` are together 3.3 MB and are not in this list. `Circuit.load()` adds them to the page the first time someone picks Autoracen, with the same cache suffix. They are ordinary scripts with the texture inside, so they also load when `index.html` is opened straight from a folder. A WebGL texture from a separate image file would be refused there. Blokkenwereld adds `blocks-models.js`, 2 MB, and `three.min.js` in the same way when the choice of islands opens. Stadshelden needs the same two files, its own `city-models.js` of 4.7 MB and eight small `city-*.js` files. `City` starts fetching them as soon as somebody presses the tile, so most of it is there by the time a hero is chosen. A game first looks whether another one has already loaded a file, because a second copy would stop on its double name. `dressup-art.js`, 1.5 MB, works the same way. `Dressup.open()` adds it the first time somebody opens the dressing room. Its pictures are inside the script, because a page that is opened from a folder may not read the pixels of a separate image, and coloring the fur needs them.
 
 All scripts load below the DOM. Top-level `const` and `let` names are shared lexical bindings across the classic scripts. For instance, `Space` can be available by name while `window.Space` is undefined. Preserve strict mode, wrap each new game in its own closure and export only the needed methods. A helper declared in a later script is safe to call after initialization. An eager invocation at module definition time can fail. The studio creates the album on first open.
 
@@ -413,12 +581,13 @@ All scripts load below the DOM. Top-level `const` and `let` names are shared lex
 
 1. `load()` in `main.js` configures the audio icon, loads and decodes each image with `Promise.all`, stores them under `art` and calls `thumbnails()`. The cover and logo use existing DOM images. The remaining images use `new Image()` and relative URLs. A missing, undecodable or badly named asset can block the whole collection. A thrown error in a tile renderer can do the same.
 2. After loading, `ready` becomes true, the loader gives way to `#start` and the single animation loop begins. A load failure offers “Opnieuw laden”. Check the browser console and requests before investigating input.
-3. Scored flow is `cover → games → heroes → guide → run → end`. `run → rest → resume` returns to the same run. `resume` is an instruction passed to `go`. It resolves to `run` with a resize instead of a fresh start.
-4. `ranking` can open from the game menu or the result. `boardFrom` preserves the way back. Returning to the result redraws it without scoring the run twice. `games → studio → games` bypasses the arcade registry.
-5. The central `go(name)` releases input, hides the previous section, sets `screenName` and `#app.dataset.screen`, updates overlay visibility, handles audio and calls the right hooks. Use it for transitions. Keep `backTo` and `back()` in sync with any new screen.
-6. `data-game` selects a scored game, resets player count and opens the hero picker. `data-hero` sets `chosen`. `data-players` is specific to co-op selection. `data-go` performs named navigation. `data-key` marks live controls and bypasses ordinary button clicks.
-7. `isField` currently covers `run`, `rest` and `end`. They share the visible world canvas. A resize can call game code while paused or showing results. Drawing must be safe even after a run ends.
-8. The `#return` button and `#tools` sit above the active screen. The pause button is `#hold`, the audio toggle `#music` and fullscreen `#full`. Keep ordinary exits reachable when fullscreen is unavailable.
+3. Scored flow is `cover → games → heroes → guide → run → end`. Autoracen shows `tracks`, its course map, between `guide` and `run`. Blokkenwereld shows `lands`, the choice of islands, in that place, and never reaches `end`. `run → rest → resume` returns to the same run. `resume` is an instruction passed to `go`. It resolves to `run` with a resize instead of a fresh start.
+4. `ranking` can open from the game menu or the result. `boardFrom` preserves the way back. Returning to the result redraws it without scoring the run twice. `games → studio → games` and `games → dressup → games` bypass the arcade registry.
+5. **The menu shows eight tiles at a time.** `makePages()` in `main.js` deals the tiles in `#games .tiles` out over pages of eight, in the order of `index.html`. With more than eight the arrows and dots of `#pager` appear beside Top 10. `turnPage(n)` shows a page and makes the others `inert`, so a pointer, the arrow keys and a screen reader skip them. A sideways swipe works too. The page is remembered when a child comes back to the menu.
+6. The central `go(name)` releases input, hides the previous section, sets `screenName` and `#app.dataset.screen`, updates overlay visibility, handles audio and calls the right hooks. Use it for transitions. Keep `backTo` and `back()` in sync with any new screen.
+7. `data-game` selects a scored game, resets player count and opens the hero picker. `data-hero` sets `chosen`. `data-players` is specific to co-op selection. `data-go` performs named navigation. `data-key` marks live controls and bypasses ordinary button clicks.
+8. `isField` currently covers `run`, `rest` and `end`. They share the visible world canvas. Autoracen has a canvas of its own, `#circuit`, and its dashboard `#race` replaces the hearts and points. Blokkenwereld has the canvas `#blocks` and its buttons in `#build`, both made by `blocks.js`. Stadshelden has the canvas `#city` and its words in `#town`. A resize can call game code while paused or showing results. Drawing must be safe even after a run ends.
+9. The `#return` button and `#tools` sit above the active screen. The pause button is `#hold`, `#music` switches the music and `#effects` the sound effects, fullscreen is `#full`, and `#redo` starts a race again. That makes three buttons on most screens and up to four during a game. On an upright phone the title of the menu, the course map, the dressing room and the sticker studio moves aside for them, and Autoracen and Stadshelden put the two sound buttons on a second row. Measure the space of a new top bar on a phone 320 pixels wide. Keep ordinary exits reachable when fullscreen is unavailable.
 
 ### Arcade module contract
 
@@ -430,18 +599,23 @@ All scripts load below the DOM. Top-level `const` and `let` names are shared lex
 | `draw()` | Entry, render frames, resizes and pause/result redraws | Render to shared `ctx`, isolate transforms and keep gameplay state stable |
 | `guide(touch)` | Guide for newer modes | Return `[goal, deviceInstruction, hint]` as three Dutch strings |
 | `preview(c,t)` | Guide frame, time in seconds | Use the passed 400 × 540 context. No run state, scoring, effects or audio required. Draw a useful frame at zero. |
-| `tile(c)` | Thumbnail creation for indices 3 and up | Use the passed 500 × 452 context. Draw before any character has been selected. |
+| `tile(c)` | Thumbnail creation, for every registered game that has one | Use the passed 500 × 452 context. Draw before any character has been selected. |
 | `prize(c)` | Results for indices 3 and up | Draw a centered 380 × 300 prize with the actual hero |
-| `result()` | Fresh transition to the results | Return `{points, stars, detail, win}`. Use safe nonnegative integers for counts and a short Dutch string for detail. |
+| `result()` | Fresh transition to the results | Return `{points, stars, detail, win}`. Use safe nonnegative integers for counts and a short Dutch string for detail. Optional are `title`, `labels` above the two numbers and `table`, a text such as `7-tuinpad` for a top ten of times in milliseconds in which the lowest wins. |
+| Optional `list()` | Entry of the course map | A game that has this method shows the `tracks` screen after the guide. The method fills the screen, and choosing a course calls `go('run')`. |
+| Optional `lobby` | Together with `list()` | The name of another screen to show there instead of `tracks`, such as `lands`. The screen also needs a place in `backTo` and in the visibility of `#return` in `main.js`. |
+| Optional `hearts: false` | Entry of a run | Hides the heart row for a game without lives |
+| Optional `scored: false` | The Top 10 | Leaves a game without points out of the Top 10. If the Top 10 is opened from that game, it starts at Ballonvliegen. |
+| Optional `buttons: false` | Entry of a run | Leaves out the on-screen buttons for a game that is played directly on the scene. The module adds its own pointer listeners to `#run` and ignores them while another game is active. |
 | Optional drawing helpers | Album, preview, menu and live scene | Accept context, position, size, variant and time explicitly. Keep the same subject recognizable at several scales. |
 
-The oldest modes are specialized. Ballonpret is adapted inline. Bellenpret and Red de eenhoorn get guide text and tile art from shared files. Space and Race are the clearest examples of the newer contract. A new mode should use the more complete interface.
+The oldest modes are specialized. Ballonvliegen is adapted inline. Bellenpret and Red de eenhoorn get guide text and tile art from shared files. Space is the clearest example of the newer contract. A new mode should use the more complete interface.
 
 ### Update timing and input
 
 - `animate(now)` clamps the frame gap to .06 seconds, keeps an accumulator and updates at `1/120` second per step. Rendering follows. Use time in seconds rather than frame counts. Keep one animation loop. Avoid starting timers that continue during pause or after changing screens.
 - `inputs` is an array of `{axis, fire}`, one object per current player. `axis` is −1, 0 or +1. `fire` includes held controls and short taps. Inputs are sampled once per frame. A single physical press can appear in several simulation steps. Use a cooldown, edge detection or a buffer for discrete actions.
-- `held` tracks keyboard codes, `pointers` tracks pointer IDs and `taps` preserves short actions. `#run` captures pointers and uses `document.elementFromPoint` to identify buttons while sliding. Codes `0L`, `0R`, `0F` and `1L`, `1R`, `1F` are scoped to a player. Only Ballonpret has a whole-screen left/right fallback. Clean up on pointer up, cancellation, capture loss, blur and navigation.
+- `held` tracks keyboard codes, `pointers` tracks pointer IDs and `taps` preserves short actions. `#run` captures pointers and uses `document.elementFromPoint` to identify buttons while sliding. Codes `0L`, `0R`, `0F` and `1L`, `1R`, `1F` are scoped to a player. Only Ballonvliegen, Autoracen and Stadshelden have a whole-screen left/right fallback. Katapult schieten and Graven have their own pointer listeners on `#run`, guarded by `playing()` and `mine()`. Blokkenwereld has them too, guarded by `free()`, and so has Stadshelden, guarded by a `mine()` of its own, for pointing at a flame. Graven also has buttons of its own, with the codes `0U`, `0D` and `0H`. Clean up on pointer up, cancellation, capture loss, blur and navigation.
 - `release()` clears the shared input. Blur or a hidden page automatically pauses active arcade play. `Sound.visibility()` handles background audio. Do not let a key held while leaving the guide immediately trigger a dangerous action.
 - An end animation should have its own small state or countdown in `update`. Once the goal is complete, stop counting collisions and score changes, play the celebration once, then call `go('end')` once. Preserve all data needed for `draw()` and `result()` after that call.
 
@@ -450,12 +624,18 @@ The oldest modes are specialized. Ballonpret is adapted inline. Bellenpret and R
 | Solo | A / D or ← / → | W, Space, ↑, Enter or numpad Enter in action modes |
 | Bellenpret player 1 | A / D | W or Space |
 | Bellenpret player 2 | ← / → | ↑, Enter or numpad Enter |
-| Pointer or touch | Blue directional buttons, or the two screen halves in Ballonpret | Pink action button where present, two packs for co-op |
+| Autoracen | A / D or ← / → | ↓, S or Space brakes, R or Backspace goes back to the last gate, Enter or Delete starts again |
+| Graven | A / D or ← / → | ↓ or S digs, ↑ or W flies, Space or Enter flies home and opens the shop there |
+| Blokkenwereld, building | Arrows or W A S D move the pointer | Space or Enter does what a tap does. 1 to 5 choose a tray, comma and period an item. Q and E turn the island, + and − zoom, Z steps through three distances, R turns the last piece, N is night, F makes a photo, L starts walking, Ctrl/Cmd-Z takes a step back |
+| Blokkenwereld, walking | Arrows or W A S D | Space jumps, Enter or L goes back to building |
+| Stadshelden | A / D or ← / → | Space, ↑, W or Enter gives the siren or the bark, strokes and sprays. ↓ or S brakes. The arrows choose a flame |
+| Pointer or touch | Blue directional buttons, the two screen halves in Ballonvliegen, Autoracen and Stadshelden, pulling the hero back in Katapult schieten, or tapping the ground in Graven | Pink action button where present, two packs for co-op. A tap in the air in Katapult schieten |
 | Menus | Arrows move focus | Enter or Space activates, Escape returns, M toggles audio |
 | Live play | As above | Escape or P pauses, P or Back can resume from pause |
-| Sticker studio | Select a placed item and use arrows, Shift for larger steps | Delete or Backspace removes, Ctrl/Cmd-Z undoes, Shift-Z with modifier or Ctrl/Cmd-Y redoes, Escape returns |
+| Sticker studio | Select a placed item and use arrows, Shift for larger steps | R turns it 15° and Shift-R turns it back, Delete or Backspace removes, Ctrl/Cmd-Z undoes, Shift-Z with modifier or Ctrl/Cmd-Y redoes, Escape returns |
+| Bobbie versieren | Arrows move from button to button | Enter or Space puts something on, Ctrl/Cmd-Z takes a step back, Escape closes the photo book and then returns |
 
-Ballonpret uses only `axis` in its simulation. Preserve its special run behavior if adjusting the keyboard dispatcher. The existing screen bindings handle input fields separately. An additional creative screen needs a similar explicit keyboard routing branch so the generic menu shortcuts do not activate the wrong button.
+Ballonvliegen uses only `axis` in its simulation. Preserve its special run behavior if adjusting the keyboard dispatcher. The existing screen bindings handle input fields separately. A creative screen with keys of its own needs a similar explicit keyboard routing branch so the generic menu shortcuts do not activate the wrong button. Bobbie versieren consists of ordinary buttons, so the generic arrows work there. Blokkenwereld listens for keys before `main.js` does and stops the ones that it uses.
 
 ### Coordinates, scale and performance
 
@@ -463,28 +643,40 @@ Ballonpret uses only `axis` in its simulation. Preserve its special run behavior
 - Arcade width `w = clamp(800 × aspect, 580, 2070)`. Height `h = w / aspect`. The logical floor reserves bottom room for the visible controls. Use `arcade.floor`, especially in portrait. The world extends behind the UI.
 - Prefer fractions for lanes, route positions, parallax and progress. When storing absolute positions, save the old dimensions before fitting, then remap all players, items, shots and velocities where appropriate. Bellenpret provides a working example. Red de eenhoorn keeps world coordinates and adjusts the camera.
 - For direct touch, convert each pointer through the current canvas bounding rectangle. For sheet coordinates, `x = (clientX - rect.left) × sheet.width / rect.width` and similarly for y. For a fitted world, substitute `arcade.w` and `arcade.h`. Do not multiply by device scale again.
-- Browser canvas usually increases y downward. Ballonpret and the platform adventure use height above a surface for physics. Explicitly convert at rendering time. Rescue particles are flipped with a local transform. A positive jump velocity there is upward.
+- Browser canvas usually increases y downward. Ballonvliegen and the platform adventure use height above a surface for physics. Explicitly convert at rendering time. Rescue particles are flipped with a local transform. A positive jump velocity there is upward.
 - Keep an upper bound on spawned objects, particles and cached frames. Cull objects outside the active window. Cache expensive cutouts, avoid repeated DOM writes during 120 Hz steps and keep expensive shadow or filter operations local. Draw data should be independent of refresh rate.
+- Autoracen draws with WebGL. `CircuitWorld.build(def)` puts a whole course in a few meshes, uses instances for trees and props, and first clears the previous course from memory. `Circuit` measures the time per frame and lowers the number of pixels on a slow device. Where that does not help, such as on a phone that saves its battery and shows 30 pictures a second anyway, the sharp picture comes back. Without WebGL the course map says so and the other games keep working.
+- Blokkenwereld also draws with WebGL. The island is divided into 19 parts, and after a change only the parts around it are made again. Trees, lamps, animals and heroes are instances, the shadow is only drawn again when something has changed, and the picture gets coarser on a slow device. `BlockScene.close()` gives all memory back in the menu. In the test container, without a graphics card, a finished castle with 24 animals took 108 draw calls and 270,000 triangles.
+- Stadshelden draws its whole town with WebGL in a few large meshes, and everything that occurs often as instances. The shadow is drawn once for each moment of the day. `adapt()` in `city.js` makes the picture coarser on a slow device. If that hardly helps, it brings the sharp picture back, because a phone that saves its battery shows 30 pictures a second at any sharpness. A phone gets a smaller shadow and fewer details and draws 341,000 triangles in 93 draw calls, a computer 547,000 in 117. `CityWorld.close()` gives the memory back when another 3D game starts, so there is one 3D world at a time.
+- **Traps in the 3D games.** Load `three.min.js` and `circuit-models.js` only when `THREE` or `CircuitModels` does not exist yet, because a second load stops on the double name. Wait for the painted sheets in `gl.ready` before the first picture, otherwise the faces are black. An object scaled down to almost nothing leaves a dark dot, because its contour keeps its width, so move it far away instead. On a track with loopings, search for the rider only around the last known place and let the camera follow a smoothed up direction. Lay the landing of a jump where a rider at that speed comes down, a little early and low.
 - Save and restore around clipping, mirroring, rotation, transparency, composite modes and shadows. Restore any line styles or transforms a helper is not designed to own. A leaked alpha or clip can make every later sprite seem broken.
 
 ## 7. The art inventory
 
-All twelve files live in `assets/`. Native dimensions below were read from the working files. The loader keys omit the extension. When handing off to an illustrator, show the supplied cover, players, poses and garden together. Include the relevant cockpit or object sheet when the activity calls for it.
+All twenty pictures live in `assets/`, next to `arwen.mp3`, `river.mp3` and `bobbie.mp3` from chapter 8. Native dimensions below were read from the working files. The loader keys omit the extension. When handing off to an illustrator, show the supplied cover, players, poses and garden together. Include the relevant cockpit or object sheet when the activity calls for it.
 
 | File | Native pixels | Alpha channel | Contents |
 | --- | --- | --- | --- |
+| `blokken.webp` | 2048 × 1804 | Yes | Pictures of the 3D models of Blokkenwereld: every block, piece and animal for the trays, the signs of the trays, four islands, six examples, the menu tile, the guide, the hero cards and six stickers. The boxes are at the top of `blocks-art.js`. Made with `pictures/` in `blokken-bron`. |
 | `blue.webp` | 470 × 598 | Yes | Blue balloon used by River and Bobbie. Preserve the supplied artwork for the existing design. |
 | `cover.webp` | 1672 × 941 | No | Title illustration with the running trio at right and open sky at left. |
-| `crew.webp` | 1254 × 815 | Yes | Three astronaut portraits and three racer portraits. The older lower row was removed. |
+| `crew.webp` | 1254 × 815 | Yes | Three astronaut portraits and three racer portraits. No game draws the racers themselves, but the 3D drivers of Autoracen were made after them. The older lower row was removed. |
+| `flyers.webp` | 1400 × 960 | Yes | Heroes for Katapult schieten. Galloping unicorn in four phases, Arwen as its rider and River in his airplane, both also cheering, running Bobbie in four phases and his whole tail, once sharp and once smeared for speed. The cells and anchors are listed at the top of `sling.js`. |
 | `friends.webp` | 1280 × 853 | Yes | Rabbit, squirrel, unicorn, red helicopter, yellow biplane and friendly saucer. |
 | `garden.webp` | 1672 × 941 | No | Sunlit cottage, birdhouse, flowers, lawn, path, wooden gate and trees. Good home scene. |
+| `graven.webp` | 576 × 422 | Yes | Bobbie for Graven in loose parts, made from his running pose in `poses.webp`. Body, head awake and asleep, tail and two front paws, below a strip of grass that repeats sideways. At the bottom his tail as a helicopter: the upright part, the turning tip and the same tip smeared by its speed. The boxes and joints are at the top of `dig-art.js`. |
+| `grond.webp` | 2048 × 1024 | No | Eight textures of 512 × 512 that repeat in both directions. Garden soil, clay, sand, ice, crystal, fire, rock and cave. |
 | `logo.webp` | 1050 × 960 | Yes | Illustrated Dutch wordmark. Keep clear of the main characters. |
 | `pink.webp` | 480 × 640 | Yes | Pink cat-unicorn balloon for Arwen. |
 | `players.webp` | 1560 × 624 | Yes | The three airborne hero cutouts in Arwen, River, Bobbie order. |
 | `poses.webp` | 1254 × 1254 | Yes | Three rows of four full-body action poses. Use native source pixels. |
+| `racebanen.webp` | 1600 × 675 | No | Aerial pictures of the twelve courses for the course map, four in a row, 400 × 225 each. Loaded when the course map opens. |
+| `racepret.webp` | 2040 × 1478 | Yes | Pictures of the 3D models for menus and stickers. Three cars with their drivers from the front and from behind, the hare, the tile, windmill, looping, finish, balloon, snail and castle. The boxes are in `boxes` in `circuit.js`. |
 | `roadside.webp` | 1536 × 1024 | Yes | Three trees above a windmill, lighthouse and castle. |
 | `sky.webp` | 1254 × 1254 | Yes | Cloud, grass island, friendly Moon, smiling sun and gold star. |
+| `stad.webp` | 2000 × 1850 | Yes | Pictures of the 3D models of Stadshelden for the menu tile, the hero cards, the explanation, the prize and eighteen stickers, 36 in all. The boxes are in `boxes` in `city.js`. Made with `pictures/` in `stadshelden-bron`. |
 | `stars.webp` | 1672 × 941 | No | Painted blue-violet star field and diagonal luminous Milky Way. |
+| `versieren.webp` | 1080 × 1080 | Yes | Nine dressed-up Bobbies for the menu tile and the stickers, in cells of 360 × 360. Made with `portraits.cjs` in `versieren-bron`. The large Bobbie, his clothes and the dressing room are not in this folder but in `dressup-art.js`. |
 
 ### Finding references when an art sheet is missing
 
@@ -530,7 +722,7 @@ If the next model accepts images, the smallest useful visual handoff is a screen
 
 For `roadside(c,x,base,h,n,building)`, `n` is 0, 1 or 2. Trees use `[n × 512, 0, 512, 453]`. Buildings use `[n × 512, 504, 512, 515]`. They pair as apple tree and windmill, autumn tree and lighthouse, magical purple tree and castle. These are native pixels too.
 
-The art direction may call for a left-facing pose. Mirror the character around a stable anchor with `translate` and `scale(-1,1)`. Restore any asymmetric detail that should still face the reader. Ballonpret handles the balloon separately when flipping the body.
+The art direction may call for a left-facing pose. Mirror the character around a stable anchor with `translate` and `scale(-1,1)`. Restore any asymmetric detail that should still face the reader. Ballonvliegen handles the balloon separately when flipping the body.
 
 ### Drawing helper reference
 
@@ -549,7 +741,8 @@ In the signatures below, `c` is the supplied CanvasRenderingContext2D. Use the c
 | `shape(c,d,fill,stroke,width)` | Draw a small original SVG-style path using Path2D. Pass null for a fill-only detail. |
 | `label(c,text,x,y,size,color)` | Centered bold comic text with a pale rim |
 | `actor(c,id,x,y,size,dir,t,walk=0,state='ground',power=0)` | Feet anchor. `dir` should be 1 or −1. Walk is an accumulating phase. Use zero for idle. |
-| `hero(c,id,x,y,size,t,dir=1,tilt=0,vy=225)` | Ballonpret hero and balloon. `size` is a multiplier. Negative `vy` selects the hanging pose. |
+| `hero(c,id,x,y,size,t,dir=1,tilt=0,vy=225)` | Ballonvliegen hero and balloon. `size` is a multiplier. Negative `vy` selects the hanging pose. |
+| `face(c,id,x,y,size)` | Round portrait from the cover around `x,y`, with a ring in the hero’s color. Without a known `id` it shows a question mark. |
 | `pilot(c,role,id,x,y,h,t,turn=0,joy=0)` | Cockpit portrait, nod, tilt, hand or paw at the wheel. Only roles 0 and 1 exist. Clip to the actual window. |
 | `halo(c,x,y,r,t)` | Rainbow shield and moving sparkles |
 | `fireworks(a,x,y,count=15)`, `tickBits(a,dt)`, `drawBits(c,a)` | Add, advance and render particles. The state object must own `bits: []`. |
@@ -563,11 +756,16 @@ In the signatures below, `c` is the supplied CanvasRenderingContext2D. Use the c
 | --- | --- | --- |
 | `Bubbles` | `orb(c,x,y,r,index)`, `gem(c,x,y,i,size)`, `ray(c,x,y,base)` | Five bubble colors, three rainbow power-ups, a star-tipped upward beam |
 | `Rescue` | `puffling(c,x,y,dir,t)`, `island(c,p,top,t,level)`, `portal(c,x,y,t,final)`, `decoration(c,level,n,x,y,base,h)` | Use an explicit level and `final=false` for a standalone portal. The finale reads live state. Decorations 4, 5 and 6 are flowers, lollipops and turrets. |
-| `Space` | `ship(c,x,y,k,id,t,turn,joy)`, `pod(c,x,y,r,id,t)`, `obstacle(c,kind,x,y,t)` and `hazards` | Pod IDs 0, 1, 2 are rabbit, squirrel and unicorn. Ship IDs use hero order. Hazards are `rock`, `satellite`, `comet`, `storm`. |
-| `Race` | `car(c,x,y,k,id,t,steer,turbo,front)`, `gate(c,x,y,r,end)`, `pad(c,x,y,r,ramp)`, `arrow(c,x,y,sign)` | Set `front=true` for a face-on car with driver. The other view shows the back of the car. |
+| `Space` | `ship(c,x,y,k,id,t,turn,joy)`, `pod(c,x,y,r,id,t)`, `obstacle(c,kind,x,y,t)` and `hazards` | Pod IDs 0, 1, 2 are rabbit, squirrel and unicorn. Ship IDs use hero order. Hazards are `rock`, `satellite`, `comet`, `storm`, `meteor`, `spikes`. |
+| `Sling` | `portrait(c,id)` and `stickers`, a list of `[key, label, draw]` | Both work without a running game. The propeller, the tail rotor, the clouds, the slingshot and all blocks are drawn in code. |
+| `Circuit` | `portrait(c,id)`, `tile(c)` and `stickers`, a list of `[key, label, draw]` | All work without a running game and without the 3D library, because they use `racepret.webp`. The cup is drawn in code. |
+| `DigArt` | `dog(c,x,y,T,{move,dir,tilt,t,gear,fill})`, `finds[n].draw(c)`, `wishes.teddy.draw(c)`, `egg`, `dino`, `dragon`, `chest`, `goldenBone`, `stall`, `basket` | `T` is the size of a tile and Bobbie is about as long. `move` is `sit`, `run`, `dig`, `fly`, `fall`, `sleep` or `cheer`. Finds are drawn around 0,0 in a square of 100, friends stand with their feet at 0,0. |
+| `Dig` | `portrait(c,id)`, `tile(c)` and `stickers`, a list of `[key, label, draw]` | All work without a running game. |
+| `Dressup` | `tile(c)` and `stickers`, a list of `[key, label, draw]`. Also `portrait(c,look,size,pose)` and `paint(c,look,w,h)` | The first two always work. The last two draw any outfit, without and with the place around it, but only after the dressing room has been opened once. |
+| `BlockArt` | `icon(c,key,x,y,size)`, `island(c,soil)`, `plan(c,key)`, `portrait(c,id)`, `tile(c)` and `stickers`, a list of `[key, label, draw]` | All work without a running game and without the 3D library, because they use `blokken.webp`. `icon` takes the keys of `trays` in `blocks.js`, such as `baksteen`, `boom2` or `konijn`. |
 | `game.js` | `trafficSprite(c,x,y,scale,dir,t,cycle)`, `planets(c,h,t,w)` | Cycle modulo 3 gives red rocket, saucer, blue rocket. Planets are positioned from world height. See the isolated transforms in `album.js`. |
 
-**When sharing a renderer**, make every variable it uses explicit. A prior extraction of the rocket renderer briefly relied on a phase variable defined only in its old caller. Both a later sticker page and high-altitude Ballonpret could break while the main menu still looked fine. Test each extracted function in the original game and in an album opened immediately after loading.
+**When sharing a renderer**, make every variable it uses explicit. A prior extraction of the rocket renderer briefly relied on a phase variable defined only in its old caller. Both a later sticker page and high-altitude Ballonvliegen could break while the main menu still looked fine. Test each extracted function in the original game and in an album opened immediately after loading.
 
 ### Adding new art without breaking the collection
 
@@ -582,7 +780,7 @@ In the signatures below, `c` is the supplied CanvasRenderingContext2D. Use the c
 
 ### The sound of the world
 
-The family requested more effects, and the collection already has a strong musical identity. The current `music.js` describes a locally synthesized 32-bar arrangement at 105 BPM, inspired by the opening motif of “Unity” by TheFatRat. The engine creates its own lead, chord bed, bass and percussion using Web Audio. No recorded track is loaded. Preserve the existing player and use original short cues when extending it.
+The family requested more effects, and the collection already has a strong musical identity. The current `music.js` describes a locally synthesized 32-bar arrangement at 105 BPM, inspired by the opening motif of “Unity” by TheFatRat. The engine creates its own lead, chord bed, bass and percussion using Web Audio. Only the voices of the heroes are sound files. The creator compared it with a newly written song on 23 December 2026 and chose to keep this one. Preserve the existing player and use original short cues when extending it.
 
 A useful sound sequence is a physical response to the press, a brighter pitched response to success, and a short musical answer at the end of a scene. A child should be able to tell the difference between picking up a star and rescuing a friend. Associate each cue with a visible response. Silence can give the best joke room to land.
 
@@ -597,30 +795,52 @@ A useful sound sequence is a physical response to the press, a brighter pitched 
 
 - The first user gesture initializes or resumes `Sound.init()`. Keep the existing shared AudioContext. Some mobile browsers wait for interaction. Test with audio initially muted as well as enabled.
 - Call `Sound.fx(type,id)` from the action or transition. Pass a hero ID for jump variants, the bubble tier for pops, or ink index for paint. The engine limits repeats per type. Triggering a cue every frame can still overwhelm the music.
-- `Sound.motor(speed)` controls a continuous race engine. Set zero on exit or pause. `Sound.quiet(true)` reduces music behind pause, end and ranking. `Sound.visibility()` handles hidden pages. Route new sounds through the existing mute path. The current preference key is `ballonpret-muted`.
+- **Music and sound effects have a button each**, which the creator asked for on 23 December 2026. A button turns grey with a cross when its sound is off. With both off the game is silent, and the M key does that in one go and brings back what was on. `Sound.toggle('music')` and `Sound.toggle('effects')` switch one of them, `Sound.isOn(kind)` tells the state.
+- **The hero calls when a child picks them for a game**, a request of the same day: Arwen cheers “Jeeeej!”, River says “Wow!” and Bobbie barks happily. `Sound.voice(id)` plays `assets/arwen.mp3`, `river.mp3` or `bobbie.mp3`. It takes the place of the tap sound, because the two together make the word hard to hear. The two voices were made with a computer, not after a real child. Bobbie’s bark is a real miniature dachshund, cut from “Miniature Dachshund Bark - Indoors” by Ligidium (Freesound 192236, CC0) in the collection ESC-10 by Karol J. Piczak (CC BY 3.0). Keep this credit as long as the bark is in the game. **To use a recording, save it as an MP3 under the same name**, about a second long and without silence at the start. `stemmen-bron`, outside the game, has a script that cuts and levels a recording, and the scripts and licenses of the present sounds.
+- A game that makes its own sounds connects them to `Sound.effects.out`, on the clock `Sound.effects.audio`, so the button for sound effects works for them too. `Sound.effects` is `null` before the first tap. Do not start another AudioContext.
+- `Sound.motor(speed)` controls a continuous engine. Autoracen and Stadshelden use it for the engine. Set zero on exit or pause. `Sound.quiet(true)` reduces music behind pause, end and ranking. `Sound.visibility()` handles hidden pages.
 - If adding a short cue, add a small case to `fx` using its existing slide or note helpers. For instance, an original insect greeting could be two quiet notes rising a third, timed to two antenna movements. A sparkle, flutter or head tilt should carry the same information for a muted device.
+- Katapult schieten calculates one short recording for each hero, in `recipes` in `sling.js`, and plays it through `Sound.effects.out`. The two engines repeat. Every step of a flight plans their volume a moment ahead in `engine()`, so they fade out by themselves when the steps stop, on the pause screen for example. Keep the beats of the helicopter round and soft, because sharp ones sound like a machine gun. The last number of `breeze()` picks the noise and keeps it the same every time. With another number the helicopter can still turn into a gun, so listen again after a change.
+- Graven makes its own short sounds in `play()` in `dig.js`: digging, different in each layer, crunching cookies, coins, a yawn and the flapping tail. They go to `Sound.effects.out`, so the sound effects button works for them. Each one stops by itself. The tail sounds like a small helicopter: soft beats that flow into each other, planned a tenth of a second ahead on the clock of the sound, so nothing has to be stopped when the game pauses.
+- Bobbie versieren makes its own short sounds in `play` in `dressup.js`: a brush for the fur, a zip for a jacket, rolling dice, a camera and a squeaking nose. `LOUD` brings them to the level of the effects in `music.js`, which was measured and not judged by ear. When Bobbie barks, it is his voice from the hero choice.
+- Blokkenwereld calculates all its sounds in `blocks-sound.js` and sends them to `Sound.effects.out`. Every kind of block has a sound of its own, and as long as a child keeps building the notes climb a scale that fits the song. The 53 sounds were measured next to the older ones, and not judged by ear.
+- Stadshelden calculates its sounds in `city-sound.js`: eight animal voices, two sirens, water, steam, church bells and cheering children. `prepare()` makes them at the start of a round, and they go to `Sound.effects.out`. Only Bobbie’s bark is a recording, the one from the hero choice. The voices were tuned with a program that recognises sounds. It recognises the cat, the puppy, the duck, the owl and the siren of the fire engine, hears a squeak in the rabbit and the squirrel, and is less sure about the ambulance. The hedgehog and the turtle are inventions. Nobody has judged any of them by ear yet.
 - Programmatic input testing can verify events. Listen on a real speaker when possible before claiming the balance is comfortable. Check rapid repetition, overlapping players, page hiding, replay and turning sound back on.
 
 ### Browser storage contract
 
 | Key | Format | Preserve |
 | --- | --- | --- |
-| `avonturen-top10-0` to `avonturen-top10-4` | JSON arrays of `{id,points,name}` | One board per scored game, sorted high to low, ten entries maximum |
-| `avonturen-top10-5` | May exist on devices that ran the removed emergency game | Reserve this legacy key. Assign the next scored game a new stable storage key. |
+| `avonturen-top10-` plus the game ID | JSON arrays of `{id,points,name,heroes}`. `heroes` lists who was played, `[1]` for River or `[0,2]` for Arwen with Bobbie. Scores from before 23 December 2026 do not have it. | One board per scored game, sorted high to low, ten entries maximum |
+| `avonturen-top10-7-` plus the course ID, such as `avonturen-top10-7-tuinpad` | The same arrays, with the time in milliseconds as `points` | One board per Autoracen course, sorted from short to long |
+| `racepret-v1` | JSON with `help`, `best` and `stars` | Steering help on or off, and the best time and most stars per course ID. **The best times decide which courses are open.** |
+| `racepret-ghost-` plus the course ID | JSON with `hero` and `path` | The best run, for the pale car. Safe to lose. |
+| `graven-v1-` plus the hero ID | JSON with `seed`, `dug`, `got`, place, coins, points, backpack, upgrades, energy, friends and bundles | One garden per hero. `seed` makes the garden again, so **`grow()` has to give the same garden for the same number**. A change there moves the treasures and friends in saved gardens. Give the key a new version if you do that. |
+| `avonturen-top10-4`, `avonturen-top10-5` and `sterrensprint-best-time` | May exist on devices that ran the removed Sterrensprint and emergency game | Leave them alone. Never give a new game ID 4 or 5. |
 | `ballonpret-endless-highscore` | Legacy numeric string | Read as an anonymous entry for game 0 when its new board is absent |
-| `ballonpret-muted` | `yes` or `no` | One preference across the collection |
-| `sterrensprint-best-time` | Total race time in seconds stored as a number string | A lower time is better. Independent of points. |
+| `ballonpret-music`, `ballonpret-effects` | `on` or `off` | One preference each across the collection |
+| `ballonpret-muted` | `yes` or `no` | The older preference for both. It only counts as long as the two above are missing. |
 | `arwen-river-stickers-v1` | JSON with `items` and `lines` arrays | The player’s most recent sticker sheet, including paint and eraser operations |
+| `bobbie-versieren-v1` | JSON with `look` and `photos` | What Bobbie wears now, and at most twelve photos. A photo is an outfit and a visitor, and is drawn again when the book opens. Unknown IDs are left out, so an old outfit survives when clothes are added or removed. |
+| `blokkenwereld-werelden` | JSON array of `{id,soil,plan,time}` | The list of islands, the last one first, twelve at most |
+| `blokkenwereld-` plus the island ID, such as `blokkenwereld-wmbt3x9k2` | JSON with `v`, `soil`, `seed`, `night`, `data`, `beasts`, `used`, `cam` and `plan` | One island. `data` holds the numbers of the blocks from `kinds`, and `seed` makes the rock and the hidden eggs again, so keep both the same. |
+| The same key with `-foto` | A small JPEG as a data URL | The picture on the button of that island. Safe to lose. |
+| `blokkenwereld-toverboek`, `blokkenwereld-tips` | JSON array of surprises, and `1` | What was found in the magic book, and whether the first tips were shown |
+| `stadshelden-v1` | JSON with `round` | How many rounds were finished on this device. It chooses the moment of the day and makes the thieves a little quicker. Safe to lose. |
 
 Scores live on the current browser and origin. A local file, a localhost port and the hosted version can have different data. Expect each browser and device to keep its own progress. Protect storage access with error handling. `Scores` falls back to in-memory records when saving fails. The studio warns when a drawing can only stay open in the current session.
 
 **Score flow.** `Scores.show` evaluates the result and stores qualifying entries immediately with “Anoniem” or “Team van twee”. Names are optional. Both fields limit input to 16 characters. Typing updates the saved entry by its stable ID. A top ten that requires typing to count would break the creator’s original preference. Render names with `textContent`. Keep the input editable on mobile and do not intercept its keystrokes as game commands.
 
-**Compatibility.** Keep game order and persistence IDs stable or provide a deliberate migration. A lower-is-better time should be shown separately or turned into a nonnegative points bonus, as in Sterrensprint. Validate finite values, malformed data, empty storage, a full board, equal scores and a replay that does not score twice. Use an isolated browser context for testing. Leave the family’s actual saved drawings and scores intact.
+**Who was played.** The creator asked on 23 December 2026 that a highscore always mentions the character. `Scores.show` takes `heroes` from `chosen`, and from `second` for a team, so a new game gets this without extra work. A row in the Top 10 starts with the face and reads “Papa als Bobbie”. The results show the face of the record holder next to the highscore. Older scores keep their place and get a question mark, with a line under the list that explains it. Do not guess a character for them. A game that calls `keep()` passes `heroes` itself and “Anoniem” as the name.
+
+**One growing score.** A garden in Graven lasts for days and has a single entry. `Scores.keep(game, {id, points, name, heroes})` adds it or raises its points while the game goes on. `show()` accepts the same `id` and then replaces that entry.
+
+**Compatibility.** Keep game IDs and storage keys stable or provide a deliberate migration. A lower-is-better time needs a board of its own, as in Autoracen, or can become a nonnegative points bonus. Course IDs such as `tuinpad` are storage keys too. A course can get another name or other pieces under the same ID, but clear or migrate its times if it becomes much shorter or longer. Validate finite values, malformed data, empty storage, a full board, equal scores and a replay that does not score twice. Use an isolated browser context for testing. Leave the family’s actual saved drawings and scores intact.
 
 ## 9. Stickers as a shared feature
 
-The creator asked for assets from the other games to be reusable on a white sheet, repeatedly, with move and remove controls and shiny painting. Treat sticker availability as part of finishing new game art. Prioritize individual characters, friends, costumes, vehicles, collectibles, props, playful obstacles and scenery. A scene card is a nice addition alongside the separate cutouts.
+The creator asked for assets from the other games to be reusable on a white sheet, repeatedly, with move and remove controls and painting. Later requests added turning and a soft brush. Treat sticker availability as part of finishing new game art. Prioritize individual characters, friends, costumes, vehicles, collectibles, props, playful obstacles and scenery. A scene card is a nice addition alongside the separate cutouts.
 
 ### Exact sticker index
 
@@ -629,19 +849,29 @@ These are the persistent keys returned by `makeAlbum()` at inspection. Each row 
 | Page | Top row | Middle row | Bottom row |
 | --- | --- | --- | --- |
 | 1. Vriendjes | `arwen` · `river` · `bobbie` | `unicorn` · `rabbit` · `squirrel` | `star` · `rainbow` · `sun` |
-| 2. Ballonpret | `cat` · `pups` · `cloud` | `up0` · `up1` · `up2` | `down0` · `down1` · `down2` |
+| 2. Ballonvliegen | `cat` · `pups` · `cloud` | `up0` · `up1` · `up2` | `down0` · `down1` · `down2` |
 | 3. Speelmaatjes | `pose00` · `pose01` · `pose02` | `pose10` · `pose11` · `pose12` | `pose20` · `pose21` · `pose22` |
-| 4. Feest | `pose30` · `pose31` · `pose32` | `face00` · `face01` · `face02` | `face10` · `face11` · `face12` |
-| 5. Dromenland | `turf` · `place0` · `place1` | `place2` · `place3` · `place4` | `place5` · `puff` · `grumpy` |
+| 4. Feest | `pose30` · `pose31` · `pose32` | `face00` · `face01` · `face02` | `logo` |
+| 5. Dromenland | `turf` · `isle0` · `isle1` | `isle2` · `puff` · `grumpy` | |
 | 6. Bellenpret | `bubble0` · `bubble1` · `bubble2` | `bubble3` · `bubble4` · `gem0` | `gem1` · `gem2` · `beam` |
-| 7. Toverland | `portal` · `isle0` · `isle1` | `isle2` · `prop0` · `prop1` | `prop2` · `halo` · `shine` |
+| 7. Toverland | `portal` · `prop0` · `prop1` | `prop2` · `halo` · `shine` | |
 | 8. Ruimteredding | `rocket0` · `rocket1` · `rocket2` | `pod0` · `pod1` · `pod2` | `visitor` · `helicopter` · `plane` |
-| 9. Actie | `rock` · `satellite` · `comet` | `storm` · `bolt` · `ramp` | `boost` · `heart` · `guard` |
-| 10. Planeten | `planet0` · `planet1` · `planet2` | `planet3` · `planet4` · `planet5` | `moon` · `fly0` · `fly2` |
-| 11. Sterrensprint | `car0` · `car1` · `car2` | `turbo0` · `turbo1` · `turbo2` | `finish` · `gate` · `arrow` |
-| 12. Prentjes | `garden` · `stars` · `cover` | `logo` · `card0` · `card1` | `card2` · `card3` · `card4` |
+| 9. Actie | `rock` · `satellite` · `comet` | `storm` · `meteor` · `spikes` | `heart` · `guard` |
+| 10. Katapult schieten | `flyer0` · `flyer1` · `flyer2` | `slingshot` · `grump` · `capped` | `glad` · `waffle` · `gift` |
+| 11. Autoracen | `racer0` · `racer1` · `racer2` | `racehare` · `raceloop` · `racearch` | `racesnail` · `raceballoon` · `racecup` |
+| 12. Graven | `digdog` · `digsit` · `digbone` | `digdino` · `digegg` · `digdragon` | `digchest` · `digteddy` · `digstink` |
+| 13. Graven 2 | `digfind1` · `digfind2` · `digfind3` | `digfind4` · `digfind5` · `digfind6` | `digfind7` · `digfind8` · `digfind9` |
+| 14. Stadshelden | `cityambulance` · `citytruck` · `citydog` | `citythief` · `cityflame` · `citychurch` | `citymill` · `cityboat` · `citypants` |
+| 15. Stadshelden 2 | `citycat` · `cityrabbit` · `citysquirrel` | `cityhedgehog` · `cityduck` · `citypup` | `cityturtle` · `cityowl` · `citybear` |
+| 16. Bobbie versieren | `dress0` · `dress1` · `dress2` | `dress3` · `dress4` · `dress5` | `dress6` · `dress7` · `dress8` |
+| 17. Blokkenwereld | `bw-huis` · `bw-toren` · `bw-raket` | `bw-dino` · `bw-arwen` · `bw-river` | `bw-wolk` · `bw-ster` · `bw-taart` |
+| 18. Planeten | `planet0` · `planet1` · `planet2` | `planet3` · `planet4` · `planet5` | `moon` · `fly0` · `fly2` |
+| 19. Prentjes | `garden` · `stars` · `cover` | | |
+| 20. Spelletjes | `card0` · `card1` · `card2` | `card3` · `card6` · `card7` | `card8` · `card10` · `card11` |
 
 Digits on hero-based sticker keys normally follow the 0, 1, 2 Arwen/River/Bobbie order. `poseXY` puts pose number first and hero ID second. `faceXY` puts role first. `pod0`, `pod1` and `pod2` use animal order. `fly0` and `fly2` are the two rocket colors. `visitor` supplies the saucer. Avoid “cleaning up” these irregular names without a migration.
+
+Sterrensprint took these keys with it: `car0`–`car2`, `turbo0`–`turbo2`, `finish`, `gate`, `arrow`, `ramp`, `boost`, `face10`–`face12`, `place0`–`place5`, `bolt` and `card4`. They can still occur in saved sheets, so do not reuse them for a different drawing.
 
 ### Registration recipe
 
@@ -662,18 +892,19 @@ In production put the actual drop drawing in a reusable game function and call i
 
 ### What the studio saves and draws
 
-- `image(key)` creates a 320 × 320 cached cutout. Twelve shifted draws and compositing produce the white border. A small 48 × 48 alpha mask supports point selection, and a 180 × 180 canvas displays the picker thumbnail. The editor uses a separate selection box, which stays out of the exported image.
-- `items` contains `{key,x,y,size}` in sheet coordinates. Normal stamps start at 295, large pictures at 495. Resizing changes the size by 55 and clamps to 115–670. Each drag moves a single item, with the most recently selected item at the front. Hit testing scans from front to back.
-- `lines` contains brush operations such as `{ink,w,xy,len}`. `xy` is a flat list of x,y pairs. Ink 0 is rainbow, 1–7 follow `hues`, 8 erases. Widths are 16, 36 and 70. Distance along a stroke controls rainbow hue. The ink layer is reconstructed on restore and painted underneath the individual stickers.
-- Committed gestures make one undo step. Up to 50 prior states are held in memory. Undo, redo, moving, trimming, deleting and clearing should keep items independent. The latest committed drawing persists across reload. History itself is session data.
-- The pointer handler uses `pick`, `stamp`, `move` and `paint` gestures. Preserve pointer capture, cancellation, lost capture, blur cleanup and blocking of extra tool changes mid-gesture. An interrupted drag should roll back to the last good drawing.
+- `image(key)` creates a 320 × 320 cached cutout. Twelve shifted draws and compositing produce the white border. A small 48 × 48 alpha mask supports point selection, and a 180 × 180 canvas displays the picker thumbnail. The editor uses a separate selection box with the turning knob, which stays out of the exported image. `placeKnob` keeps the knob at a corner that lies on the paper.
+- `items` contains `{key,x,y,size,turn}` in sheet coordinates. `turn` is a whole number of degrees, clockwise. A sheet from before 23 December 2026 has none, which counts as 0. Normal stamps start at 295, large pictures at 495. Resizing changes the size by 55 and clamps to 115–670. Each drag moves a single item, with the most recently selected item at the front. Hit testing scans from front to back and first turns the tapped point back along with the sticker.
+- `lines` contains brush operations such as `{ink,w,xy}`. `xy` is a flat list of x,y pairs. Ink 0 is rainbow, 1–7 follow `hues`, 8 erases. Widths are 16, 36 and 70. Older lines also have a `len` field, which is no longer read. The paint layer lies underneath the individual stickers.
+- `stroke(line)` draws the paint, both live and when a sheet is restored, so a reopened drawing is identical. It runs a smooth curve through the points and places a soft round dab every .16 × width. `tip(color,flow)` makes that dab. One dab is see-through, the overlap makes the heart of the stroke solid. Distance along a stroke controls rainbow hue.
+- Committed gestures make one undo step. Up to 50 prior states are held in memory. Undo, redo, moving, turning, resizing, deleting and clearing should keep items independent. The latest committed drawing persists across reload. History itself is session data.
+- The pointer handler uses `pick`, `stamp`, `move`, `paint`, `turn`, `spin` and `twist` gestures. `turn` is the knob, `spin` the held toolbar button. A second finger changes a `move` or `stamp` into a `twist`, and when one finger lifts, the other keeps hold of the sticker. Preserve pointer capture, cancellation, lost capture, blur cleanup and blocking of extra tool changes mid-gesture. An interrupted drag should roll back to the last good drawing.
 - Canvas readback can be blocked for local file URLs or cross-origin assets. The existing studio falls back to rectangle hit tests and hides PNG export when needed. Same-origin hosting allows alpha hit tests and a 1500 × 1000 PNG called `Mijn-stickers.png`. Keep painting and stamping functional in either case.
 
 ### Growth hazards
 
-- The current `#stamps` grid is three columns by three rows. The last page, Prentjes, currently has four scene pictures and one card per scored game. The existing `games.forEach` automatically adds a card when a game is registered, but its original background-color array has only five entries. An extra game can create a **tenth stamp** in a grid intended for nine.
-- A robust extension builds logical groups, then splits any oversize group into pages of at most nine. Use short distinguishable Dutch page labels for continuations. Keep original sticker IDs when moving cards to another page. Make a missing thumbnail color explicit.
-- `#sheetsList` currently assumes twelve pages, two columns by six rows or three by four in portrait. Adding a thirteenth requires testing its height and navigation. Try paginating the index or allowing its own touch scrolling while keeping the sheet stable. An ancestor such as `#app` has `touch-action:none`, so verify gestures on a phone. Tiny compressed text is a poor trade.
+- The `#stamps` grid is three columns by three rows. `add` starts a sheet called “… 2” when a page already has nine stickers, so an extra sticker never breaks the grid. The last page, Spelletjes, has one card per game with an ID. `games.forEach` adds a card when a game is registered and skips unused IDs. Give a new card its own background color there, or it falls back to light blue. All nine places on that sheet are taken, so the next game starts a second one, “Spelletjes 2”. The three scenes are on Prentjes.
+- Still choose the page of a new sticker deliberately. A continuation sheet with a single sticker looks unfinished. Use short distinguishable Dutch page labels. Keep original sticker IDs when moving cards to another page.
+- `#sheetsList` divides its height over all pages, in two columns or three in portrait. A row is never lower than 29 pixels, because a finger has to hit it. When the pages do not fit, the list scrolls. An ancestor such as `#app` has `touch-action:none`, so the list and its buttons have `touch-action:pan-y`. It was checked with twenty pages and a sliding finger on four phone sizes. Keep the longest names within two lines.
 - Validate `catalog.size` against all unique page keys. A repeated key overwrites a Map value silently. A blank drawing can register successfully. Actually render every page, including the last one. Keep an existing saved sheet intact after adding new pages.
 
 ## 10. Adding a game without breaking the collection
@@ -681,51 +912,44 @@ In production put the actual drop drawing in a reusable game function and call i
 ### Decide which kind of experience you are adding
 
 - Use the **scored arcade path** for a mission, a platformer, a steering game, a timed course or endless play with results. Reuse the character picker, guide, run, pause and result screens.
-- Use the **direct screen path** for a drawing table, open-ended playroom, scene builder or other activity that does not benefit from ranking. The sticker studio is the example.
+- Use the **direct screen path** for a drawing table, open-ended playroom, scene builder or other activity that does not benefit from ranking. The sticker studio and Bobbie versieren are the examples.
+- Use the **arcade path without a score** when the choice of a hero matters but points do not. Blokkenwereld returns `scored: false`, `hearts: false`, `buttons: false` and a `lobby`, and never calls `go('end')`.
 - For a **new two-player game**, start from an arcade mode and inspect every Bellenpret-specific branch. The current `inputs` array supports multiple players, but several UI and score decisions still test for mode 1 explicitly.
-- For a **point-and-tap game with a score**, you can still use the arcade path. Add appropriate pointer handling for that mode in the run screen. Supply equivalent simple keyboard controls where practical. The existing `axis` and `fire` object alone does not carry a pointer location.
+- For a **point-and-tap game with a score**, you can still use the arcade path. Add appropriate pointer handling for that mode in the run screen. Supply equivalent simple keyboard controls where practical. The existing `axis` and `fire` object alone does not carry a pointer location. Katapult schieten works this way.
 
 ### Eight common integration failures
 
 | If you see this | First place to check | How to resolve it |
 | --- | --- | --- |
-| New game shows Bobbie’s sticker notebook, or the studio tile disappears | `game.js → thumbnails()` and `index.html` | The studio currently owns `thumb5`. Give it a stable ID such as `thumbStudio` in both files before assigning index 5. |
-| Hero selection fails before the guide | `characters.js → choiceArt` | The fallback uses `pilot(c, mode - 3, …)`. Mode 5 would request missing crew row 2. Add explicit art for the new mode. |
-| Start fails or action button is missing | `arcade.js → mapControls` | The lookup for icon and Dutch action name ends at mode 4. Extend it or deliberately omit fire for the new game. |
-| Hearts are wrong or score overlaps the header | `main.js → go('run')` | The HUD hides for every mode ≥ 4. Set a per-mode HUD policy and hide stale controls or indicators. |
-| Results are blank or victory text is missing | `scores.js → show` | Newer modes need `prize(c)` and a matching congratulations string. Return all result fields. |
-| The new leaderboard starts with old scores | `scores.js → rows` and `save` | A removed game once used number 5. Use a fresh persistent ID in both paths and leave existing keys intact. |
-| An album card is tiny, clipped, missing or broken | `album.js` and `stickers.css` | `games.forEach` adds a card automatically. Split pages, set a tile background and grow the page chooser. |
-| Seventh game or Top 10 goes below the screen | Final rules for `#games .tiles` in `style.css` | Body scrolling is disabled. Plan for more than six choices before shrinking anything. Verify all controls on a small phone. |
+| New game’s tile stays empty, or loading stops | `game.js → thumbnails()` and `index.html` | A scored game draws on the canvas `thumb` plus its game ID, the studio on `thumbStudio` and the dressing room on `thumbDressup`. Check the ID in `index.html`. |
+| Hero selection shows astronauts | `characters.js → choiceArt` | That is the fallback for a game without a branch of its own. Add explicit art for the new mode. |
+| Start fails or action button is missing | `arcade.js → mapControls` | The lookup for icon and Dutch action name goes by game ID. Add the new ID or deliberately omit fire for the new game. A game without any buttons returns `buttons: false`. |
+| Hearts show in a game without lives | The new module | Return `hearts: false`. `main.js → go('run')` then hides the row. Hide other stale controls or indicators too. |
+| Results are blank or victory text is missing | `scores.js → show` | Newer modes need `prize(c)`. A game that can be won also needs its text in the lookup by game ID. Return all result fields. |
+| The new leaderboard starts with old scores | The registry in `main.js` | IDs 4 and 5 were used by removed games and their scores remain on some devices. The next free ID is 15, because 9 to 14 are taken as well. Never reuse one. |
+| An album card is tiny, clipped, missing or broken | `album.js` and `stickers.css` | `games.forEach` adds a card automatically. Set a tile background and check the sheet and the page chooser. |
+| A new tile or Top 10 goes below the screen | `makePages()` in `main.js` and the last rules for `#games` in `style.css` | Body scrolling is disabled. Pages of eight are made automatically, so look for a tile that is outside `.tiles` or has another shape. Verify all controls on a small phone. |
 
 ### Step-by-step arcade integration
 
 1. **Read the current state.** Inspect the working files and local changes, including untracked assets. Count `titles`, `games`, `[data-game]` and the separate activities. Search for `mode`, `[mode]`, `data-game`, `thumb`, `games.length`, `titles`, `crew` and hard-coded numbers. If another game is already integrated, use its present conventions.
 2. **Choose stable names.** Decide on a short Dutch title, a unique CSS class, a unique JS binding and a persistent slug. Example only, `Dauwdans`, `.dew`, `Dew`, `dauwdans`. Append on the arcade side without reordering earlier modes. Keep display order separate from storage identity.
 3. **Implement one complete playable loop.** Create the module, give all three heroes appropriate art and animation, and provide `start`, `resize`, `update`, `draw`, `tile`, `preview`, `guide`, `prize` and `result`. Keep game state private and reinitialize it on every new run. Load the script after its dependencies and before `main.js`.
-4. **Wire the registry.** Append a title and module in the same position in `main.js`. A mode index is used for controls, the guide, scores and the world’s accessible name. Ensure hero selection, return, pause, replay and the top ten all choose the same game.
-5. **Add the tile.** Rename the studio canvas and its renderer lookup before reusing `thumb5`. Numeric thumbnail IDs should correspond to numeric modes. A possible new scored tile for the snapshot follows.
+4. **Wire the registry.** Assign the title and module to the same new ID in `main.js`, such as `titles[13] = 'Dauwdans'; games[13] = Dew;`. Unused IDs are holes in both arrays. `forEach` skips them, a counting loop does not. A mode index is used for controls, the guide, scores and the world’s accessible name. Ensure hero selection, return, pause, replay and the top ten all choose the same game.
+5. **Add the tile.** The number in `data-game` and in the thumbnail ID is the game ID. A possible new scored tile follows.
 
 ```html
-<button class="game dew" data-game="5">
-  <canvas width="500" height="452" id="thumb5"></canvas>
+<button class="game dew" data-game="13">
+  <canvas width="500" height="452" id="thumb13"></canvas>
   <span class="caption"><svg><use href="#play"/></svg>Dauwdans</span>
 </button>
 ```
 
-6. **Plan grid growth.** Today landscape shows a 3 × 2 grid and portrait a 2 × 3 grid. A gentle default as the library grows is pages of up to six large cards with clear previous and next arrows, page dots and a remembered page when going back. Another layout is fine if it keeps art, captions, navigation and Top 10 reachable. The generic arrow-key navigation needs to skip off-page controls. Do not rely on swiping alone.
-7. **Draw hero choices.** For a garden game, an explicit branch before the pilot fallback could use `if (mode === 5) return actor(c, id, 240, 516, 380, 1, .2, 0, 'cheer')`. Add a matching activity prop once the basic route works. For a cockpit choose the actual available role or create properly aligned new portraits.
-8. **Set input and status.** For the example append `['shoot','Roep de druppel']` to the action lookup. Existing SVG symbol IDs are `heart`, `shield`, `play`, `sound`, `mute`, `expand`, `shrink`, `home`, `back`, `pause`, `shoot`, `left`, `cup`, `bolt`, `brush`, `decal`, `bin`, `clean`, `save`, `rubber`, `again`. Use a horizontal flip of `left` for right. Add an icon if necessary. Hide live hearts for a calm game with no damage. For a game with hearts, show the group and initialize `livesUI(a)`. Ensure `#level`, `#points`, action recharge and any shield start in the intended state.
-9. **Protect the board.** Use a stable key helper for reads and writes. Keep old 0–4 keys. Add a congratulations message such as “Alle druppels gevangen!” to the victory logic for the new mode. Keep points integer and names optional.
-
-```js
-// Example inside Scores for this five-game snapshot.
-// Use scoreKey(game) in both rows(game) and save(game,list).
-const scoreIds = ['0', '1', '2', '3', '4', 'dauwdans'];
-const scoreKey = game => 'avonturen-top10-' + scoreIds[game];
-```
-
-10. **Extend the album.** Keep `card0`–`card4` stable. Add the new card and set its color. A sixth scored card can start a new page with an extra stamp such as `add('tuinDruppel','Dauwdruppel', c => Dew.drop(c,0,0,2.4))` and other distinct props. Make the chooser scale past twelve pages. Give the studio its own stable canvas ID and leave it out of the scored registry.
+6. **Leave the layout to the menu.** On 23 December 2026 the creator’s list of new games grew past eight tiles, so the menu got pages. Put the tile inside `#games .tiles` in the place where it should appear. Nothing else is needed. Landscape shows two rows of four and portrait four rows of two. Stickers plakken stays the last tile. Pages were checked with 8, 11 and 16 tiles on eight screen sizes, and the longest caption that fits on a phone of 320 pixels is about as long as “Katapult schieten”.
+7. **Draw hero choices.** For a garden game, an explicit branch before the pilot fallback could use `if (mode === 13) return actor(c, id, 240, 516, 380, 1, .2, 0, 'cheer')`. Add a matching activity prop once the basic route works. For a cockpit choose the actual available role or create properly aligned new portraits.
+8. **Set input and status.** For the example add `13: ['shoot','Roep de druppel']` to the action lookup. Existing SVG symbol IDs are `heart`, `shield`, `play`, `sound`, `mute`, `expand`, `shrink`, `home`, `back`, `pause`, `shoot`, `left`, `cup`, `bolt`, `brush`, `decal`, `bin`, `clean`, `save`, `rubber`, `again`, `timer`, `lock`, `brake`, `basket`, `dice`, `camera`, `photos`, `shirt`, `cross`. Use a horizontal flip of `left` for right. Add an icon if necessary. Return `hearts: false` for a calm game with no damage. For a game with hearts, show the group and initialize `livesUI(a)`. Ensure `#level`, `#points`, action recharge and any shield start in the intended state.
+9. **Protect the board.** The game ID is part of the storage key, so a new ID gets a clean board and existing boards stay as they are. Never renumber a game. **The Top 10 has room for eight tabs in two rows, and all eight are in use.** Give `#charts` another layout before you add a ninth game with points. If the game can be won, add a congratulations message such as “Alle druppels gevangen!” for its ID to the lookup in `scores.js → show`. Keep points integer and names optional.
+10. **Extend the album.** Keep existing `card` keys stable. The new card appears by itself. Set its color, and add a few distinct props of the game such as `add('tuinDruppel','Dauwdruppel', c => Dew.drop(c,0,0,2.4))`. Check the page chooser afterwards.
 11. **Integrate sound and art.** Register new assets in the loader, share draw functions across contexts, add short action cues to `Sound` where existing events do not fit, and keep processing out of inactive screens. Use a fresh version suffix consistently if needed.
 12. **Review and verify.** Start the new game from the cover, complete it, retry, switch hero and return to existing games. Inspect console errors, every album page, local save compatibility and the smallest screens. See section 12.
 
@@ -734,7 +958,7 @@ As more games arrive, consider keeping title, stable ID, module, action icon, HU
 ### A separate creative screen
 
 1. Add a named `section.screen` with a unique ID and `hidden`. Add a tile using `data-go` with a named canvas. Render its art in `thumbnails()`. Keep it outside `games`, `titles` and the score flow.
-2. Add the name to `backTo` and the `#return` visibility logic. Decide whether `#magic` belongs over the scene. Wire `open()` and `leave()` to `go`. Reserve Escape and the sound toggle. Route other keys to the activity so the generic menu handler does not fire during painting or arranging.
+2. Add the name to `backTo` and the `#return` visibility logic. Decide whether `#magic` belongs over the scene. Wire `open()` and `leave()` to `go`. Reserve Escape and M, the key for all sound. Route other keys to the activity so the generic menu handler does not fire during painting or arranging.
 3. Attach listeners once. Capture pointer IDs, release cleanly, handle pointer cancellation and restore the old state when a drag is interrupted. Keep drawing coordinates independent of orientation. Begin with a tap alternative to complex gestures.
 4. Store a small versioned, validated document under a new key. Keep the sticker sheet and scores untouched. Add reversible clear, undo and redo if the player creates something valuable. Offer export when browser permissions support it.
 
@@ -746,7 +970,7 @@ Search `main.js` for `mode===1`, `mode!==1`, `playerCount`, `pickingSecond`, `ch
 
 **Dauwdans is an illustrative code sample inside this guide.** The current game collection remains unchanged. This little example uses only the existing art. A player collects five dewdrops for a rabbit. The first is placed above the hero. A drop waits at hand height, and holding the star draws it closer. A child can complete the round by steering or by holding the action. That makes a useful test of a forgiving first interaction.
 
-This is deliberately small. A production version could make each drop open a flower, show which leaf the rabbit needs next and give each friend a unique new gesture. The example uses the standard `actor` animations. It assumes the integration work in section 10, including that its HUD has no hearts. It can be extracted as `dew.js` inside a temporary test copy.
+This is deliberately small. A production version could make each drop open a flower, show which leaf the rabbit needs next and give each friend a unique new gesture. The example uses the standard `actor` animations. It assumes the integration work in section 10. Its `hearts: false` hides the heart row. It can be extracted as `dew.js` inside a temporary test copy.
 
 ```js
 'use strict';
@@ -871,7 +1095,7 @@ const Dew = (() => {
   }
 
   return {start, resize: fitArcade, update, draw, tile, preview, guide,
-    prize, drop, result: () => ({win: a.stars === route.length,
+    prize, drop, hearts: false, result: () => ({win: a.stars === route.length,
       stars: a.stars, points: a.points, detail: a.stars + ' druppels'})};
 })();
 ```
@@ -882,7 +1106,7 @@ const Dew = (() => {
 
 ### First inspect, then change
 
-Work from the directory that actually holds the current `index.html` and assets. The creator’s Windows project folder is named `bobbies_games`. There may also be copies of the game, old archives and earlier patches. A repository with the original three games in Git history may already contain the current six on disk. Check both the tracked and untracked files. Avoid copying a stale version over a newer working tree.
+Work from the directory that actually holds the current `index.html` and assets. The creator’s Windows project folder is named `bobbies_games`. There may also be copies of the game, old archives and earlier patches. A repository with the original three games in Git history may already contain the current collection on disk. Check both the tracked and untracked files. Avoid copying a stale version over a newer working tree.
 
 Useful PowerShell commands, run in the actual game folder when those tools are available, follow. These checks do not modify game files.
 
@@ -891,7 +1115,7 @@ git status --short --branch
 git diff --stat
 Get-ChildItem -Force
 Get-ChildItem -LiteralPath .\assets
-Select-String -Path .\*.js,.\*.css,.\index.html -Pattern 'thumb5|thumbStudio|data-game|games.length|\[mode\]|mode\s*[=!><]|avonturen-top10|sheetsList'
+Select-String -Path .\*.js,.\*.css,.\index.html -Pattern 'thumb|data-game|games.length|\[mode\]|mode\s*[=!><]|avonturen-top10|sheetsList'
 Get-ChildItem -File -Filter *.js | ForEach-Object {
   node --check $_.FullName
   if ($LASTEXITCODE) { throw "Syntax error in $($_.Name)" }
@@ -909,28 +1133,34 @@ If you have read-only access to the primary checkout, accurately identify the wr
 | --- | --- | --- |
 | Loading | Hard reload, cold cache, repeated navigation, hosted subdirectory | Art decodes, Spelen appears, all tiles render, no uncaught error or missing relative asset |
 | Visibility | Bright and dark device themes, large and small screens | Same bright palette, visible text, faces unclipped, controls inside safe areas |
+| Menu | Every tile, both arrows, the dots, a swipe, arrow keys, coming back from a game on the second page | Eight tiles per page, nothing cut off, keys skip hidden tiles, a swipe starts no game, the page is remembered |
 | Character choice | Arwen, River and Bobbie in every new hero-based game | Correct face, costume, comparative size, movement, input, guide and result |
 | Movement | Tap, hold, reverse, release, simultaneous direction and action | No stuck key, delayed surprise action or duplicated discrete event |
 | Interruption | Pause, resume, switch tab, blur, cancel a pointer and return | Simulation pauses, looping sounds stop, resume preserves progress, no extra score |
 | Rotation | Rotate during play, while paused, on the guide, during a creative interaction and on the result | No reset, teleport, unreachable target or wrong hit area |
-| Ballonpret | Early fork, friendly encounter, 250 m, 330 m, late platform and flyby | Easy early recovery, correct shield and heart thresholds, rockets and saucers still render |
-| Bellenpret | Solo, co-op, two fingers, splitting bubbles, each power-up, next wave | Slower bounces retained, distinct heroes, shared count and usable controls |
+| Ballonvliegen | Early fork, friendly encounter, 250 m, 330 m, late platform and flyby | Easy early recovery, correct shield and heart thresholds, rockets and saucers still render |
+| Bellenpret | Solo, co-op, two fingers, splitting bubbles, each power-up, next wave | Slower bounces retained, one shot in the air per player, distinct heroes, shared count and usable controls |
 | Red de eenhoorn | All six stages, short and held jumps, moving island, fall after a flag, spring gap, finale | Route reachable with all heroes, respawn correct, Sterre appears at the end |
-| Ruimteredding | Nine rescues, each of four hazards, with and without shield, missed pod | Clear approach, count advances once per pod, recharge works, later animals still available |
-| Sterrensprint | All three tracks, turning, going wide, pad, ramp, gates, finish | Auto-acceleration, recoverable steering, stable time and best record, engine silent on exit |
+| Ruimteredding | Several levels, each of six hazards, with and without shield, missed pod, last heart, pause and rotate | A route stays open, count advances once per pod, a level gives a heart, a new hazard first comes alone, recharge works, a run ends in the results |
+| Katapult schieten | Mouse, touch and keys, tiny pull, throw forward, each hero’s trick, last turn, last heart, levels 1–13, pause during a pull, rotate during a flight, each flight sound with a pause, a bump and the sound effects off | Buildings stand still before the first bump, the hero follows the dots, damage stays after losing a heart, every third level gives a heart, a run ends in the results |
+| Autoracen | All twelve courses, steering help on and off, both screen halves, a fall, a missed gate, R and Enter, too late, each cup, a second run with the pale car, the faces at the start and after a cup, rotate, no WebGL, storage denied | Only the first course is open at the start, bronze opens the next, every fall ends on the road, the clock stops at the finish, times sort from short to long, the other games look the same afterwards |
+| Graven | Keys, buttons, a tap and a held finger on the ground, home from the depth, full backpack, no energy left, all five upgrades, each friend, the ending, closing the page halfway through the ending, pause with the shop open, rotate, another hero, Nieuwe tuin, a damaged save, storage denied | The garden comes back exactly as it was, every hero keeps a separate garden, a bundle stays where the nap was, he always finds the way home, one entry in the top ten per garden |
+| Bobbie versieren | Every rack, a second tap, dragging with finger and mouse, one part of the fur, the surprise, a step back, everything off, a photo in every place, twelve photos and one more, putting an old outfit on, throwing photos away, leaving during the surprise, rotate, reload, opened from a folder, storage denied | Bobbie wears exactly what is marked in the wardrobe, nothing sticks out of the stage, a photo shows the outfit of that moment, the outfit and the photos survive a reload, and the same photo can be saved except from a folder with a place or visitor in it |
+| Blokkenwereld | Mouse, touch and keys, a row in every direction, each piece on the ground, against a wall and on a roof, painting, digging down to the rock, animals up to 24, dragging out of the tray, picking up, two hundred steps back, each surprise, all six examples, night, a photo, walking as each hero, twelve islands and one more, throwing one away, leaving in the middle, rotate, reload, a race and back, no WebGL, storage denied, opened from a folder | A block lands where the pale one was shown, an island comes back exactly as it was, no light of an example is out of reach, nobody gets stuck inside a block, the other games look the same afterwards |
+| Stadshelden | Each hero from the first job to the party, no press at all, random presses, only one arrow held, both screen halves, a wrong turn, braking and backing up, siren and bark, stroking and spraying with a finger, keys and the pink button, pause during a film, a ride and the party, rotate in each of them, the four moments, another hero, Autoracen or Blokkenwereld and back, less motion, no WebGL, storage denied, opened from a folder | Every round reaches the party, the car always finds the way back, nothing hides the animal, flame or thief of the moment, words and buttons do not overlap, one entry in the Top 10 per round, the other games look the same afterwards |
 | Sticker entry | Open immediately after cover before playing another game, visit all pages | Every sticker draws independently, last page reachable, no duplicated or blank keys |
-| Sticker manipulation | Tap one design twice, drag a third, move a copy, resize, overlap, remove, undo and redo | Every object independent, visible layer order correct, other objects untouched |
-| Sticker painting | Rainbow and solid ink, all widths, erase across a sticker, undo, clear and undo, reload | Glitter follows strokes, erase affects only paint, last committed state survives reload |
+| Sticker manipulation | Tap one design twice, drag a third, move a copy, resize, turn with the knob, the button, R and two fingers, overlap, remove, undo and redo | Every object independent, visible layer order correct, other objects untouched, one undo step per turn, taps follow the turned shape |
+| Sticker painting | Rainbow and solid ink, all widths, slow and quick strokes, erase across a sticker, undo, clear and undo, reload | Solid heart, soft edge, no stars, erase affects only paint, last committed state survives reload unchanged |
 | Export | Download hosted PNG and reopen it | 1500 × 1000, white background, art intact, no dashed selection or tool UI |
-| Results and scores | Optional blank names, two names, ten and eleven records, replay, board then Back, old data | Ten highest entries, correct game and player, no duplicate record or stale emergency score |
-| Reduced motion and sound | Reduced motion, mute before play, toggle mid-action, background tab, resume | Informative still preview, visible feedback without sound, no runaway loops |
+| Results and scores | Optional blank names, two names, ten and eleven records, replay, board then Back, old data | Ten highest entries or ten shortest times, correct game, course and player, the face of the hero that was played, a question mark for old data, no duplicate record or stale emergency score |
+| Reduced motion and sound | Reduced motion, each sound button before play and mid-action, both off, M twice, reload, background tab, resume, picking each hero, the game opened from a folder | Informative still preview, visible feedback without sound, no runaway loops, each button leaves the other sound alone, the choice is remembered, the right voice at each hero |
 | Failure cases | Denied storage in a disposable context, bad sample JSON, repeated starts | Graceful fallback, no crash, legitimate data protected |
 
 Use real iOS Safari and Android Chrome when available. Start with a desktop such as 1200 × 750, portrait 390 × 844, small portrait 320 × 568, landscape 844 × 390 and 667 × 375, and a near-square tablet. Test with both mouse and touch. Browser emulation is useful for geometry and pointer paths. It cannot certify actual device color, audio latency, mobile Safari canvas restrictions or comfort for these children.
 
 ### Optional browser smoke test
 
-This is a baseline for the six-game version. Run in an isolated browser context with Playwright available and a local Chrome installation. The app itself stays dependency-free. Put the script in a temporary test location, start the static server and pass its URL as the first argument if it differs from the default. Change the expected counts and navigation when deliberately adding pages or modes. The checks below exercise loading, the sticker catalog, navigation, pause, resume and ranking. Playing through the games and inspecting images remain separate checks.
+This is a baseline that takes the games from the menu. Run in an isolated browser context with Playwright available and a local Chrome installation. The app itself stays dependency-free. Put the script in a temporary test location, start the static server and pass its URL as the first argument if it differs from the default. Extend the navigation when deliberately adding other kinds of screens. The checks below exercise loading, the sticker catalog, navigation, pause, resume and ranking. Playing through the games and inspecting images remain separate checks.
 
 ```js
 const { chromium } = require('playwright');
@@ -952,10 +1182,18 @@ const assert = require('node:assert/strict');
       const press = s => touch ? p.tap(s) : p.click(s);
       await p.goto(process.argv[2] || 'http://127.0.0.1:8000/');
       await press('#start');
-      assert.equal(await p.locator('#games button.game').count(), 6);
+      const games = await p.locator('#games [data-game]')
+        .evaluateAll(tiles => tiles.map(tile => Number(tile.dataset.game)));
+      // A tile may be on another page of the menu.
+      const choose = async tile => {
+        await p.evaluate(t => turnPage(shelf.pages.findIndex(q => q.querySelector(t))), tile);
+        await p.waitForTimeout(400);
+        await press('#games ' + tile);
+      };
+      assert.ok(games.length >= 4 && !games.includes(4) && !games.includes(5));
 
       // Open the album before any arcade game can create its state.
-      await press('[data-go="studio"]');
+      await choose('[data-go="studio"]');
       const info = await p.evaluate(() => {
         const {pages, catalog} = makeAlbum();
         const keys = pages.flatMap(page => page.keys);
@@ -965,24 +1203,33 @@ const assert = require('node:assert/strict');
           shown.push(...tabs.map(b => b.dataset.stamp));
           document.getElementById('nextSet').click();
         }
-        return [pages.length, catalog.size, new Set(keys).size,
-          shown.length, new Set(shown).size, pages.every(p => p.keys.length <= 9)];
+        return {all: catalog.size, full: pages.every(p => p.keys.length <= 9),
+          counts: [new Set(keys).size, shown.length, new Set(shown).size]};
       });
-      assert.deepEqual(info, [12,108,108,108,108,true]);
+      assert.ok(info.all >= 90 && info.full);
+      assert.deepEqual(info.counts, [info.all, info.all, info.all]);
       await press('#return');
 
-      for (let i = 0; i < 5; i++) {
-        await press('#games [data-game="' + i + '"]');
+      for (const i of games) {
+        await choose('[data-game="' + i + '"]');
         await press('[data-hero="' + i % 3 + '"]');
         await press('#guide [data-go="run"]');
-        await p.waitForSelector('#world');
+        // Autoracen first shows its courses and then builds the 3D world.
+        if (i === 7) await press('[data-course="0"]');
+        // Blokkenwereld first shows its islands.
+        if (i === 11) {
+          await press('[data-soil="gras"]');
+          await p.waitForSelector('#build .b-wait', {state: 'hidden', timeout: 30000});
+        }
+        await p.waitForSelector('#hold:not([hidden])', {timeout: 30000});
         await press('#hold');
         await press('#rest [data-go="resume"]');
         await press('#hold');
         await press('#rest [data-go="games"]');
       }
       await press('#games [data-go="ranking"]');
-      assert.equal(await p.locator('#charts button').count(), 5);
+      // Blokkenwereld has no score, so no tab either.
+      assert.equal(await p.locator('#charts button').count(), games.filter(i => i !== 11).length);
       assert.deepEqual(errors, []);
       console.log('Passed', width, height);
       await p.context().close();
@@ -997,7 +1244,12 @@ const assert = require('node:assert/strict');
 
 - Separate simulation and rendering. With a disposable copy or test harness, use fixed steps and synthetic input objects to exercise a difficult section repeatedly. Verify the starting state on retry, whether movement reaches the intended target and whether an end result is recorded exactly once. Keep debug controls out of the shipped game.
 - For a jumping game, test the widest gap, highest rise and worst moving-platform phase as a combination. Plot takeoff position, early-release jump and maximum travel. Verify the path by playing it. Test after losing a heart as well as from the initial spawn.
-- For a lane game, check safety at the time objects reach the player. A clear route at spawn can close as an obstacle drifts. Account for the hero’s acceleration, hazard radius and the display’s aspect ratio. A previous regression check completed 18 simulated nine-animal missions across three viewport shapes without relying on the shield. That establishes reachability. Age suitability still needs playtesting.
+- For a lane game, check safety at the time objects reach the player. A clear route at spawn can close as an obstacle drifts. Account for the hero’s acceleration, hazard radius and the display’s aspect ratio. On 23 December 2026 a simulated pilot followed the open route of Ruimteredding for 1,080 rows at each of the levels 1, 25, 40 and 80, in four viewport shapes, without the shield and without a hit. That establishes reachability. Age suitability still needs playtesting.
+- For a game with generated buildings, let every level stand for a few seconds without a launch and measure how far the blocks move. On 23 December 2026 nothing moved more than half a unit in levels 1–40 of Katapult schieten, in seven screen shapes. Simulated players with a shaky aim ended around level 10 and steadier ones around level 13, which gives a baseline after a change in tuning. How it feels for the children still needs playtesting.
+- For a racing game, let simulated drivers of different skill finish every course in fixed steps. `circuit-tracks.js` and `circuit-drive.js` run in Node for this, without a browser. On 23 December 2026 the practised driver won gold on all twelve courses of Autoracen. A childlike driver with late, rough steering and the help on won at least bronze in more than nine out of ten runs. Holding one button or doing nothing never won a cup.
+- For a game in which a child drives through an open town, let players of three kinds play full rounds: one that never presses anything, one that presses at random and one that steers well. On 23 December 2026 all 27 rounds of Stadshelden reached the party, three for each hero and kind. A round took 4 to 6 minutes with Arwen, 2 to 4 with River and 2 to 3 with Bobbie. Random presses made it 10 to 14, 5 to 6 and about 4 minutes. Run them again after a change in `city-map.js` or `city-drive.js`.
+- For a game with saved progress, let robot players finish it from the first tile to the ending. On 23 December 2026 all of the last 38 gardens of Graven were finished, in about 9 minutes by a quick robot, 10 by a sensible one and 16 by a careless one that took a few naps. A person takes clearly longer. In 3000 gardens every friend and every lost thing could be reached. Run both checks again after a change in `grow()`, the prices or the energy.
+- For a building game, play thousands of random taps, rows, bites, animals and steps back with a fixed seed. After each batch, save the island, open it again and compare every cell, and take all steps back until the island is as it was at the start. On 23 December 2026 seven such runs of Blokkenwereld ended without an error or a difference. Also finish every example with taps only, which shows whether each light can be reached from where the camera stands.
 - For a new album page, render every key to a transparent canvas, count nontransparent pixels when allowed, and inspect a contact sheet. A populated canvas can still contain the wrong crop. Verify that every cutout belongs to the right label and that no neighboring limbs enter the frame.
 - For a new creative mode, drag once, leave halfway through the second drag, re-enter and compare with the last committed state. Verify memory use with a busy drawing, history limits and undo after clearing. Keep a versioned test fixture when changing the save schema.
 
