@@ -1,5 +1,5 @@
 'use strict';
-// Bobbies Blokkenwereld, part 8: its own sounds, made on the spot. They go to Sound.effects.out, so the button for sound effects works on them.
+// Bouwen, part 8: its own sounds, made on the spot. They go to Sound.effects.out, so the button for sound effects works on them.
 const BlockSound=(()=>{
   const last=new Map();let hiss=null,stream=null,combo=0,comboAt=0;
   const engine=()=>{const e=typeof Sound==='undefined'?null:Sound.effects;return e&&e.audio.state==='running'&&(Sound.isOn?.('effects')??true)?e:null};

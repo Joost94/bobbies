@@ -1,5 +1,5 @@
 'use strict';
-// Bobbies Blokkenwereld, part 2: the painted sides of the blocks. All of it is drawn here in code,
+// Bouwen, part 2: the painted sides of the blocks. All of it is drawn here in code,
 // because a page that is opened from a folder may not hand image files to WebGL.
 const BlockPaint=(()=>{
   // One sheet of 8 by 4 pictures. Each picture runs on a little past its edge, so far blocks do not show their neighbours.

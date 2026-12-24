@@ -1,0 +1,101 @@
+/* Leren: the tile in the menu, and what lies on top of the painted places: Juf Mol, the stars, the questions. */
+.learn{background:linear-gradient(#7fd0ff,#c5ef8c);box-shadow:0 .7vmin 0 #2f7d3a,0 1.1vmin 1.7vmin #1f5a2a77}
+.learn .caption{background:linear-gradient(#ffb13d,#f07a12);text-shadow:0 .08em #9a4300}
+.game.learn .caption svg{filter:drop-shadow(0 2px 0 #9a4300)}
+[data-game="12"] #demo{border-radius:8%;overflow:hidden}
+[data-game="12"] :is(#status,#hud,#controls){display:none!important}
+#learn{position:absolute;inset:0;pointer-events:none;display:none;overflow:hidden;overflow:clip;--mole:120px;--ink:#3f2750}
+[data-game="12"] #learn{display:block}
+[data-game="12"] #run{cursor:pointer;touch-action:none}
+#learn button{pointer-events:auto}
+#learn :is(.l-map,.l-stars,.l-edge,.l-age,.l-spots){display:none}
+#learn.on-place:not(.asking):not(.showing) :is(.l-map,.l-edge){display:flex}
+#learn.on-place:not(.asking) .l-stars{display:flex}
+#learn.on-map:not(.asking) :is(.l-age,.l-spots){display:block}
+
+/* The way back to the map, and eight stars. */
+.l-map{position:absolute;top:max(var(--space),env(safe-area-inset-top));left:max(var(--space),env(safe-area-inset-left));--dark:#bf5704;background:linear-gradient(#ffe44e,#ffab00 60%,#ff9302);box-shadow:inset 0 0 0 2px #f58b02,inset 0 5px 0 #fff387b0,inset 0 -4px 0 #ed6900,0 3px 0 var(--dark),0 6px 6px #71420766}
+#learn .l-map svg{filter:drop-shadow(0 2px 0 #b65a00)}
+.l-stars{position:absolute;top:calc(max(var(--space),env(safe-area-inset-top)) + var(--round) + 10px);left:max(var(--space),env(safe-area-inset-left));height:calc(var(--round)*.86);align-items:center;gap:calc(var(--round)*.035);padding:0 calc(var(--round)*.98) 0 calc(var(--round)*.24);border-radius:9em;background:#154c9cdb;border:3px solid #fffdf2;box-shadow:0 3px 0 #0b356f,0 6px 7px #07407550}
+.l-stars i{width:calc(var(--round)*.44);height:calc(var(--round)*.44);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffffff38' stroke='%23ffffffb0' stroke-width='4' stroke-linejoin='round' d='M32 4L41 22L61 25L47 39L50 59L32 50L14 59L17 39L3 25L23 22Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.l-stars .on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffcf22' stroke='%23ec8606' stroke-width='4.500' stroke-linejoin='round' d='M32 4L41 22L61 25L47 39L50 59L32 50L14 59L17 39L3 25L23 22Z'/%3E%3Cpath fill='%23fff3a6' d='M31 11L25 24L12 26Q24 23 31 11Z'/%3E%3C/svg%3E");animation:l-pop .5s ease-out}
+.l-stars canvas{position:absolute;right:calc(var(--round)*-.12);top:50%;width:calc(var(--round)*1.02);height:calc(var(--round)*1.02);translate:0 -50%}
+@keyframes l-pop{0%{scale:.2}55%{scale:1.6;rotate:20deg}100%{scale:1}}
+
+.l-edge{--e:clamp(46px,8.6vmin,84px);position:absolute;top:50%;width:var(--e);height:var(--e);margin-top:calc(var(--e)*-.5);align-items:center;justify-content:center;color:#fff;border-radius:50%;border:3px solid #fffdf0;background:linear-gradient(#ffe44e,#ffab00 60%,#ff9302);box-shadow:0 3px 0 #bf5704,0 5px 8px #0004;font-size:calc(var(--e)*.44);opacity:.94;transition:opacity .25s,scale .16s}
+.l-edge svg{filter:drop-shadow(0 2px 0 #b65a00)}
+.l-edge.west{left:max(calc(var(--space)*.6),env(safe-area-inset-left))}.l-edge.east{right:max(calc(var(--space)*.6),env(safe-area-inset-right))}
+#learn .l-edge.gone{opacity:0;pointer-events:none}
+.l-edge b{display:none;position:absolute;top:-22%;width:1.5em;height:1.5em;line-height:1.36;border-radius:50%;background:#ffe667;color:#d3261d;border:3px solid #fffdf0;box-shadow:0 2px 3px #0005;font-size:.72em;font-weight:900}
+.l-edge.west b{right:-22%}.l-edge.east b{left:-22%}
+.l-edge.more b{display:block;animation:l-call 1.5s infinite ease-in-out}
+@keyframes l-call{0%,55%,100%{translate:0}70%{translate:0 -.28em}85%{translate:0 .06em}}
+
+/* Juf Mol and what she says. */
+.l-talk{position:absolute;z-index:3;left:max(6px,env(safe-area-inset-left));bottom:0;display:flex;align-items:flex-end;gap:2px;max-width:calc(100% - 12px)}
+.l-mole{flex:none;width:var(--mole);height:var(--mole);border-radius:40%}
+.l-mole canvas{width:100%;height:100%}
+/* On top of the screen she looks out of a round window. */
+:is(.asking,.high) .l-mole{border-radius:50%;overflow:hidden;background:linear-gradient(#fffbe3,#ffdc7a);border:3px solid var(--ink);box-shadow:0 0 0 3px #fffdf0,0 5px 7px 2px #0004}
+.l-bubble{position:relative;display:flex;align-items:center;gap:.5em;margin-bottom:calc(var(--mole)*.24);background:linear-gradient(#fffefa,#fff7e2);border:3px solid var(--ink);border-radius:1.25em;padding:.42em .5em .48em .95em;font-size:clamp(16px,2.9vmin,31px);line-height:1.2;color:var(--ink);box-shadow:0 4px 0 #3f275055;visibility:hidden;opacity:0;scale:.85;transform-origin:0 80%;transition:opacity .18s,scale .18s,visibility .18s}
+.l-bubble p{max-width:min(24em,calc(100vw - var(--mole) - 6.4em));text-wrap:balance}
+.l-bubble:before{content:"";position:absolute;left:-.62em;bottom:.95em;width:.95em;height:.95em;background:#fffbee;border:solid var(--ink);border-width:0 0 3px 3px;border-radius:0 0 0 .3em;transform:skewY(28deg)}
+#learn:is(.talking,.asking) .l-bubble{visibility:visible;opacity:1;scale:1}
+#learn .l-again{--round:clamp(40px,1.95em,60px);--dark:#bf5704;font-size:1em;width:var(--round);height:var(--round);flex:none;background:linear-gradient(#ffe44e,#ffab00 60%,#ff9302);box-shadow:inset 0 0 0 2px #f58b02,inset 0 4px 0 #fff387b0,inset 0 -3px 0 #ed6900,0 3px 0 var(--dark)}
+#learn .l-again svg{width:62%;height:62%;filter:drop-shadow(0 1.5px 0 #b65a00)}
+:is(.asking,.high) .l-talk{bottom:auto;top:var(--talkTop);right:var(--talkRight);max-width:none;align-items:center;gap:4px}
+:is(.asking,.high) .l-bubble{margin-bottom:0}
+:is(.asking,.high) .l-bubble:before{bottom:calc(50% - .5em)}
+.high .l-talk{left:var(--talkLeft)}
+/* Then the stars make room: under her, beside the map button or at the bottom. */
+.l-stars[data-spot=under]{top:calc(var(--talkTop) + var(--mole) + 9px)}
+.l-stars[data-spot=beside]{top:calc(max(var(--space),env(safe-area-inset-top)) + var(--round)*.07);left:calc(max(var(--space),env(safe-area-inset-left)) + var(--round) + var(--space)*.7)}
+.l-stars[data-spot=low]{top:auto;bottom:max(var(--space),env(safe-area-inset-bottom))}
+.high .l-bubble p{max-width:min(24em,calc(100vw - var(--talkLeft) - var(--talkRight) - var(--mole) - 5.4em))}
+.asking .l-bubble p{max-width:min(30em,calc(100vw - var(--talkRight) - var(--mole) - 5.4em))}
+@media(max-aspect-ratio:1/1){.l-bubble{font-size:clamp(16px,4.2vmin,31px)}}
+@media(max-height:540px) and (orientation:landscape){.l-bubble{font-size:clamp(15px,4.4vmin,20px)}}
+
+/* A question: the answers are large cards. fit() in learn.js decides how large. */
+.l-veil{position:absolute;inset:0;background:#0a3a7a73;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.asking .l-veil,.showing .l-veil{opacity:1;visibility:visible}
+.l-quiz{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.asking .l-quiz{display:flex}
+#learn .l-paper{position:relative;flex:none;border-radius:clamp(18px,4vmin,40px);box-shadow:0 0 0 3px #ffba26,0 0 0 7px #fff,0 11px 0 #da810a,0 16px 24px #00386750;animation:l-open .34s cubic-bezier(.3,1.5,.5,1);pointer-events:auto}
+@keyframes l-open{from{opacity:0;scale:.72}}
+#learn .l-prompt{flex:none;border-radius:clamp(12px,2.6vmin,28px);background:linear-gradient(#e2f4ff,#f7fcff);box-shadow:inset 0 0 0 3px #bfe1fb;translate:none;scale:none;filter:none;cursor:pointer}
+.l-cards{display:flex;flex-wrap:wrap;justify-content:center;align-content:center}
+.waiting .l-cards{display:none}
+#learn .l-card{position:relative;border-radius:16%;background:linear-gradient(#fff,#f1f9ff);box-shadow:inset 0 0 0 3px #a9d3f5,0 5px 0 #79aeda,0 8px 9px #0b3d7a33;transition:scale .18s,translate .18s,opacity .3s,box-shadow .18s}
+#learn .l-card.text{border-radius:clamp(12px,2.6vmin,26px)}
+#learn .l-card.said{scale:1.07;box-shadow:inset 0 0 0 5px #ffc21a,0 5px 0 #d88700,0 0 20px #ffdc5a}
+#learn .l-card.sel{box-shadow:inset 0 0 0 5px #1162b9,0 5px 0 #0b3f7c,0 0 0 5px #fff}
+#learn .l-card.held{scale:1.09;translate:0 -5px;box-shadow:inset 0 0 0 5px #ff7ab2,0 10px 0 #c43a78,0 14px 14px #0b3d7a44}
+#learn .l-card.off{opacity:.26;scale:.9;pointer-events:none}
+#learn .l-card.yes{pointer-events:none;opacity:1;box-shadow:inset 0 0 0 6px var(--ring,#35b24a),0 5px 0 #1d7a30,0 0 22px #9df08a;animation:l-yes .5s ease-out}
+#learn .l-card.no{animation:l-no .42s}
+#learn .l-card.glow{animation:l-glow .9s infinite alternate ease-in-out}
+@keyframes l-yes{40%{scale:1.16;rotate:-3deg}70%{scale:.97;rotate:2deg}}
+@keyframes l-no{20%{translate:-9px 0}45%{translate:8px 0}70%{translate:-5px 0}}
+@keyframes l-glow{to{scale:1.07;box-shadow:inset 0 0 0 5px #ffc21a,0 5px 0 #d88700,0 0 30px 7px #ffe055}}
+.l-nr{position:absolute;left:5%;top:5%;width:1.55em;height:1.55em;line-height:1.5;border-radius:50%;background:#35b24a;color:#fff;font-size:clamp(14px,2.6vmin,26px);font-weight:900}
+#learn .l-shut{position:absolute;z-index:2;right:-13px;top:-15px;--round:clamp(42px,6.4vmin,58px);--dark:#8f1c12;background:linear-gradient(#ff9d86,#ea4a35 55%,#c92f1e);box-shadow:inset 0 0 0 2px #c92f1e,inset 0 4px 0 #ffd3c7a0,0 3px 0 var(--dark),0 5px 6px #0004}
+#learn .l-shut svg{filter:none}
+.l-spark{position:absolute;z-index:6;width:clamp(14px,2.8vmin,26px);aspect-ratio:1;clip-path:polygon(50% 0,64% 34%,100% 36%,72% 61%,81% 98%,50% 78%,19% 98%,28% 61%,0 36%,36% 34%)}
+
+/* The map: the places are drawn on the canvas, these buttons lie over them. */
+.l-spot{position:absolute;border-radius:16%}
+#learn .l-spot{translate:none;scale:none;filter:none}
+.l-age{position:absolute;right:max(var(--space),env(safe-area-inset-right));bottom:max(var(--space),env(safe-area-inset-bottom));width:clamp(62px,12.500vmin,116px);aspect-ratio:1;border-radius:50%;border:3px solid #fffdf0;background:linear-gradient(#fff6c2,#ffd257);box-shadow:0 4px 0 #c98608,0 7px 9px #0004}
+.l-age canvas{width:100%;height:100%}
+/* On an upright screen Juf Mol talks across the whole width, so the cake stands above that. */
+@media(max-aspect-ratio:1/1){.l-age{bottom:calc(var(--mole)*1.22)}}
+
+/* The stamp card and the diploma. */
+.l-show{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:4;pointer-events:none}
+.showing .l-show{display:flex}
+#learn .l-onward{position:absolute;bottom:max(3vmin,env(safe-area-inset-bottom));animation:l-open .35s}
+.showing .l-talk{display:none}
+.l-hand{position:absolute;left:0;top:0;z-index:2;opacity:0;font-size:clamp(38px,7.800vmin,76px);transition:opacity .25s;filter:drop-shadow(0 3px 3px #0006)}
+.l-hand.on{opacity:1}.l-hand.on svg{animation:l-tap 1s infinite ease-in-out}
+@keyframes l-tap{0%,100%{translate:.1em .34em}50%{translate:-.06em 0;scale:.9}}

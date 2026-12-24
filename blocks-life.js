@@ -1,5 +1,5 @@
 'use strict';
-// Bobbies Blokkenwereld, part 5: who lives there. The animals, the three heroes and how they find their way over the blocks.
+// Bouwen, part 5: who lives there. The animals, the three heroes and how they find their way over the blocks.
 const BlockLife=(()=>{
   const {N,H,TOP,cube,at,spot,inside,compass}=BlockWorld,{clamp,mix,smooth}=BlockScene;
   const TAU=Math.PI*2,ease=(dt,speed)=>1-Math.exp(-dt*speed);

@@ -1,5 +1,5 @@
 'use strict';
-// Bobbies Blokkenwereld, part 1: which block stands where, the island and how a world is kept.
+// Bouwen, part 1: which block stands where, the island and how a world is kept.
 // Nothing is drawn in this file, so it can be tested without a screen.
 const BlockWorld=(()=>{
   // 24 by 24 columns. Rock that nobody can dig, then three layers of earth and one of grass. Building starts at TOP.

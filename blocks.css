@@ -1,4 +1,4 @@
-/* Bobbies Blokkenwereld: the stage, the choice of islands, the tools around the island, the photo and the magic book. */
+/* Bouwen: the stage, the choice of islands, the tools around the island, the photo and the magic book. */
 .blocks{background:linear-gradient(#7fd0ff,#c9f59a);box-shadow:0 .7vmin 0 #2f6f2a,0 1.1vmin 1.7vmin #1f5a2a77}
 .blocks .caption{background:linear-gradient(#ff9a5c,#e0502e);text-shadow:0 .08em #8c2710}
 .game.blocks .caption svg{filter:drop-shadow(0 2px 0 #8c2710)}

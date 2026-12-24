@@ -1,5 +1,5 @@
 'use strict';
-// Bobbies Blokkenwereld, part 3: from cells to surfaces. The shape of rounded blocks, roofs and water, and their materials.
+// Bouwen, part 3: from cells to surfaces. The shape of rounded blocks, roofs and water, and their materials.
 const BlockMesh=(()=>{
   const {H,cube,paints,at,spot,inside}=BlockWorld;
   // The stage fills this in when it opens: the uniforms all materials share and the place of every picture on the sheet.

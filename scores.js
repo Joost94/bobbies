@@ -80,13 +80,16 @@ const Scores=(()=>{
   function board(game){
     if(games[game]?.scored===false)game=0;
     if(game===7)game=Circuit.table();
-    const tabs=$('charts');tabs.replaceChildren();
+    const tabs=$('charts'),scrolled=tabs.scrollTop,focused=tabs.contains(document.activeElement);tabs.replaceChildren();
     titles.forEach((title,i)=>{
       // A game without a score has no list.
       if(games[i].scored===false)return;
       const b=document.createElement('button');b.textContent=title;b.setAttribute('aria-pressed',String(parseInt(game)===i));
       b.addEventListener('click',()=>board(i));tabs.append(b);
     });
+    // The names take as much room as they need. Where they do not all fit, the chosen one is scrolled into view.
+    const open=tabs.querySelector('[aria-pressed=true]');$('ranking').style.setProperty('--rows',Math.ceil(tabs.children.length/3));
+    tabs.scrollTop=scrolled;open?.scrollIntoView({block:'nearest'});if(focused)open?.focus({preventScroll:true});
     const courses=$('courses');courses.replaceChildren();courses.hidden=!timed(game);
     if(timed(game))Circuit.levels.forEach(({id,name},i)=>{
       const b=document.createElement('button');b.textContent=i+1;b.title=name;b.setAttribute('aria-label','Baan '+(i+1)+', '+name);
@@ -107,6 +110,8 @@ const Scores=(()=>{
     $('where').textContent=(course<0?'':'Baan '+(course+1)+' · '+Circuit.levels[course].name+' · ')+(sessionOnly?'Alleen deze speelsessie':'Scores op dit apparaat')
       +(list.every(who)?'':'. Bij een ? weten we niet wie er meespeelde.');
   }
+  // Arrow keys can reach a name that is scrolled out of view.
+  $('charts').addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))e.target.scrollIntoView({block:'nearest'})});
   $('names').addEventListener('input',rename);
   $('names').addEventListener('submit',e=>{e.preventDefault();rename();go('ranking')});
   return {show,board,keep};

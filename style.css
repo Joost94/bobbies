@@ -132,9 +132,9 @@ button{color:#13467c}
 #games{gap:4.7vmin;padding:0}
 .cup{min-width:0;font-size:clamp(17px,3.3vmin,38px);padding:.32em 1.15em .38em;gap:.45em}
 .cup svg,.actions .secondary:first-of-type svg{color:#ffe640}
-.board{flex-direction:column;gap:1.55vmin;width:min(78vw,85vh,860px);padding:3vmin;font-size:min(2.64vmin,30px)}
-#charts{display:flex;justify-content:center;align-items:stretch;border-radius:1.35em;background:#d9effc;padding:.2em;max-width:100%;gap:.25em}
-#charts button{font-size:.84em;border-radius:1.4em;padding:.35em .87em;line-height:1.2}
+.board{flex-direction:column;gap:1.55vmin}
+#charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25em;width:100%;padding:.2em;border-radius:1em;background:#d9effc}
+#charts button{font-size:.77em;border-radius:1.4em;padding:.37em .1em;line-height:1.2}
 #charts [aria-pressed=true]{background:linear-gradient(#209efa,#0566cf);color:#fff;text-shadow:0 2px #075293}
 #ranks{font-size:.95em;list-style:none;padding:0;margin:0;width:100%;min-height:8em;display:flex;flex-direction:column;justify-content:center;gap:.18em}
 #ranks li{display:grid;grid-template-columns:2em auto minmax(0,1fr) auto;align-items:center;text-align:left;background:#e6f4ff;border-radius:2em;padding:.16em .7em .16em .28em;gap:.52em;font-variant-numeric:tabular-nums}
@@ -165,8 +165,7 @@ button{color:#13467c}
 [data-screen="end"],[data-screen="ranking"]{touch-action:pan-y}
 @media(max-aspect-ratio:1/1){
  #games{gap:3.3vh}
- .board{width:min(88vw,66vh);font-size:min(4.5vw,2.55vh);padding:4vmin 2.4vmin}
- #charts button{font-size:.8em;padding:.45em .55em}
+ .board{width:min(88vw,66vh);padding:4vmin 2.4vmin}
  .finish{width:min(80vw,64vh);flex-direction:column;gap:1.8vh;padding:2.2vh 3vw 2.8vh}
  #end .result,#end .actions{width:100%;gap:1.2vh}
  #prize{height:11vh}
@@ -174,7 +173,6 @@ button{color:#13467c}
  #end .summary{margin-top:0}
 }
 @media(max-height:540px) and (orientation:landscape){
- .board{font-size:min(3.2vh,2.1vw);width:min(72vw,110vh);gap:1.1vh}
  #end .finish{width:min(85vw,146vh)}
  #end #prize{height:14vh}
 }
@@ -237,10 +235,11 @@ button{color:#13467c}
 @media(max-aspect-ratio:1/1){.rescue .caption{font-size:min(5.2vw,4.5vh);line-height:1.12}}
 
 /* Keep the ranking inside short screens, even with two long names per team. */
-.board{max-height:90vh;max-height:90dvh}
+.board{max-height:100%}
 #ranks{min-height:0;overflow-y:auto;justify-content:flex-start;touch-action:pan-y;padding:.15em}
 #ranks li{flex-shrink:0}
-.board>*:not(#ranks){flex-shrink:0}
+.board>*:not(.scores),.scores>*:not(#ranks){flex-shrink:0}
+.scores{display:flex;flex-direction:column;align-items:center;gap:inherit;width:100%;min-height:0}
 @media(max-aspect-ratio:1/1){
  #app:not([data-screen="cover"]) #tools{flex-direction:row}
  .game,.hero{height:18.5dvh}
@@ -249,9 +248,6 @@ button{color:#13467c}
  #games,#heroes{padding-top:min(6dvh,46px)}
  #games{gap:3.3dvh}
  #end .finish{margin:auto}
-}
-@media(max-height:540px) and (orientation:landscape){
- .board{font-size:min(2.93vh,2.1vw);padding-block:2.1vh}
 }
 @media(max-height:710px) and (max-aspect-ratio:1/1){
  #games,#heroes{padding-top:46px}
@@ -268,7 +264,7 @@ button{color:#13467c}
 #games{gap:2.55vmin}
 #games h2{font-size:min(6.7vmin,66px)}
 /* Four tiles in a row, or two on an upright screen. A last row that is not full stays in the middle. */
-#games .tiles{flex-wrap:wrap;gap:2.6vmin;width:min(93vw,150dvh,1720px)}
+#games .tiles{--gx:2.6vmin;--gy:2.6vmin;flex-wrap:wrap;gap:var(--gy) var(--gx);width:min(93vw,150dvh,1720px)}
 #games .game{width:calc(25% - 2vmin);height:auto;flex-direction:column;border-radius:10% / 11%;border-width:clamp(3px,.55vmin,7px);transform:none}
 #games .game canvas{width:100%;height:auto;aspect-ratio:500/405;object-fit:cover}
 #games .caption{width:100%;height:2.1em;line-height:1.12;padding:.05em .2em .15em;flex-direction:row;font-size:min(1.85vw,2.95dvh,34px);letter-spacing:-.03em}
@@ -279,15 +275,28 @@ button{color:#13467c}
 .game.sling .caption svg{filter:drop-shadow(0 2px 0 #1c6420)}
 .craft{background:linear-gradient(145deg,#fff284,#ff9ad7);box-shadow:0 .7vmin 0 #ad133b,0 1.1vmin 1.7vmin #91152677}
 .craft .caption{background:linear-gradient(#ff69bb,#e61a74);text-shadow:0 .08em #a50e57}
-#charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:1em}
-#charts button{padding:.37em .1em}
-/* Four tabs next to each other keep eight games in two rows, so that all ten scores stay in view. */
-@media(min-aspect-ratio:1/1){
- #charts{grid-template-columns:repeat(4,minmax(0,1fr))}
- #charts button{font-size:.77em;padding-block:.47em}
+/* The panel of the Top 10 stays below the round buttons in the corners. On an upright screen the names of the games stand above the scores, three in a row, and --rows counts those rows. The panel starts at the top, so the names stay in their place when a shorter list opens. */
+#ranking{--edge:max(var(--space),env(safe-area-inset-top));--room:calc(100dvh - var(--edge) - var(--round) - var(--space)*1.7 - 14px);padding:calc(var(--edge) + var(--round) + var(--space)*.7) 0 calc(var(--space) + 14px)}
+#ranks:not(:has(li)){justify-content:center}
+@media(max-aspect-ratio:1/1){
+ #ranking{align-items:flex-start}
+ .board{font-size:min(4.5vw,max(13.4px,var(--room)/(31.5 + 1.6*var(--rows,3))))}
 }
+/* On a wide screen the names stand in a column beside the scores. Every new game with points adds a name there, and all ten scores stay in view. With very many games the column scrolls. */
+@media(min-aspect-ratio:1/1){
+ .board{display:grid;grid-template:auto minmax(0,1fr) auto/auto minmax(0,1fr);gap:.5em 1.1em;padding:1.1em 1.2em 1.25em;width:min(92vw,42em);height:min(100%,27.4em);font-size:min(2.3vw,var(--room)/27.4,34px)}
+ #charts{grid-area:2/1;align-self:stretch;width:auto;min-height:0;display:flex;flex-direction:column;gap:.2em;padding:.35em;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+ #charts button{flex:0 1 2.5em;min-height:1.75em;max-width:13em;font-size:.84em;line-height:1.1;padding:0 1em;text-wrap:balance}
+ .board .secondary{grid-area:3/1;justify-self:center}
+ .scores{grid-area:1/2/4/3;align-self:stretch}
+ #ranks{flex:1;gap:.28em}#ranks li{padding-block:.26em}
+}
+/* On a phone held sideways the panel fits between the buttons in the corners. The arrow at the top left goes back. */
 @media(max-height:540px) and (orientation:landscape){
- #charts button{font-size:.88em;padding-block:.4em}
+ #ranking{padding:10px calc(max(var(--space),env(safe-area-inset-right)) + (1 + var(--extra))*(var(--round) + 9px)) 24px calc(max(var(--space),env(safe-area-inset-left)) + var(--round) + 9px)}
+ .board{width:min(100%,46em);height:100%;padding:.75em .9em .85em;font-size:min(1.95vw,(100dvh - 34px)/23.6);grid-template-rows:auto minmax(0,1fr)}
+ .board h2{font-size:1.6em}.board .secondary{display:none}
+ #ranks{gap:.18em}#ranks li{padding-block:.16em}
 }
 .fire.charging{background:linear-gradient(to top,#f12070 var(--charge),#65588b var(--charge));box-shadow:0 3px #4e3466}
 .fire.charging svg{opacity:.63}
@@ -295,16 +304,15 @@ button{color:#13467c}
 @media(max-aspect-ratio:1/1){
  #games{gap:2dvh;padding-top:max(var(--space),env(safe-area-inset-top))}
  #games h2{font-size:min(5vw,5dvh);line-height:var(--round)}
- #games .tiles{flex-direction:row;width:min(90vw,39dvh);gap:1.6dvh 3.4vw}
+ #games .tiles{--gx:3.4vw;--gy:1.6dvh;flex-direction:row;width:min(90vw,39dvh)}
  #games .game{width:calc(50% - 1.8vw)}
  #games .caption{font-size:min(3.7vw,1.75dvh)}
  #games .cup{font-size:min(4.5vw,2.3dvh)}
- #charts button{font-size:.77em}
  #end h2{font-size:min(6.75vw,1.8em)}
 }
 @media(max-height:540px) and (orientation:landscape){
  #games{gap:2.2dvh;padding-top:0}#games h2{font-size:7.4dvh;line-height:1.1}
- #games .tiles{gap:2.6dvh;width:min(80vw,146dvh)}
+ #games .tiles{--gx:2.6dvh;--gy:2.6dvh;width:min(80vw,146dvh)}
  #games .cup{font-size:3.6dvh}
  .guide .story{font-size:.93em}
 }
@@ -312,10 +320,28 @@ button{color:#13467c}
  .guide .story{font-size:.91em}
 }
 
-/* More than eight tiles: main.js deals them out over pages that lie on top of each other. */
-#games .tiles{display:grid}
-#games .page{grid-area:1/1;width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:inherit;transition:translate .32s ease-out,opacity .32s,visibility .32s}
-#games .page[inert]{visibility:hidden;opacity:0;translate:14vw 0}#games .page.before{translate:-14vw 0}
+/* More than eight tiles: main.js deals them out over pages that stand side by side. --at counts the pages from the one in view, --step is the distance between two. */
+#games .tiles{display:grid;position:relative;--glide:.5s cubic-bezier(.4,.1,.2,1);--step:calc(100% - 8vmin + 4*var(--gx))}
+#games .page{grid-area:1/1;width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:inherit;translate:calc(var(--at)*var(--step)) 0;transition:translate var(--glide),opacity .3s,visibility .5s}
+#games .page[inert]{visibility:hidden;opacity:0;transition:translate var(--glide),opacity .4s ease-in,visibility .5s}
+#games .page .game{transition:scale .18s,translate .18s,transform var(--glide),opacity .5s}
+/* The first games of the next page already show at the right edge, one at the end of each row, under a pale veil. The last column of the page before shows at the left edge in the same way. #peek and #peekBack lie on top of them for the mouse and the finger. With clip instead of hidden nothing can scroll towards the rest of those pages. */
+#games{overflow:clip}
+#games .page:is(.next,.prev){visibility:visible;opacity:1}
+#games :is(.next,.prev) .game{opacity:0}#games .prev .game:nth-child(4n){opacity:1}#games .game:nth-child(-n+4){z-index:1}
+#games .next .game:nth-child(-n+2){opacity:1;transform:translate(calc(var(--wide-x)*(100% + var(--gx))),calc(var(--wide-y)*(100% + var(--gy))))}
+#games .game:after{content:"";position:absolute;inset:0;background:#f3faff;opacity:0;transition:opacity .5s;pointer-events:none}
+#games :is(.next,.prev) .game:after{opacity:.46}
+#peek,#peekBack{position:absolute;z-index:1;top:0;bottom:0;left:calc(100% + var(--gx)/2);width:calc(25% - 2vmin + var(--gx));cursor:pointer}
+#peekBack{left:auto;right:calc(100% + var(--gx)/2)}
+@media(hover:hover){
+ #games .tiles:has(#peek:hover) .next .game{translate:-.9vmin 0}
+ #games .tiles:has(#peekBack:hover) .prev .game{translate:.9vmin 0}
+ #games .tiles:has(#peek:hover) .next .game:after,#games .tiles:has(#peekBack:hover) .prev .game:after{opacity:.1;transition-duration:.18s}
+}
+@media(prefers-reduced-motion:reduce){#games .game:after{transition:none!important}}
+/* Room for them beside the rows. A phone held sideways has it already. */
+@media(min-aspect-ratio:1/1) and (min-height:541px){#games.paged .tiles{width:min(82vw,150dvh,1720px)}#games.paged .caption{font-size:min(1.63vw,2.95dvh,34px)}}
 .shelfBar{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3.4vmin,44px)}
 #pager{display:flex;align-items:center;gap:clamp(8px,1.6vmin,20px)}
 #pager .round{font-size:calc(var(--round)*.5);background:linear-gradient(#ffe44e,#ffab00 60%,#ff9302);--dark:#bf5704;box-shadow:inset 0 0 0 2px #f58b02,inset 0 5px 0 #fff387b0,inset 0 -4px 0 #ed6900,0 3px 0 var(--dark),0 6px 6px #71420766}
@@ -332,4 +358,10 @@ button{color:#13467c}
  #tools{gap:1.75vw}
  #games h2,#tracks h2{translate:calc(var(--extra)*-.5*(var(--round) + 1.75vw)) 0}
 }
-@media(max-aspect-ratio:1/1){#games.paged{gap:1.5dvh}#games.paged .tiles{width:min(90vw,37dvh)}}
+@media(max-aspect-ratio:1/1){
+ #games.paged{gap:1.5dvh}#games.paged .tiles{width:min(90vw,37dvh)}
+ #games .tiles{--step:calc(100% - 3.6vw + 2*var(--gx))}
+ #games .next .game:nth-child(-n+4){opacity:1;transform:translate(calc(var(--tall-x)*(100% + var(--gx))),calc(var(--tall-y)*(100% + var(--gy))))}
+ #games .prev .game:nth-child(2n){opacity:1}
+ #peek,#peekBack{width:calc(50% - 1.8vw + var(--gx))}
+}

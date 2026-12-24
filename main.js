@@ -2,11 +2,11 @@
 let screenName='cover',ready=false,lastFrame=0,remainder=0;
 const held=new Set(), pointers=new Map();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const backTo={studio:'games',dressup:'games',games:'cover',heroes:'games',guide:'heroes',tracks:'guide',lands:'guide',run:'rest',rest:'resume',end:'heroes'};
+const backTo={studio:'games',dressup:'games',games:'cover',heroes:'games',guide:'heroes',tracks:'guide',towns:'guide',lands:'guide',stunts:'guide',heights:'guide',run:'rest',rest:'resume',end:'heroes'};
 const isField=s=>['run','rest','end'].includes(s);
 // Saved scores use a game's number, so it never changes. Numbers 4 and 5 belonged
 // to games that were removed. Assign a new game to the next free number, from 6 on.
-const titles=['Ballonvliegen','Bellenpret','Red de eenhoorn','Ruimteredding'];
+const titles=['Ballonvliegen','Bellenpret','Red de eenhoorn','Ruimtereis'];
 const games=[
   {start:startRun,resize:resizeGame,draw,update:(dt,inputs)=>step(dt,inputs[0].axis),
    result:()=>({points:run.meters+5*run.stars,detail:run.meters.toLocaleString('nl-NL')+' m',stars:run.stars})},
@@ -15,13 +15,16 @@ const games=[
 titles[6]='Katapult schieten';games[6]=Sling;
 titles[7]='Autoracen';games[7]=Circuit;
 titles[8]='Graven';games[8]=Dig;
-titles[11]='Blokkenwereld';games[11]=Blocks;
-titles[10]='Stadshelden';games[10]=City;
+titles[11]='Bouwen';games[11]=Blocks;
+titles[10]='Politie en boefje';games[10]=City;
+titles[12]='Leren';games[12]=Learn;
+titles[13]='Glijbaan';games[13]=SlideGame;
+titles[14]='Fietsen';games[14]=Bike;
 let mode=0,playerCount=1,boardFrom='games',second=1,pickingSecond=false;
 const taps=new Set();
 function choice(){
   $('team').hidden=mode!==1;
-  $('who').textContent=playerCount===2?(pickingSecond?'Kies speler 2':'Kies speler 1'):mode===0?'Wie springt er mee?':mode===8?'Wie gaat er met Bobbie mee?':mode===11?'Wie gaat er bouwen?':mode===10?'Wie helpt de stad?':'Wie speelt er mee?';
+  $('who').textContent=playerCount===2?(pickingSecond?'Kies speler 2':'Kies speler 1'):mode===0?'Wie springt er mee?':mode===8?'Wie gaat er met Bobbie mee?':mode===11?'Wie gaat er bouwen?':mode===10?'Wie helpt de stad?':mode===12?'Wie gaat er op ontdekking?':mode===13?'Wie durft er mee?':mode===14?'Wie gaat er rijden?':'Wie speelt er mee?';
   for(const b of document.querySelectorAll('[data-players]'))b.setAttribute('aria-pressed',String(+b.dataset.players===playerCount));
   document.querySelectorAll('[data-hero]').forEach((el,i)=>{
     const taken=pickingSecond&&chosen===i;
@@ -59,19 +62,36 @@ function guide(){
   $('auto').textContent=what;$('steer').textContent=how;$('lesson').textContent=tip;demo(0);
 }
 // The menu shows eight tiles at a time. A new tile in index.html is enough: the next pages make themselves.
-const shelf={size:8,page:0,pages:[],turned:0};
+// The pages stand side by side. The nearest games of the pages beside it already show at the edges, faded.
+const shelf={size:8,page:0,pages:[],turned:0,wait:0,fresh:false};
 function turnPage(to){
   shelf.page=clamp(to,0,shelf.pages.length-1);
-  shelf.pages.forEach((page,i)=>{page.inert=i!==shelf.page;page.classList.toggle('before',i<shelf.page)});
+  shelf.pages.forEach((page,i)=>{
+    page.inert=i!==shelf.page;page.classList.toggle('next',i===shelf.page+1);page.classList.toggle('prev',i===shelf.page-1);page.style.setProperty('--at',i-shelf.page);
+  });
   [...$('dots').children].forEach((dot,i)=>dot.classList.toggle('on',i===shelf.page));
-  $('prevGames').disabled=!shelf.page;$('nextGames').disabled=shelf.page===shelf.pages.length-1;
+  $('peekBack').hidden=$('prevGames').disabled=!shelf.page;$('peek').hidden=$('nextGames').disabled=shelf.page===shelf.pages.length-1;
+  clearTimeout(shelf.wait);shelf.wait=0;shelf.fresh=false;
+}
+// At the right edge those games stand under each other, one at the end of each row. This is how far that is from
+// their own place on the page, counted in tiles, with four in a row (wide) and with two (tall).
+// The left edge needs none of this: a page before this one is always full, so its last column stands there already.
+function stack(tile,i,{length}){
+  for(const [shape,cols] of [['wide',4],['tall',2]]){
+    const row=Math.floor(i/cols),column=i%cols+(cols-Math.min(cols,length-row*cols))/2,above=(shelf.size/cols-Math.ceil(length/cols))/2;
+    tile.style.setProperty(`--${shape}-x`,-column);tile.style.setProperty(`--${shape}-y`,i-row-above);
+  }
 }
 function makePages(){
   const box=document.querySelector('#games .tiles'),tiles=[...box.querySelectorAll('.game')];
   shelf.pages=Array.from({length:Math.ceil(tiles.length/shelf.size)},(_,i)=>{
-    const page=document.createElement('div');page.className='page';page.append(...tiles.slice(i*shelf.size,(i+1)*shelf.size));return page;
+    const page=document.createElement('div');page.className='page';page.append(...tiles.slice(i*shelf.size,(i+1)*shelf.size));
+    [...page.children].forEach(stack);return page;
   });
-  box.replaceChildren(...shelf.pages);
+  const edges=[['peekBack','prevGames',-1],['peek','nextGames',1]].map(([id,arrow,step])=>{
+    const edge=document.createElement('div');edge.id=id;return {edge,arrow,step};
+  });
+  box.replaceChildren(...shelf.pages,...edges.map(({edge})=>edge));
   $('dots').replaceChildren(...shelf.pages.map(()=>document.createElement('i')));
   $('pager').hidden=shelf.pages.length<2;$('games').classList.toggle('paged',shelf.pages.length>1);turnPage(0);
   $('prevGames').addEventListener('click',()=>turnPage(shelf.page-1));
@@ -84,7 +104,28 @@ function makePages(){
     const dx=e.clientX-from[0],dy=e.clientY-from[1];from=null;
     if(shelf.pages.length>1&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){shelf.turned=performance.now();turnPage(shelf.page-Math.sign(dx))}
   });
-  menu.addEventListener('click',e=>{if(shelf.turned&&performance.now()-shelf.turned<350){e.preventDefault();e.stopPropagation()}},true);
+  // Nor may a tile that is still gliding to its place, when the next click comes too soon.
+  menu.addEventListener('click',e=>{
+    const since=performance.now()-shelf.turned;
+    if(shelf.turned&&(since<350||since<500&&e.target.closest('.tiles'))){e.preventDefault();e.stopPropagation()}
+  },true);
+  // The games at both edges turn the page as well, by a click or when the mouse rests on them for a moment.
+  // The mouse has to come from elsewhere first, so one visit turns one page and a mouse that passes by turns none.
+  const leave=()=>{clearTimeout(shelf.wait);shelf.wait=0;shelf.fresh=true};
+  menu.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
+    const at=edges.find(({edge})=>edge===e.target);
+    if(!at||e.buttons)leave();
+    else if(shelf.fresh&&!shelf.wait)shelf.wait=setTimeout(()=>{
+      if(screenName==='games'){turnPage(shelf.page+at.step);shelf.turned=performance.now()}
+    },180);
+  });
+  for(const {edge,arrow} of edges){
+    edge.addEventListener('pointerleave',leave);
+    edge.addEventListener('click',()=>{
+      if(performance.now()-shelf.turned>700){$(arrow).click();shelf.turned=performance.now()}
+    });
+  }
 }
 makePages();
 const toggleIcon=(id,icon,label)=>{
@@ -122,7 +163,7 @@ function go(name){
   $('magic').hidden=isField(name)||['studio','dressup'].includes(name);
   $('hold').hidden=name!=='run';
   $('redo').hidden=name!=='run'||mode!==7;
-  $('return').hidden=!['heroes','games','guide','tracks','ranking','studio','dressup','lands'].includes(name);
+  $('return').hidden=!['heroes','games','guide','tracks','ranking','studio','dressup','towns','lands','heights','stunts'].includes(name);
   if(previous==='studio')Stickers.leave();
   if(name==='studio')Stickers.open();
   if(previous==='dressup')Dressup.leave();
@@ -131,7 +172,11 @@ function go(name){
   Sound.quiet(name==='rest'||name==='end'||name==='ranking');
   if(name==='ranking')Scores.board(mode);
   if(name==='tracks')Circuit.list();
+  if(name==='towns')City.list();
   if(name==='lands')Blocks.list();
+  if(name==='stunts')Bike.list();
+  if(name==='heights')SlideGame.list();
+  if(name==='games')shelf.fresh=false;
   if(name==='heroes'){pickingSecond=false;choice()}
   if(name==='guide')guide();
   if(name==='run'){
@@ -242,7 +287,9 @@ window.addEventListener('keyup',e=>held.delete(e.code));
 function point(e){
   const d=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-key]');
   if(d)return d.dataset.key;
-  if([0,7,10].includes(mode))return e.clientX<innerWidth*.5?'0L':'0R';
+  if([0,7,10,13].includes(mode))return e.clientX<innerWidth*.5?'0L':'0R';
+  // On the bicycle a tap anywhere is a jump. A finger that slides off an arrow keeps that arrow.
+  if(mode===14)return e.type==='pointermove'?null:'0F';
   return null;
 }
 function reflect(){
@@ -275,7 +322,7 @@ for(let i=0;i<19;i++){
 }
 async function load(){
   audioIcon();
-  await Promise.all(['cover','logo','players','blue','pink','friends','garden','stars','sky','poses','crew','roadside','flyers','racepret','graven','grond','versieren','blokken','stad'].map(async name=>{
+  await Promise.all(['cover','logo','players','blue','pink','friends','garden','stars','sky','poses','crew','roadside','flyers','racepret','graven','grond','versieren','blokken','stad','leren','glijbaan','fietsers','fietsspullen','fietskaart'].map(async name=>{
     const a=art[name]=name==='cover'?$('scene'):name==='logo'?$('logo'):new Image();
     if(!a.src)a.src='assets/'+name+'.webp';
     await a.decode();

@@ -1,5 +1,5 @@
 'use strict';
-// Bobbies Blokkenwereld, the game itself: the buttons, what fingers do, the camera, saved worlds, walking around and photos.
+// Bouwen, the game itself: the buttons, what fingers do, the camera, saved worlds, walking around and photos.
 const Blocks=(()=>{
   const W=BlockWorld,S=BlockScene,L=BlockLife,B=BlockHerd,K=BlockWalk,play=BlockSound.play,{N,H,TOP,LOW,kinds,id,cube,compass,at,spot,inside}=W;
   const {min,max,abs,round,hypot,sin,cos,PI,random}=Math,ease=(dt,v)=>1-Math.exp(-dt*v),mix=(a,b,t)=>a+(b-a)*t,KEY='blokkenwereld-',MOST=12;
@@ -70,7 +70,7 @@ const Blocks=(()=>{
     <div class="b-book" hidden><div class="paper"><h2>Toverboek</h2><div class="b-spells"></div><button class="main" data-b="shut">${icon('b-tick')}Klaar</button></div></div>
   </div>`);
   run_.insertAdjacentHTML('beforebegin',`<section class="screen" id="lands" aria-label="Kies een eiland" hidden><h2>Kies een eiland</h2><div class="b-shelf"><div class="b-row" id="b-mine"></div><h3>Maak het af!</h3><div class="b-row" id="b-plans"></div></div><p class="b-sorry" role="status"></p></section>`);
-  app.querySelector('#world').insertAdjacentHTML('afterend','<canvas id="blocks" role="img" aria-label="Bobbies Blokkenwereld"></canvas>');
+  app.querySelector('#world').insertAdjacentHTML('afterend','<canvas id="blocks" role="img" aria-label="Bouwen"></canvas>');
   const hud=$('build'),q=s=>hud.querySelector(s),items=q('.b-items'),tray=q('.b-tray'),noteBox=q('.b-note'),button=n=>q(`[data-b="${n}"]`);
   function note(text,time=3.2,hello=false){noteBox.textContent=text;noteBox.classList.toggle('on',!!text);told=text?time:0;intro=hello}
 
@@ -493,12 +493,12 @@ const Blocks=(()=>{
     setTimeout(()=>{
       if(!world||!S.gl)return;const wide=S.gl.w>S.gl.h,w=wide?1600:1200,h=wide?1200:1600,view={...cam,y:cam.y-(walking?0:1.1),far:cam.far*(wide?.92:1)},img=S.picture(w,h,view,null),pad=round(w*.045),foot=round(w*.115),out=document.createElement('canvas');out.width=w+2*pad;out.height=h+pad+foot;
       const c=out.getContext('2d');c.fillStyle='#fffdf4';c.fillRect(0,0,out.width,out.height);c.drawImage(img,pad,pad);c.strokeStyle='#e4d7bd';c.lineWidth=3;c.strokeRect(pad,pad,w,h);
-      const text=out.width-2*pad-foot*4.35;label(c,'Bobbies Blokkenwereld',pad+foot*2.7+text/2,h+pad+foot*.52,min(foot*.46,text/13.2),'#e0457f');for(const i of [0,1,2])BlockArt.stamp(c,i,pad+foot*(.45+i*.82),h+pad+foot*.5,foot*.74);for(const [k,color] of [[0,'#ffcf3a'],[1,'#ff8fc0'],[2,'#6fd0ff']])sparkle(c,out.width-pad-foot*(.4+k*.6),h+pad+foot*.5,foot*(.26-k*.03),color);
+      const text=out.width-2*pad-foot*4.35;label(c,'Bouwen',pad+foot*2.7+text/2,h+pad+foot*.52,foot*.46,'#e0457f');for(const i of [0,1,2])BlockArt.stamp(c,i,pad+foot*(.45+i*.82),h+pad+foot*.5,foot*.74);for(const [k,color] of [[0,'#ffcf3a'],[1,'#ff8fc0'],[2,'#6fd0ff']])sparkle(c,out.width-pad-foot*(.4+k*.6),h+pad+foot*.5,foot*(.26-k*.03),color);
       place();S.render();shot=out;q('.b-print img').src=out.toDataURL('image/jpeg',.88);q('.b-photo').hidden=false;
     },260);
   }
   function keep(){
-    if(!shot)return;shot.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.download='Mijn-blokkenwereld.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});
+    if(!shot)return;shot.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.download='Mijn-bouwwerk.png';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});
   }
 
   /* ---- Magic book --------------------------------------------------------------------------------------------------- */

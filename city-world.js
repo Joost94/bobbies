@@ -1,5 +1,5 @@
 'use strict';
-// Stadshelden, part 3. Everything you see in 3D: light, water, sky, town, cars, animals and sparks.
+// Politie en boefje, part 3. Everything you see in 3D: light, water, sky, town, cars, animals and sparks.
 const CityWorld=(()=>{
   const M=CityMap,T=CityTown,{TAU,rings,canals}=M,{sin,cos,min,max,abs,hypot,floor,random:_r}=Math;
   const rainbowColors=['#ff5679','#ff9d37','#ffe355','#74e779','#42ceff','#7875fd','#db7df5'];
@@ -117,18 +117,21 @@ const CityWorld=(()=>{
   const town=`
     float k=floor(stuff+.5),far=length(vViewPosition);
     vec3 a=texture2D(detailA,vMapUv).rgb,b=texture2D(detailB,vMapUv).rgb;
-    float p=k==1.?a.r:k==2.?a.g:k==3.?a.b:k==4.?b.r:k==5.?b.g:k==6.?b.b:.502;
+    float p=k==1.?a.r:k==2.?a.g:k==3.?a.b:k==4.?b.r:k==5.?b.g:k==6.||k==11.?b.b:k==10.?texture2D(detailC,vMapUv).b:.502;
     p=(p-.502)*mix(1.,.45,smoothstep(20.,90.,far));
     diffuseColor.rgb*=1.+p*(k==1.?1.05:k==2.?1.35:1.15);
     // Large soft patches, like paint that dried unevenly.
-    if(k<6.5)diffuseColor.rgb*=1.+.07*sin(place.x*.31+place.y*.23+sin(place.z*.27)*1.7)*sin(place.z*.37-place.y*.41);
+    if(k<6.5||k>9.5)diffuseColor.rgb*=1.+.07*sin(place.x*.31+place.y*.23+sin(place.z*.27)*1.7)*sin(place.z*.37-place.y*.41);
+    // Daisies and buttercups on a lawn.
+    if(k==11.&&far<42.){vec2 g=place.xz*1.7,c=floor(g),u=fract(g)-.5;float h=fract(sin(dot(c,vec2(12.99,78.23)))*4375.85),q=fract(h*57.);u+=vec2(fract(h*13.),fract(h*29.))*.6-.3;
+      float bloom=step(.86,h+.10*sin(place.x*.13)*sin(place.z*.17))*smoothstep(42.,24.,far)*(1.-snow);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.98,.98,1.),vec3(1.,.78,.06),max(step(.6,q),smoothstep(.05,.035,length(u)))),bloom*smoothstep(.115,.095,length(u)));}
     if(k==7.||k==9.){
       float hour=fract(sin(dot(floor(place.xz*.35),vec2(12.99,78.23)))*4375.85);
       selfLit=k==9.?smoothstep(.12,.5,dark):smoothstep(.12,.5,dark)*step(.72,hour);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.66,.20),selfLit);
     }
     if(k==8.)selfLit=dark;
-    float white=snow*smoothstep(.45,.72,way.y)*(k==3.?.55+.35*smoothstep(-.2,.5,sin(place.x*.7)*sin(place.z*.6)):1.);
+    float white=snow*smoothstep(.45,.72,way.y)*(k==3.||k==12.?(.55+.35*smoothstep(-.2,.5,sin(place.x*.7)*sin(place.z*.6)))*tread:1.);
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.96,1.),white);`;
   const model=snowy=>`
     float k=floor(stuff+.5);
@@ -192,7 +195,7 @@ const CityWorld=(()=>{
           ${bones?`attribute vec4 bone;uniform mat4 bones[${bones}];`:''}${wind?blowing:''}`)
         .replace('#include <color_vertex>',`vColor=vec4(pow(color.rgb,vec3(2.2)),1.);stuff=color.a*255./16.;rest=position;restWay=normal;
           #ifdef USE_INSTANCING_COLOR
-          vColor.rgb*=instanceColor.rgb;
+          if(stuff>13.5)vColor.rgb*=instanceColor.rgb; // only leaves and lacquer
           #endif`)
         .replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
           ${bones?'mat4 skin=bones[int(bone.x+.5)]*bone.z+bones[int(bone.y+.5)]*bone.w;objectNormal=mat3(skin)*objectNormal;':''}`)
@@ -206,7 +209,7 @@ const CityWorld=(()=>{
           place=(modelMatrix*q).xyz;way=normalize(mat3(modelMatrix)*n);}`);
       s.fragmentShader=s.fragmentShader
         .replace('#include <common>',`#include <common>
-          varying vec3 place,way,rest,restWay;varying float stuff;uniform sampler2D detailA,detailB,detailC;uniform float dark,snow,time,flash;uniform vec3 shift,sky;const float grain=${grain.toFixed(2)};`)
+          varying vec3 place,way,rest,restWay;varying float stuff;uniform sampler2D detailA,detailB,detailC;uniform float dark,snow,tread,time,flash;uniform vec3 shift,sky;const float grain=${grain.toFixed(2)};`)
         .replace('#include <map_pars_fragment>','#include <map_pars_fragment>\n'+(look==='face'?alive:''))
         .replace('#include <lights_lambert_pars_fragment>',THREE.ShaderChunk.lights_lambert_pars_fragment.replace('saturate( dot( geometryNormal, directLight.direction ) )',light))
         .replace('#include <map_fragment>',look==='face'?'diffuseColor*=face(vMapUv);':'')
@@ -278,10 +281,10 @@ const CityWorld=(()=>{
     // A computer without a working graphics card starts with a coarser picture.
     const card=renderer.getContext(),more=card.getExtension('WEBGL_debug_renderer_info'),name=String(card.getParameter(more?more.UNMASKED_RENDERER_WEBGL:card.RENDERER));
     gl={renderer,small,sharp:min(8,renderer.capabilities.getMaxAnisotropy()),shape:{},w:1,h:1,quality:/swiftshader|llvmpipe|software|basic render/i.test(name)?.45:1,theme:-1,
-      shared:{view:{value:new THREE.Vector2(1,1)},line:{value:2},far:{value:new THREE.Vector2(90,340)},ink:{value:hex('#2a2355')},haze:{value:hex('#ffffff')},sky:{value:hex('#ffffff')},time:{value:0},dark:{value:0},snow:{value:0},ratio:{value:1},detailA:{value:null},detailB:{value:null},detailC:{value:null}},lamp:{value:1},ready:[]};
+      shared:{view:{value:new THREE.Vector2(1,1)},line:{value:2},far:{value:new THREE.Vector2(90,340)},ink:{value:hex('#2a2355')},haze:{value:hex('#ffffff')},sky:{value:hex('#ffffff')},time:{value:0},dark:{value:0},snow:{value:0},tread:{value:1},ratio:{value:1},detailA:{value:null},detailB:{value:null},detailC:{value:null}},lamp:{value:1},ready:[]};
     [gl.shared.detailA.value,gl.shared.detailB.value,gl.shared.detailC.value]=detailSheets();
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
-    gl.camera=new THREE.PerspectiveCamera(60,1,.3,1500);
+    gl.camera=new THREE.PerspectiveCamera(60,1,.3,1500);gl.shut=new THREE.PerspectiveCamera(1,1,.1,.2);gl.shut.position.y=-900;
     canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
     canvas.addEventListener('webglcontextrestored',()=>{renderer.shadowMap.needsUpdate=true});
     gl.town=soft({look:'town',rim:.10});gl.ink=inkMaterial();gl.matte=soft();gl.plain=soft({snowy:true});gl.paint=soft();
@@ -303,33 +306,33 @@ const CityWorld=(()=>{
 
   /* ---- The town ------------------------------------------------------------------------- */
   function build(){
-    if(gl.scene)return;
-    const world=gl.scene=new THREE.Scene();gl.pieces=[];gl.moving=[];
+    if(gl.scene&&gl.map===M.name)return;close();gl.map=M.name;
+    const world=gl.scene=new THREE.Scene(),own=gl.own=M.scenery||null;gl.pieces=[];gl.moving=[];gl.heart=X();
     world.fog=new THREE.Fog('#ffffff',90,340);
-    for(const p of T.pieces()){
+    if(own)own.build(world);else for(const p of T.pieces()){
       const a=T.build(p,true),b=T.build(p,false),near=geometry(a.mesh),far=geometry(b.mesh);
       const o=new THREE.Mesh(near,gl.town);o.castShadow=o.receiveShadow=true;world.add(o);
       let edge=null;if(a.edge.n){edge=new THREE.Mesh(geometry(a.edge),gl.ink);world.add(edge)}
       gl.pieces.push({o,edge,near,far,ball:near.boundingSphere,p});
     }
-    water(world);country(world);sky(world);sparksOn(world);gl.pure??=hex('#ffffff');
+    if(!own){water(world);country(world)}sky(world);sparksOn(world);gl.pure??=hex('#ffffff');
     const sun=gl.sun=new THREE.DirectionalLight('#ffffff',2.6);sun.castShadow=true;const size=gl.small?2048:4096;sun.shadow.mapSize.set(size,size);
-    Object.assign(sun.shadow.camera,{left:-196,right:196,top:196,bottom:-196,near:60,far:900});sun.shadow.normalBias=.32;sun.shadow.bias=-.0004;sun.shadow.radius=2;
+    const wide=own?own.shade:196;Object.assign(sun.shadow.camera,{left:-wide,right:wide,top:wide,bottom:-wide,near:60,far:900});gl.lit=null;sun.shadow.normalBias=.32;sun.shadow.bias=-.0004;sun.shadow.radius=2;
     gl.fill=new THREE.HemisphereLight('#ffffff','#ffffff',1.7);world.add(sun,sun.target,gl.fill);
-    if(typeof CityProps!=='undefined')CityProps.build(world);
+    gl.props=own?own.props:typeof CityProps!=='undefined'?CityProps:null;gl.props?.build(world);
   }
   function setTheme(k){
     const th=themes[k],s=gl.shared,world=gl.scene;if(gl.theme===k)return;gl.theme=k;
-    s.haze.value.set(th.haze);s.sky.value.set(th.sky[1]);s.dark.value=th.night;s.snow.value=th.snow;s.ink.value.set(th.night===1?'#120d38':'#2a2355');
+    s.haze.value.set(th.haze);s.sky.value.set(th.sky[1]);s.dark.value=th.night;s.snow.value=th.snow;s.tread.value=gl.own?.62:1;s.ink.value.set(th.night===1?'#120d38':'#2a2355');
     s.far.value.set(th.night===1?70:95,th.night===1?300:350);world.fog.color.set(th.haze);world.fog.near=s.far.value.x;world.fog.far=s.far.value.y;
-    gl.sun.color.set(th.sun);gl.sun.intensity=th.power;gl.sun.position.set(...th.from).normalize().multiplyScalar(420);
+    gl.sun.color.set(th.sun);gl.sun.intensity=th.power;gl.sun.position.set(...th.from).normalize().multiplyScalar(420);gl.sun.target.position.set(0,0,0);gl.lit=null;
     gl.fill.color.set(th.air[0]);gl.fill.groundColor.set(th.air[1]);gl.fill.intensity=th.fill;
     const u=gl.dome.material.uniforms;['top','middle','low'].forEach((n,i)=>u[n].value.set(th.sky[i]));u.sun.value.set(...th.from).normalize();u.glow.value.set(th.sun);u.night.value=th.night;
     const w=gl.water.material.uniforms;['deep','shallow','foam'].forEach((n,i)=>w[n].value.set(th.water[i]));w.light.value.set(th.sun);w.sunny.value.set(...th.from).normalize();
     // Sun, moon, rainbow and snow.
     const cell=th.night===1?7:6,uv=gl.face.geometry.attributes.uv;[[0,1],[1,1],[0,0],[1,0]].forEach(([a,b],i)=>uv.setXY(i,(cell%4+a)/4,(b+1-floor(cell/4))/2));uv.needsUpdate=true;
     gl.way.set(th.from[0],.34,th.from[2]).normalize().multiplyScalar(1000);gl.face.scale.setScalar(th.night===1?170:200);
-    gl.arc.visible=!th.night;gl.arc.position.set(-th.from[0]*900,0,-th.from[2]*900);gl.arc.lookAt(0,60,0);gl.flakes.visible=!!th.snow;
+    gl.arc.visible=!th.night;gl.arc.position.set(-th.from[0]*900,0,-th.from[2]*900);gl.arc.lookAt(0,60,0);gl.arc.userData.at=gl.arc.position.clone();gl.flakes.visible=!!th.snow;
     gl.white.userData.own.shift.value.set(th.night===1?'#7f86d8':th.id==='avond'?'#ffd9cf':'#ffffff');gl.lamp.value=[1,.96,.80,1][k];
     gl.renderer.shadowMap.needsUpdate=true;
   }
@@ -444,7 +447,7 @@ const CityWorld=(()=>{
     });
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(C),3));g.setIndex(I);
     const arc=gl.arc=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.6,fog:false,side:THREE.DoubleSide,depthWrite:false}));arc.renderOrder=-8;arc.frustumCulled=false;world.add(arc);
-    const r=M.random(31),white=gl.white=soft({rim:.25,glow:.20}),m=new THREE.Matrix4(),turn=new THREE.Quaternion(),e=new THREE.Euler();
+    const r=M.random(31),white=gl.white=soft({rim:.25,glow:gl.own?.34:.20,fog:!gl.own}),m=new THREE.Matrix4(),turn=new THREE.Quaternion(),e=new THREE.Euler();
     gl.clouds=['cloud0','cloud1'].map((name,k)=>{
       const o=new THREE.InstancedMesh(shape(name),white,13);o.frustumCulled=false;
       for(let i=0;i<13;i++){const a=(i+k*.5)/13*TAU+r()*.3,d=300+r()*260,z=10+r()*13;o.setMatrixAt(i,m.compose(X(cos(a)*d,66+r()*100,sin(a)*d),turn.setFromEuler(e.set(0,r()*6,0)),X(z,z*.8,z)))}
@@ -453,9 +456,11 @@ const CityWorld=(()=>{
     // Hot-air balloons above the roofs.
     gl.balloons=[0,1,2,3].map(k=>{const o=new THREE.Group(),name='balloon'+k%2;o.add(new THREE.Mesh(shape(name),gl.matte),new THREE.Mesh(shape(name).userData.edge,gl.ink));o.userData={a:k*1.7+.6,r:95+k*22,y:44+k*9};o.scale.setScalar(1.5);world.add(o);return o});
     gl.moving.push(t=>{
-      face.position.copy(gl.camera.position).add(gl.way);face.quaternion.copy(gl.camera.quaternion);
-      for(const o of gl.clouds)o.rotation.y=t*.004;
-      for(const o of gl.balloons){const q=o.userData,a=q.a+t*.006;o.position.set(sin(a)*q.r,q.y+sin(t*.5+q.a)*1.6,-cos(a)*q.r);o.rotation.y=t*.05}
+      face.position.copy(gl.camera.position).add(gl.way);face.quaternion.copy(gl.camera.quaternion);if(gl.own&&gl.arc.userData.at)gl.arc.position.copy(gl.arc.userData.at).add(X(gl.camera.position.x,0,gl.camera.position.z));
+      // In a large neighbourhood the sky drifts along with whoever drives there.
+      const h=gl.heart,c=gl.camera.position;if(gl.own){const dx=c.x-h.x,dz=c.z-h.z,l=hypot(dx,dz);if(l>220)h.set(c.x,0,c.z);else if(l>1){h.x+=dx/l*min(l,.02);h.z+=dz/l*min(l,.02)}}
+      for(const o of gl.clouds){o.rotation.y=t*.004;o.position.set(h.x,0,h.z)}
+      for(const o of gl.balloons){const q=o.userData,a=q.a+t*.006;o.position.set(h.x+sin(a)*q.r,q.y+sin(t*.5+q.a)*1.6,h.z-cos(a)*q.r);o.rotation.y=t*.05}
     });
     // Snowflakes in a box that travels along with the camera.
     const F=new Float32Array(3*420).map(()=>_r()*30),flakes=gl.flakes=new THREE.Points(new THREE.BufferGeometry(),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:gl.shared,
@@ -529,23 +534,37 @@ const CityWorld=(()=>{
     if(!gl?.scene)return;
     gl.scene.traverse(o=>{o.geometry?.userData.edge?.dispose();o.geometry?.dispose();if(o.isInstancedMesh)o.dispose()});
     for(const p of gl.pieces){p.near.dispose();p.far.dispose();p.edge?.geometry.dispose()}
-    gl.sun.shadow.map?.dispose();gl.sun.shadow.map=null;gl.water.material.uniforms.mirror.value.dispose();gl.blobs.material.map.dispose();
-    gl.renderer.renderLists?.dispose();gl.scene=null;gl.theme=-1;gl.pieces=[];gl.moving=[];bits.length=lights.length=lies.length=0;gl.renderer.setSize(1,1,false);
+    gl.own?.close();gl.props?.close?.();gl.sun.shadow.map?.dispose();gl.sun.shadow.map=null;gl.water?.material.uniforms.mirror?.value.dispose();gl.water=null;gl.blobs.material.map.dispose();
+    gl.renderer.renderLists?.dispose();gl.scene=gl.from=null;gl.theme=-1;gl.pieces=[];gl.moving=[];bits.length=lights.length=lies.length=0;gl.renderer.setSize(1,1,false);
   }
 
   /* ---- A frame -------------------------------------------------------------------------- */
+  // In a neighbourhood that is too large for one picture of all shadows, that picture moves along. It jumps by whole pixels, so nothing shimmers.
+  function follow(){
+    const c=gl.camera,e=c.matrixWorld.elements,l=hypot(e[8],e[10])||1,far=gl.own.shade*.42,x=c.position.x-e[8]/l*far,z=c.position.z-e[10]/l*far;
+    // New houses in the distance ask for a new picture too, but not more than twice a second.
+    const now=performance.now(),still=gl.lit&&hypot(gl.lit[0]-x,gl.lit[1]-z)<gl.own.shade*.22;if(still&&!(gl.own.fresh&&now-gl.drawn>500))return;gl.own.fresh=false;gl.lit=[x,z];gl.drawn=now;
+    const {sun}=gl,way=sun.position.clone().sub(sun.target.position).normalize(),side=X(0,1,0).cross(way).normalize(),up=way.clone().cross(side),px=2*gl.own.shade/sun.shadow.mapSize.x,p=X(x,0,z),u=Math.round(p.dot(side)/px)*px,v=Math.round(p.dot(up)/px)*px;
+    p.copy(side).multiplyScalar(u).addScaledVector(up,v);sun.target.position.copy(p);sun.position.copy(p).addScaledVector(way,420);sun.target.updateMatrixWorld();sun.updateMatrixWorld();gl.renderer.shadowMap.needsUpdate=true;
+  }
   function detail(){
     const eye=gl.camera.position;
+    if(gl.own){
+      // After a jump to another place everything around it is built at once, behind the closed curtain.
+      if(!gl.from||hypot(gl.from.x-eye.x,gl.from.z-eye.z)>36)gl.own.rush(eye.x,eye.z,gl.small?130:190,gl.small?14:26);
+      (gl.from??=X()).copy(eye);gl.own.detail(eye);follow();return;
+    }
     for(const s of gl.pieces){const d=s.ball.center.distanceTo(eye)-s.ball.radius,close=d<(gl.small?26:44);s.o.geometry=close?s.near:s.far;if(s.edge)s.edge.visible=d<70}
   }
   function draw(t,dt){
     const {scene,camera,shared,renderer}=gl;shared.time.value=t;shared.ratio.value=renderer.getPixelRatio();gl.dome.position.copy(camera.position);
     camera.updateMatrixWorld();for(const f of gl.moving)f(t,dt);
     detail();moveSparks(dt);
-    if(typeof CityProps!=='undefined'){
+    if(gl.props){
       // Shadows of the town are drawn once for every theme, with everything in it.
-      if(renderer.shadowMap.needsUpdate){CityProps.show(t,true);renderer.render(scene,camera)}
-      CityProps.show(t);
+      // For that one time the picture itself is looked at with closed eyes, because only its shadows matter.
+      if(renderer.shadowMap.needsUpdate){gl.props.show(t,true);renderer.render(scene,gl.shut)}
+      gl.props.show(t);
     }
     renderer.render(scene,camera);
   }

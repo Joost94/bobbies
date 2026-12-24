@@ -1,5 +1,5 @@
 'use strict';
-// Bobbies Blokkenwereld, part 11: the pictures around the game. They are cut from one sheet, blokken.webp, that shows the real models.
+// Bouwen, part 11: the pictures around the game. They are cut from one sheet, blokken.webp, that shows the real models.
 const BlockArt=(()=>{
   const order=['gras','hout','baksteen','steen','glas','water','bloemen','snoep','regenboog','wolk','koek','ster','zand','sneeuw','tover','poot',
     'deur','raam','dak','torendak','trap','glijbaan','boom0','boom1','boom2','boom3','lamp','hek','klimrek','trampoline','mand','vlag',

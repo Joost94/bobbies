@@ -1,5 +1,5 @@
 'use strict';
-// Bobbies Blokkenwereld, part 7: what everybody is up to. The animals stroll, eat and sleep, the heroes help with building,
+// Bouwen, part 7: what everybody is up to. The animals stroll, eat and sleep, the heroes help with building,
 // and butterflies, fireflies and a bird come by themselves.
 const BlockHerd=(()=>{
   const {N,H,TOP,cube,at,spot,inside,compass}=BlockWorld,K=BlockWalk,{species}=BlockLife,{clamp,mix,jump}=BlockScene;

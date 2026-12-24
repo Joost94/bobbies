@@ -63,7 +63,7 @@
 #stamps canvas{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #32518b42)}
 .albumNav{justify-content:space-between}
 .albumNav button:not(#albumTitle){width:calc(var(--control)*.84);aspect-ratio:1;font-size:calc(var(--control)*.41)}
-#albumTitle{font-size:min(1.93vw,3dvh);line-height:1.2;flex:1}
+#albumTitle{font-size:min(1.93vw,3dvh);line-height:1.2;flex:1}#albumTitle.long{font-size:min(1.55vw,3dvh)}
 #paintBox{grid-template-rows:minmax(0,1fr) auto}
 /* Each color is a soft dab on white paper, the way it leaves the brush. */
 #inks button{background:radial-gradient(circle closest-side,#fff0 48%,#fff 96%),var(--ink);box-shadow:0 .4vmin .42vmin #21497555;
@@ -81,7 +81,7 @@
  .sheetFrame{width:min(98cqw,139cqh);box-shadow:0 0 0 3px #fff,0 0 0 6px #ffbd24,0 5px 0 5px #ce7513}
  .drawingTools{padding:2px 6px 5px;gap:6px;box-shadow:0 0 0 2px #fff,0 4px 0 2px #bf6d12}
  .artModes button{font-size:min(2vw,3.8dvh);height:2em}
- #albumTitle{font-size:min(2.15vw,3.9dvh)}
+ #albumTitle{font-size:min(2.15vw,3.9dvh)}#albumTitle.long{font-size:min(1.95vw,3.9dvh)}
  #artHint{font-size:3.45dvh}
  #sheetsList button{font-size:min(1.8vw,3.45dvh)}
 }
@@ -94,7 +94,7 @@
  #stickerBox,#paintBox{gap:1dvh}
  #stamps,#inks{grid-template-columns:repeat(3,minmax(0,1fr));gap:min(1.7vw,.95dvh)}
  .artModes button{font-size:min(4.5vw,2.3dvh);height:2.05em}
- #albumTitle{font-size:min(4.55vw,2.32dvh)}
+ #albumTitle{font-size:min(4.55vw,2.32dvh)}#albumTitle.long{font-size:min(4.55vw,2.32dvh)}
  .sheetArea{gap:2.4dvh}
  .drawingTools{--control:min(10.3vw - 2.6px,6.25dvh,58px);gap:min(1.12vw,1dvh);padding:4px 7px 6px}
  .drawingTools button{font-size:calc(var(--control)*.59)}

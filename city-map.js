@@ -1,5 +1,5 @@
 'use strict';
-// Stadshelden, part 1. The plan of the town: streets, canals, bridges, houses and the way to a goal.
+// Politie en boefje, part 1. The plan of the town: streets, canals, bridges, houses and the way to a goal.
 // The town is round, like a small Amsterdam: a church in the middle, canals around it and twelve streets
 // that run outwards. No drawing here, so this file also runs in Node.
 const CityMap=(()=>{
@@ -23,9 +23,9 @@ const CityMap=(()=>{
   const turn=d=>{d=(d+Math.PI)%TAU;return (d<0?d+TAU:d)-Math.PI};
 
   /* ---- Where can you drive? --------------------------------------------------------------- */
-  // Distance to the nearest edge of the street, positive inside. Also tells which street this is
-  // and which way the edge pushes back.
-  const out={d:0,nx:0,nz:0,street:null,k:0};
+  // Distance to the nearest edge of the street, positive inside. Also tells which street this is, which way it runs (tx, tz)
+  // and which way the edge pushes back (nx, nz). broad: the square, where a car may go anywhere.
+  const out={d:0,nx:0,nz:0,tx:1,tz:0,broad:false,street:null,k:0};
   function edge(x,z,o=out){
     const r=hypot(x,z)||1e-6,ux=x/r,uz=z/r;
     let d=-1e9,nx=0,nz=0,street='ring',k=0;
@@ -41,6 +41,7 @@ const CityMap=(()=>{
       const m=min(LANE-abs(side),along-s.from,s.to-along);
       if(m>d){d=m;const e=side>0?-1:1;nx=-s.z*e;nz=s.x*e;street='spoke';k=s.j}
     }
+    const s=street==='ring'?null:spokes[k];o.tx=s?s.x:-uz;o.tz=s?s.z:ux;o.broad=!s&&k<0;
     o.d=d;o.nx=nx;o.nz=nz;o.street=street;o.k=k;return o;
   }
   // The street surface. Only bridges are higher than the rest.
@@ -74,7 +75,7 @@ const CityMap=(()=>{
     let last=null;
     for(let i=-1;i<5;i++){
       if(s.j%2&&i<1)continue;
-      const r=i<0?square.mid:rings[i].mid,[x,z]=at(r,s.t),n={id:nodes.length,ring:i,j:s.j,r,x,z,next:[]};
+      const r=i<0?square.mid:rings[i].mid,[x,z]=at(r,s.t),n={id:nodes.length,ring:i,j:s.j,r,x,z,next:[],cost:i<0?6:i>2?9:0};
       nodes.push(n);byRing[i+1].push(n);
       if(last){const d=r-last.r;last.next.push([n.id,d]);n.next.push([last.id,d])}
       last=n;
@@ -201,6 +202,50 @@ const CityMap=(()=>{
   }
   const find=kind=>houses.find(h=>h.kind===kind);
 
-  return {TAU,TOWER,SQUARE,HALF,LANE,rings,canals,blocks,square,spokes,nodes,parks,houses,shops,at,angle,turn,edge,height,open,locate,route,front,find,random};
+  /* ---- Where things happen -------------------------------------------------------------------- */
+  // Everyone starts in front of the building where they work. front: the wall behind them, f: where the car stands.
+  function base(hero){const h=find(['dokter','brandweer','politie'][hero]);return {f:front(h,hero===2?5:4.95),front:front(h)}}
+  // A place for an animal at the edge of a street, at a nice distance from where we are. tx, tz: the way the street runs.
+  function edgeOf(from,near,far,others=[]){
+    let best=null,least=1e9;
+    for(let q=0;q<70;q++){
+      const i=[0,0,1,1,1,2,2,3][floor(Math.random()*8)],g=rings[i],t=Math.random()*TAU,side=Math.random()<.5?-1:1,r=side<0?g.lo+.75:g.hi-.75;
+      if(spokes.some(s=>abs(turn(s.t-t))*r<9))continue;
+      const [x,z]=at(r,t),[gx,gz]=at(g.mid-side*.6,t);if(others.some(o=>hypot(o.x-x,o.z-z)<24)||hypot(from.x-x,from.z-z)<20)continue;
+      const l=route(from.x,from.z,-sin(from.turn||0),-cos(from.turn||0),gx,gz).length,off=l<near?near-l:l>far?l-far:0;
+      if(off<least){least=off;best={x,z,gx,gz,tx:cos(t),tz:sin(t),nx:-sin(t)*side,nz:cos(t)*side};if(!off)break}
+    }
+    return best;
+  }
+  const local=(f,x,y,z)=>[f.x+x*f.nz+z*f.nx,y,f.z-x*f.nx+z*f.nz];
+  // A house with enough windows upstairs, at a nice distance. Its neighbour helps when there are many flames. c: the fire engine.
+  function fire(c,count,burnt){
+    let best=null,least=1e9;const up=h=>h.windows.filter(w=>w[1]>3.2&&w[1]<10.2&&!(abs(w[0]-h.plate)<1.2&&w[1]<5.9));
+    for(let q=0;q<90;q++){
+      const h=houses[floor(Math.random()*houses.length)];if(h.kind!=='huis'||h.b===0&&h.side<0||h.b===2&&h.side>0||burnt.has(h.id))continue;
+      const next=[h.id+1,h.id-1].map(i=>houses[i]).find(o=>o&&o.b===h.b&&o.m===h.m&&o.side===h.side&&o.kind==='huis'),n=up(h).length+(count>4&&next?up(next).length:0);if(n<count||up(h).length<2)continue;
+      const f=front(h),g=rings[h.b===0?0:h.b===1?h.side<0?1:2:3],[x,z]=at(g.mid,h.t),l=route(c.x,c.z,-sin(c.turn),-cos(c.turn),x,z).length,off=l<70?70-l:l>150?l-150:0;if(hypot(c.x-x,c.z-z)<25)continue;
+      if(off<least){least=off;best={h,next:count>4?next:null,f,x,z};if(!off)break}
+    }
+    const {h,f}=best,windows=[h,best.next].filter(Boolean).flatMap(o=>{const g=front(o);return up(o).map(w=>local(g,w[0],w[1]+.05,.42))}),mean=local(f,0,6,0),away=p=>hypot(p[0]-mean[0],p[1]-mean[1],p[2]-mean[2]);
+    for(let i=windows.length-1;i>0;i--){const j=floor(Math.random()*(i+1));[windows[i],windows[j]]=[windows[j],windows[i]]}
+    // The ones closest together, so that they all fit on the screen.
+    return {id:h.id,f,x:best.x,z:best.z,out:4.9,high:h.H,door:[h.door?.[0]||0,0],spots:windows.sort((p,q)=>away(p)-away(q)).slice(0,count)};
+  }
+  // A thief starts at a crossing, not too far off.
+  function meet(c){let node=0,least=1e9;nodes.forEach((p,i)=>{const d=abs(hypot(p.x-c.x,p.z-c.z)-40)+Math.random()*8+(p.ring>3?20:0);if(d<least){least=d;node=i}});return node}
+  // How free is a place for the camera? Above 1 is fine, below 0 something is in the way. The other town can also look for a better place.
+  const view=([x,,z])=>min(edge(x,z).d+.4,open(x,z)-.5,1.3),eye=want=>want;
+  // Which way somebody can come walking, and from how far.
+  const come=(x,z,ux,uz)=>[ux,uz,7];
+  // The party: on the square, the camera hangs on the side (dx, dz) and sees the church.
+  const stage={x:0,z:17,dx:0,dz:1};
+
+  /* ---- More than one town ------------------------------------------------------------------- */
+  // The other files ask CityMap where everything is. use() puts another town in its place.
+  const amsterdam={name:'amsterdam',TAU,TOWER,SQUARE,HALF,LANE,rings,canals,blocks,square,spokes,nodes,parks,houses,shops,at,angle,turn,edge,height,open,locate,route,front,find,random,base,spot:edgeOf,fire,meet,view,eye,come,stage,step:.09};
+  const M={...amsterdam,plans:{amsterdam}};
+  M.use=name=>{const p=M.plans[name]||amsterdam;if(M.name===p.name)return;for(const k of Object.keys(M))if(k!=='plans'&&k!=='use')delete M[k];p.load?.();Object.assign(M,p);if(p.rider)M.rider=hero=>{p.rider(hero);M.nodes=p.nodes}};
+  return M;
 })();
 if(typeof module!=='undefined')module.exports=CityMap;

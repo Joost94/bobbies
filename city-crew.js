@@ -1,5 +1,5 @@
 'use strict';
-// Stadshelden, part 5. Everyone who moves: Arwen in her ambulance, River in his fire engine, Bobbie, the thieves, the animals,
+// Politie en boefje, part 5. Everyone who moves: Arwen in her ambulance, River in his fire engine, Bobbie, the thieves, the animals,
 // the flames and the people. Each make-function returns an object with a root to put in the scene and a function that moves it.
 const CityCrew=(()=>{
   const W=CityWorld,M=CityMap,{sin,cos,min,max,abs,hypot,atan2,sign,exp,PI,random}=Math,TAU=PI*2;
@@ -255,6 +255,7 @@ const CityCrew=(()=>{
   /* ---- Cyclists ---------------------------------------------------------------------------- */
   // They ride along the canals and make room for whoever is in a hurry.
   function cyclists(world){
+    if(!M.rings)return wanderers(world);
     const who=[['oma','fiets2',1,.4,1],['kind','fiets1',2,2.2,-1],['bakker','fiets2',3,3.6,1],['opa','fiets3',2,5.0,1],['kind','fiets3',1,3.4,-1],['oma','fiets1',4,1.3,1],['bakker','fiets3',0,2.6,-1]];
     const list=who.map(([name,bike,ring,t,way])=>{const v=person(name),b=solid(W.shape(bike),W.gl.paint);v.root.add(b);world.add(v.root);return {v,ring,t,way,off:0,rung:0,speed:2.6+random()*.8}});
     return {
@@ -272,6 +273,40 @@ const CityCrew=(()=>{
           const turn=-c.t+(c.way>0?-PI/2:PI/2);c.v.move({arms:near&&d<8?'wave':'bike',up:.34,back:.24},dt);
           // A wave with one hand; the legs keep turning.
           c.v.put(x,0,z,turn,1);
+        }
+        return ringing;
+      }
+    };
+  }
+  // On a map with real streets everyone has a way of their own, from one crossing to another. They come into sight at the end of a street,
+  // and whoever is far behind the hero starts again somewhere else.
+  function wanderers(world){
+    const who=[['oma','fiets2'],['kind','fiets1'],['bakker','fiets2'],['opa','fiets3'],['kind','fiets3'],['oma','fiets1']];
+    const list=who.map(([name,bike],i)=>{const v=person(name);v.root.add(solid(W.shape(bike),W.gl.paint));v.root.visible=false;world.add(v.root);return {v,path:null,s:0,off:0,turn:0,rung:0,rest:i*.7,speed:2.7+random()*.9}});
+    const begin=(c,me,first)=>{
+      const N=M.nodes,eye=W.camera,ax=-eye.matrixWorld.elements[8],az=-eye.matrixWorld.elements[10];
+      for(let q=0;q<24;q++){
+        const a=N[random()*N.length|0],dx=a.x-me.x,dz=a.z-me.z,d=hypot(dx,dz);if(a.off||d>(first?95:118)||d<(first?22:62)||!first&&dx*ax+dz*az>0&&d<85)continue;
+        const b=N[random()*N.length|0];if(b.off||hypot(b.x-a.x,b.z-a.z)<60||hypot(b.x-a.x,b.z-a.z)>260||hypot(b.x-me.x,b.z-me.z)>d+40)continue;
+        c.path=M.route(a.x,a.z,0,0,b.x,b.z);c.s=0;c.off=0;c.turn=NaN;return;
+      }
+    };
+    let late=0;
+    return {
+      list,
+      step(dt,me){
+        let ringing=null;late-=dt;
+        for(const c of list){
+          const p=c.path;
+          if(!p||c.s>p.length-3){c.v.root.visible=false;c.path=null;if(me&&(c.rest-=dt)<0&&late<0){begin(c,me,!c.seen);c.rest=.6;late=.12}continue}
+          c.s+=c.speed*dt;c.rung=max(0,c.rung-dt);const i=Math.min(p.length-2,c.s|0),f=c.s-i,[x0,z0]=p[i],[x1,z1]=p[i+1],dx=x1-x0,dz=z1-z0,l=hypot(dx,dz)||1;let x=x0+dx*f,z=z0+dz*f;
+          const d=me?hypot(x-me.x,z-me.z):99,near=d<10,room=M.edge(x,z).d;if(d>132){c.path=null;c.seen=true;c.v.root.visible=false;continue}
+          // On the right-hand side, and closer to the edge when the hero comes by.
+          const want=max(.1,near?room-.35:Math.min(room-.6,1.25));c.off+=(want-c.off)*Math.min(1,dt*(near?4.5:1.6));x-=dz/l*c.off;z+=dx/l*c.off;
+          const to=Math.atan2(-dx,-dz);c.turn=c.turn!==c.turn?to:c.turn+M.turn(to-c.turn)*Math.min(1,dt*7);
+          if(d<7&&!c.rung){c.rung=6;ringing=c}
+          c.seen=true;c.v.root.visible=d<120;if(!c.v.root.visible)continue;
+          c.v.move({arms:near&&d<8?'wave':'bike',up:.34,back:.24},dt);c.v.put(x,M.height(x,z),z,c.turn,1);
         }
         return ringing;
       }

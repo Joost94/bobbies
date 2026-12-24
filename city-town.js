@@ -1,5 +1,5 @@
 'use strict';
-// Stadshelden, part 2. Builds the town as plain lists of triangles: houses, quays, bridges and squares.
+// Politie en boefje, part 2. Builds the town as plain lists of triangles: houses, quays, bridges and squares.
 // Every house is made here from a few numbers in CityMap, so no two are the same and nothing has to be downloaded.
 const CityTown=(()=>{
   const M=CityMap,{TAU,HALF,rings,canals,blocks,spokes}=M,{sin,cos,sqrt,abs,min,max,PI}=Math;

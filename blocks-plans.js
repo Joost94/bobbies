@@ -1,5 +1,5 @@
 'use strict';
-// Bobbies Blokkenwereld, part 10: examples that are half built. The rest is up to the child: with the magic block, or in their own way.
+// Bouwen, part 10: examples that are half built. The rest is up to the child: with the magic block, or in their own way.
 // put(x,y,z,kind,{r:turn,t:paint,todo:still missing,whole:cells that belong to one piece}). The ground is at y 9, building starts at 10.
 const BlockPlans=(()=>{
   const T=BlockWorld.TOP,id=BlockWorld.id;

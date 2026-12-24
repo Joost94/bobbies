@@ -355,11 +355,13 @@ const Stickers=(()=>{
     for(const el of $('stamps').children)pressed(el,el.dataset.stamp===key);
     sync();
   }
+  // The title above the stickers. A long one gets smaller letters, so that it stays on one line.
+  function entitle(text){const t=$('albumTitle');t.textContent=text;t.classList.toggle('long',text.length>17)}
   function showPage(index){
     page=(index+book.pages.length)%book.pages.length;
     const group=book.pages[page];
     $('sheetsList').hidden=true;$('stamps').hidden=false;
-    $('albumTitle').textContent=group.title+' ▾';
+    entitle(group.title+' ▾');
     $('stamps').replaceChildren();
     for(const key of group.keys){
       const label=book.catalog.get(key).label;
@@ -413,7 +415,7 @@ const Stickers=(()=>{
       });
       $('albumTitle').onclick=()=>{
         $('sheetsList').hidden=!$('sheetsList').hidden;$('stamps').hidden=!$('sheetsList').hidden;
-        $('albumTitle').textContent=$('sheetsList').hidden?book.pages[page].title+' ▾':'Kies een vel ▴';
+        entitle($('sheetsList').hidden?book.pages[page].title+' ▾':'Kies een vel ▴');
       };
       $('prevSet').onclick=()=>showPage(page-1);$('nextSet').onclick=()=>showPage(page+1);
       $('stampTab').onclick=()=>setMode(false);$('brushTab').onclick=()=>setMode(true);

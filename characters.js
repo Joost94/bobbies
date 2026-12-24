@@ -92,12 +92,18 @@ function choiceArt(c,id){
     Sling.portrait(c,id);
   }else if(mode===7){
     Circuit.portrait(c,id);
+  }else if(mode===14){
+    Bike.portrait(c,id);
   }else if(mode===8){
     Dig.portrait(c,id);
   }else if(mode===11){
     Blocks.portrait(c,id);
   }else if(mode===10){
     City.portrait(c,id);
+  }else if(mode===13){
+    SlideGame.portrait(c,id);
+  }else if(mode===12){
+    Learn.portrait(c,id);
   }else{
     oval(c,240,290,207,207,band(c,0,74,0,502,['#1575de','#8ae7ff']),'white',11);
     c.save();c.clip();pilot(c,0,id,240,330,375,0);c.restore();

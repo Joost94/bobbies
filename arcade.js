@@ -116,8 +116,8 @@ function mapControls(){
     button(pack,i+'L','left',prefix+'Links');
     button(pack,i+'R','left',prefix+'Rechts','right');
     if(mode){
-      const [icon,action]={1:['shoot','Schiet'],2:['left','Spring'],3:['shield','Schild'],7:['brake','Rem']}[mode];
-      button(pack,i+'F',icon,prefix+action,mode===2?'fire jump':'fire');
+      const [icon,action]={1:['shoot','Schiet'],2:['left','Spring'],3:['shield','Schild'],7:['brake','Rem'],13:['bolt','Sneller'],14:['left','Spring']}[mode];
+      button(pack,i+'F',icon,prefix+action,mode===2||mode===14?'fire jump':'fire');
     }
     el.append(pack);
   }

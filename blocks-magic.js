@@ -1,5 +1,5 @@
 'use strict';
-// Bobbies Blokkenwereld, part 9: some combinations come to life. Everything that can be discovered is in the magic book.
+// Bouwen, part 9: some combinations come to life. Everything that can be discovered is in the magic book.
 const BlockMagic=(()=>{
   const {N,H,TOP,id,at,spot,inside,sides}=BlockWorld,S=BlockScene,B=BlockHerd,play=BlockSound.play,{random,min,max,sin,cos,PI,floor}=Math;
   // parts: what you need for it, as pictures. pile: they go on top of each other. how: the hint.

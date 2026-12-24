@@ -7,13 +7,16 @@
 <meta name="theme-color" content="#4fbaff">
 <title>De avonturen van Arwen &amp; River</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffcb18' stroke='%23e9800e' stroke-width='3' d='M32 3L41 22L62 25L47 40L51 61L32 51L13 61L17 40L2 25L23 22Z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=kerst34">
-<link rel="stylesheet" href="stickers.css?v=kerst34">
-<link rel="stylesheet" href="circuit.css?v=kerst34">
-<link rel="stylesheet" href="dig.css?v=kerst34">
-<link rel="stylesheet" href="dressup.css?v=kerst34">
-<link rel="stylesheet" href="blocks.css?v=kerst34">
-<link rel="stylesheet" href="city.css?v=kerst34">
+<link rel="stylesheet" href="style.css?v=kerst52">
+<link rel="stylesheet" href="stickers.css?v=kerst52">
+<link rel="stylesheet" href="circuit.css?v=kerst52">
+<link rel="stylesheet" href="dig.css?v=kerst52">
+<link rel="stylesheet" href="dressup.css?v=kerst52">
+<link rel="stylesheet" href="blocks.css?v=kerst52">
+<link rel="stylesheet" href="city.css?v=kerst52">
+<link rel="stylesheet" href="learn.css?v=kerst52">
+<link rel="stylesheet" href="slide.css?v=kerst52">
+<link rel="stylesheet" href="bike.css?v=kerst52">
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -70,7 +73,7 @@
 <div class="landscape"></div>
 <canvas id="world" aria-label="Ballonvliegen" hidden></canvas>
 <canvas id="circuit" role="img" aria-label="Autoracen" hidden></canvas>
-<canvas id="city" role="img" aria-label="Stadshelden" hidden></canvas>
+<canvas id="city" role="img" aria-label="Politie en boefje" hidden></canvas>
 <div id="magic" aria-hidden="true"></div>
 <section id="cover" class="screen" aria-label="Titel">
  <img id="scene" src="assets/cover.webp" alt="Arwen, River en Bobbie rennen door de bloementuin." fetchpriority="high">
@@ -86,13 +89,16 @@
   <button class="game live" data-game="0"><canvas width="500" height="452" id="thumb0"></canvas><span class="caption"><svg><use href="#play"/></svg>Ballonvliegen</span></button>
   <button class="game bubbles" data-game="1"><canvas width="500" height="452" id="thumb1"></canvas><span class="caption"><svg><use href="#play"/></svg>Bellenpret</span></button>
   <button class="game rescue" data-game="2"><canvas width="500" height="452" id="thumb2"></canvas><span class="caption"><svg><use href="#play"/></svg>Red de eenhoorn</span></button>
-  <button class="game space" data-game="3"><canvas width="500" height="452" id="thumb3"></canvas><span class="caption"><svg><use href="#play"/></svg>Ruimteredding</span></button>
+  <button class="game space" data-game="3"><canvas width="500" height="452" id="thumb3"></canvas><span class="caption"><svg><use href="#play"/></svg>Ruimtereis</span></button>
   <button class="game sling" data-game="6"><canvas width="500" height="452" id="thumb6"></canvas><span class="caption"><svg><use href="#play"/></svg>Katapult schieten</span></button>
   <button class="game race" data-game="7"><canvas width="500" height="452" id="thumb7"></canvas><span class="caption"><svg><use href="#play"/></svg>Autoracen</span></button>
   <button class="game dig" data-game="8"><canvas width="500" height="452" id="thumb8"></canvas><span class="caption"><svg><use href="#play"/></svg>Graven</span></button>
   <button class="game dress" data-go="dressup"><canvas width="500" height="452" id="thumbDressup"></canvas><span class="caption"><svg><use href="#play"/></svg>Bobbie versieren</span></button>
-  <button class="game blocks" data-game="11"><canvas width="500" height="452" id="thumb11"></canvas><span class="caption"><svg><use href="#play"/></svg>Blokkenwereld</span></button>
-  <button class="game town" data-game="10"><canvas width="500" height="452" id="thumb10"></canvas><span class="caption"><svg><use href="#play"/></svg>Stadshelden</span></button>
+  <button class="game blocks" data-game="11"><canvas width="500" height="452" id="thumb11"></canvas><span class="caption"><svg><use href="#play"/></svg>Bouwen</span></button>
+  <button class="game town" data-game="10"><canvas width="500" height="452" id="thumb10"></canvas><span class="caption"><svg><use href="#play"/></svg>Politie en boefje</span></button>
+  <button class="game learn" data-game="12"><canvas width="500" height="452" id="thumb12"></canvas><span class="caption"><svg><use href="#play"/></svg>Leren</span></button>
+  <button class="game slide" data-game="13"><canvas width="500" height="452" id="thumb13"></canvas><span class="caption"><svg><use href="#play"/></svg>Glijbaan</span></button>
+  <button class="game bike" data-game="14"><canvas width="500" height="452" id="thumb14"></canvas><span class="caption"><svg><use href="#play"/></svg>Fietsen</span></button>
   <button class="game craft" data-go="studio"><canvas width="500" height="452" id="thumbStudio"></canvas><span class="caption"><svg><use href="#play"/></svg>Stickers plakken</span></button>
  </div>
  <div class="shelfBar">
@@ -184,9 +190,11 @@
  <div class="paper board">
   <h2>Top 10</h2>
   <div id="charts" aria-label="Spel kiezen"></div>
-  <div id="courses" aria-label="Baan kiezen" hidden></div>
-  <ol id="ranks"></ol>
-  <p id="where"></p>
+  <div class="scores">
+   <div id="courses" aria-label="Baan kiezen" hidden></div>
+   <ol id="ranks"></ol>
+   <p id="where"></p>
+  </div>
   <button class="secondary" data-go="back"><svg><use href="#back"/></svg>Terug</button>
  </div>
 </section>
@@ -216,6 +224,12 @@
  <h2>Kies een baan</h2>
  <div id="worlds"></div>
  <div class="pits"><button id="assist" aria-pressed="true"><i></i><span>Stuurhulp aan</span></button><p id="courseNote" role="status"></p></div>
+</section>
+<section class="screen" id="stunts" aria-label="Kies een rit" hidden>
+ <div class="s-top"><button type="button" class="round" id="prevWorld" aria-label="Vorige wereld" title="Vorige wereld"><svg><use href="#left"/></svg></button><h2 id="worldName">Bloemenland</h2><button type="button" class="round" id="nextWorld" aria-label="Volgende wereld" title="Volgende wereld"><svg class="flip"><use href="#left"/></svg></button></div>
+ <div class="s-map" id="stuntMap"><canvas id="stuntArt"></canvas><div class="s-wait" aria-hidden="true"><i></i><i></i><i></i></div><div id="stuntCount" role="img"><svg viewBox="0 0 48 48"><path d="M24 3L30.5 17L45 18.5L34 28.5L37.5 43.5L24 35.5L10.5 43.5L14 28.5L3 18.5L17.5 17Z"/></svg><span></span></div><div id="stuntRides"></div><canvas id="stuntRider" width="320" height="300"></canvas></div>
+ <div class="s-bar"><div id="stuntTeam" role="group" aria-label="Wie rijdt er?"></div><div id="stuntWorlds" role="group" aria-label="Werelden"></div><button type="button" id="training" aria-pressed="true"><i></i><span>Zijwieltjes aan</span></button></div>
+ <p id="stuntNote" role="status"></p>
 </section>
 <section class="screen" id="run" hidden>
  <div id="hud" role="img" aria-label="Vijf hartjes">
@@ -253,6 +267,12 @@
   <div id="iris"></div>
   <div id="townLoad"><canvas id="townArt" width="520" height="400"></canvas><p id="townNote" role="status"></p><i></i></div>
  </div>
+ <div id="stuntHud">
+  <div class="s-dash"><div id="catch" role="img" aria-label="0 van de 3 sterren"><i></i><i></i><i></i></div><b id="stuntPoints">0</b><div id="way"><i id="wayDone"></i><div id="wayStars"></div><canvas id="wayMark" width="96" height="96"></canvas></div></div>
+  <div id="rideCard"><b id="rideNr">1</b><div><small id="rideWorld"></small><strong id="rideName"></strong></div></div>
+  <p id="hurray" aria-hidden="true"></p>
+  <div id="nudge" aria-hidden="true" hidden><svg><use href="#hand"/></svg><kbd>spatie</kbd></div>
+ </div>
  <div id="controls" class="touch"></div>
 </section>
 <section class="screen shade" id="rest" hidden>
@@ -261,6 +281,8 @@
   <button class="secondary digging" id="newGarden" type="button"><svg><use href="#clean"/></svg>Nieuwe tuin</button>
   <button class="secondary racing" data-go="run"><svg><use href="#again"/></svg>Opnieuw</button>
   <button class="secondary racing" data-go="tracks"><svg><use href="#left"/></svg>Banen</button>
+  <button class="secondary stunting" data-go="run"><svg><use href="#again"/></svg>Opnieuw</button>
+  <button class="secondary stunting" data-go="stunts"><svg><use href="#left"/></svg>Ritten</button>
   <button class="secondary building" data-go="lands"><svg><use href="#left"/></svg>Eilanden</button>
   <button class="secondary" data-go="heroes">Ander vriendje</button>
   <button class="secondary" data-go="games"><svg><use href="#home"/></svg>Spelletjes</button>
@@ -280,10 +302,12 @@
   <p id="saved" role="status"></p>
  </div>
  <div class="result actions">
+  <button type="button" class="main stunting" id="nextRide" hidden><svg><use href="#play"/></svg>Volgende rit</button>
   <button class="main racing" id="nextCourse" hidden><svg><use href="#play"/></svg>Volgende baan</button>
   <button class="main" data-go="run"><svg><use href="#again"/></svg>Nog eens</button>
   <button class="secondary" data-go="ranking"><svg><use href="#cup"/></svg>Top 10</button>
   <button class="secondary racing" data-go="tracks"><svg><use href="#left"/></svg>Banen</button>
+  <button class="secondary stunting" id="endRides" data-go="stunts"><svg><use href="#left"/></svg>Ritten</button>
   <button class="secondary" data-go="heroes">Ander vriendje</button>
   <button class="secondary" data-go="games"><svg><use href="#home"/></svg>Spelletjes</button>
  </div></div>
@@ -297,39 +321,52 @@
  <button class="round" id="hold" aria-label="Pauze" title="Pauze" data-go="rest" hidden><svg><use href="#pause"/></svg></button>
 </div>
 </main>
-<script src="music.js?v=kerst34"></script>
-<script src="game.js?v=kerst34"></script>
-<script src="arcade.js?v=kerst34"></script>
-<script src="characters.js?v=kerst34"></script>
-<script src="space.js?v=kerst34"></script>
-<script src="tumble.js?v=kerst34"></script>
-<script src="sling.js?v=kerst34"></script>
-<script src="dig-art.js?v=kerst34"></script>
-<script src="dig-ground.js?v=kerst34"></script>
-<script src="dig.js?v=kerst34"></script>
-<script src="album.js?v=kerst34"></script>
-<script src="stickers.js?v=kerst34"></script>
-<script src="bubbles.js?v=kerst34"></script>
-<script src="rescue.js?v=kerst34"></script>
-<script src="scores.js?v=kerst34"></script>
-<script src="circuit-tracks.js?v=kerst34"></script>
-<script src="circuit-drive.js?v=kerst34"></script>
-<script src="circuit-world.js?v=kerst34"></script>
-<script src="circuit.js?v=kerst34"></script>
-<script src="dressup.js?v=kerst34"></script>
-<script src="blocks-world.js?v=kerst34"></script>
-<script src="blocks-paint.js?v=kerst34"></script>
-<script src="blocks-mesh.js?v=kerst34"></script>
-<script src="blocks-scene.js?v=kerst34"></script>
-<script src="blocks-dog.js?v=kerst34"></script>
-<script src="blocks-life.js?v=kerst34"></script>
-<script src="blocks-walk.js?v=kerst34"></script>
-<script src="blocks-herd.js?v=kerst34"></script>
-<script src="blocks-sound.js?v=kerst34"></script>
-<script src="blocks-magic.js?v=kerst34"></script>
-<script src="blocks-plans.js?v=kerst34"></script>
-<script src="blocks-art.js?v=kerst34"></script>
-<script src="blocks.js?v=kerst34"></script>
-<script src="city.js?v=kerst34"></script>
-<script src="main.js?v=kerst34"></script>
+<script src="music.js?v=kerst52"></script>
+<script src="game.js?v=kerst52"></script>
+<script src="arcade.js?v=kerst52"></script>
+<script src="characters.js?v=kerst52"></script>
+<script src="space.js?v=kerst52"></script>
+<script src="tumble.js?v=kerst52"></script>
+<script src="sling.js?v=kerst52"></script>
+<script src="dig-art.js?v=kerst52"></script>
+<script src="dig-ground.js?v=kerst52"></script>
+<script src="dig.js?v=kerst52"></script>
+<script src="album.js?v=kerst52"></script>
+<script src="stickers.js?v=kerst52"></script>
+<script src="bubbles.js?v=kerst52"></script>
+<script src="rescue.js?v=kerst52"></script>
+<script src="scores.js?v=kerst52"></script>
+<script src="circuit-tracks.js?v=kerst52"></script>
+<script src="circuit-drive.js?v=kerst52"></script>
+<script src="circuit-world.js?v=kerst52"></script>
+<script src="circuit.js?v=kerst52"></script>
+<script src="dressup.js?v=kerst52"></script>
+<script src="blocks-world.js?v=kerst52"></script>
+<script src="blocks-paint.js?v=kerst52"></script>
+<script src="blocks-mesh.js?v=kerst52"></script>
+<script src="blocks-scene.js?v=kerst52"></script>
+<script src="blocks-dog.js?v=kerst52"></script>
+<script src="blocks-life.js?v=kerst52"></script>
+<script src="blocks-walk.js?v=kerst52"></script>
+<script src="blocks-herd.js?v=kerst52"></script>
+<script src="blocks-sound.js?v=kerst52"></script>
+<script src="blocks-magic.js?v=kerst52"></script>
+<script src="blocks-plans.js?v=kerst52"></script>
+<script src="blocks-art.js?v=kerst52"></script>
+<script src="blocks.js?v=kerst52"></script>
+<script src="city.js?v=kerst52"></script>
+<script src="learn-atlas.js?v=kerst52"></script>
+<script src="learn-questions.js?v=kerst52"></script>
+<script src="learn-voice.js?v=kerst52"></script>
+<script src="learn-quiz.js?v=kerst52"></script>
+<script src="learn-places.js?v=kerst52"></script>
+<script src="learn.js?v=kerst52"></script>
+<script src="slide-track.js?v=kerst52"></script>
+<script src="slide.js?v=kerst52"></script>
+<script src="bike-art.js?v=kerst52"></script>
+<script src="bike-ride.js?v=kerst52"></script>
+<script src="bike-levels.js?v=kerst52"></script>
+<script src="bike-view.js?v=kerst52"></script>
+<script src="bike.js?v=kerst52"></script>
+<script src="main.js?v=kerst52"></script>
 </body></html>

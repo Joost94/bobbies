@@ -1,5 +1,5 @@
 'use strict';
-// Bobbies Blokkenwereld, part 4: the stage. Renderer, light, sky, water falls, sparks, the camera and what is under a finger.
+// Bouwen, part 4: the stage. Renderer, light, sky, water falls, sparks, the camera and what is under a finger.
 const BlockScene=(()=>{
   const {N,H,CELLS,LOW,TOP,kinds,id,cube,compass,at,spot,inside}=BlockWorld,{tools}=BlockMesh;
   const MIDDLE=N/2,PART=8,SPLIT=16;

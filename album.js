@@ -68,7 +68,7 @@ function makeAlbum(){
   add('halo','Regenboogschild',c=>halo(c,0,0,99,1));
   add('shine','Fonkelster',c=>{sparkle(c,0,0,110,'#ffb300');sparkle(c,0,0,77,'#fff78c')});
 
-  page('Ruimteredding');
+  page('Ruimtereis');
   people('rocket','in de raket',(c,i)=>Space.ship(c,0,-4,1.35,i,.2,.4));
   for(const [i,name] of ['Konijn','Eekhoorn','Eenhoorn'].entries())
     add('pod'+i,name+' in de ruimte',c=>Space.pod(c,0,0,93,i,.9));
@@ -97,14 +97,23 @@ function makeAlbum(){
   page('Graven');
   Dig.stickers.forEach(([key,label,draw])=>add(key,label,draw));
 
-  page('Stadshelden');
+  page('Politie en boefje');
   City.stickers.forEach(([key,label,draw])=>add(key,label,draw));
+
+  page('Glijbaan');
+  SlideGame.stickers.forEach(([key,label,draw])=>add(key,label,draw));
 
   page('Bobbie versieren');
   Dressup.stickers.forEach(([key,label,draw])=>add(key,label,draw));
 
-  page('Blokkenwereld');
+  page('Bouwen');
   BlockArt.stickers.forEach(([key,label,draw])=>add(key,label,draw));
+
+  page('Leren');
+  Learn.stickers.forEach(([key,label,draw])=>add(key,label,draw));
+
+  page('Fietsen');
+  Bike.stickers.forEach(([key,label,draw])=>add(key,label,draw));
 
   page('Planeten');
   for(const [n,name] of ['Blauw','Roze','Oranje','Indigo','Rood','Groen'].entries()){

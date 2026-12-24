@@ -1,6 +1,6 @@
 'use strict';
 /* How Bobbie moves: he stands, walks, runs, leaps, sits, digs, begs and sleeps. This file only turns joints and draws nothing.
-   Based on the Bobbie of Stadshelden (city-dog.js), with his digging and sleeping added. */
+   Based on the Bobbie of Politie en boefje (city-dog.js), with his digging and sleeping added. */
 const BlockDog=(()=>{
   const {sin,cos,min,max,abs,PI,exp}=Math,TAU=PI*2;
   // The painted head sits on the head bone, and its jaw turns here.

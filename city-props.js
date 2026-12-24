@@ -1,5 +1,5 @@
 'use strict';
-// Stadshelden, part 4. What stands in the streets and floats in the canals: trees, lamps, bikes, stalls, boats, name boards
+// Politie en boefje, part 4. What stands in the streets and floats in the canals: trees, lamps, bikes, stalls, boats, name boards
 // and the people who live here. plan() only makes lists of places, so it also runs in Node.
 const CityProps=(()=>{
   const M=CityMap,{TAU,HALF,rings,canals,blocks,spokes}=M,{sin,cos,atan2,abs,min,max,hypot,floor,PI}=Math,WATER=-1.45;
@@ -177,6 +177,8 @@ const CityProps=(()=>{
       c.strokeStyle='#2a1f55';c.lineWidth=4;c.lineCap=c.lineJoin='round';draw(c);c.restore();
     });
   }
+  // The picture on the drawing card is given back when the town closes.
+  let paint=null;const close=()=>{paint?.map.dispose();paint?.dispose();paint=null};
   function boards(world){
     const W=CityWorld,T=CityTown,P=[],N=[],U=[],I=[],arm=new T.Mesh(600),names=Object.keys(words),icons=Object.keys(signs);
     // A rectangle with its middle at (x, y, z) that looks along (nx, nz).
@@ -192,8 +194,9 @@ const CityProps=(()=>{
       arm.frame(...put(x,0,0),f.nx,f.nz);arm.box(-.03,.03,y+.6,y+.68,0,1.5,T.INK,0,'flrtu');
     }
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(N),3));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(U),2));g.setIndex(I);g.computeBoundingSphere();
-    world.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:W.sheet(1024,1024,picture,false),alphaTest:.4})),new THREE.Mesh(W.geometry(arm.done()),W.gl.town));
+    paint=new THREE.MeshLambertMaterial({map:W.sheet(1024,1024,picture,false),alphaTest:.4});
+    world.add(new THREE.Mesh(g,paint),new THREE.Mesh(W.geometry(arm.done()),W.gl.town));
   }
-  return {plan,build,show,face,folk:()=>folk,matrix};
+  return {plan,build,show,face,folk:()=>folk,matrix,close};
 })();
 if(typeof module!=='undefined')module.exports=CityProps;

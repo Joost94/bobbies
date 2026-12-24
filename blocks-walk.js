@@ -1,5 +1,5 @@
 'use strict';
-// Bobbies Blokkenwereld, part 6: walking. How high the floor is, what is in the way, and how to get from here to there.
+// Bouwen, part 6: walking. How high the floor is, what is in the way, and how to get from here to there.
 // Nothing is drawn in this file, so it can be tested without a screen.
 const BlockWalk=(()=>{
   const {N,H,cube,compass,at,inside,roof}=BlockWorld,{floor,min,max,abs,hypot}=Math;

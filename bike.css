@@ -1,0 +1,116 @@
+/* Fietsen: the tile in the menu, the map with the rides, what lies over a ride, and the result. */
+.bike{background:linear-gradient(#5cc6ff,#d8f5b0);box-shadow:0 .7vmin 0 #5c1f9c,0 1.1vmin 1.7vmin #451a7a77}
+.bike .caption{background:linear-gradient(#b76cf5,#7a2fd0);text-shadow:0 .08em #4c1792}
+.game.bike .caption svg{filter:drop-shadow(0 2px 0 #4c1792)}
+#app:not([data-game="14"]) .stunting,[data-game="14"] :is(#rest,#end) [data-go="heroes"]{display:none}
+[data-game="14"] #status{display:none!important}
+[data-game="14"] #demo{border-radius:8%;overflow:hidden}
+
+/* The map: one world at a time, with a winding road past six rides. */
+#stunts{--tint:#3fa63a;--node:clamp(42px,min(14.5dvh,8.6vw),116px);flex-direction:column;gap:clamp(6px,1.7vmin,20px);
+ padding:max(var(--space),env(safe-area-inset-top)) max(2.4vw,env(safe-area-inset-left),env(safe-area-inset-right)) max(1.8vmin,env(safe-area-inset-bottom))}
+.s-top{flex:none;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vmin,26px);height:var(--round)}
+.s-top h2{font-size:min(6.6vmin,64px);line-height:var(--round);min-width:5.9em;white-space:nowrap}
+#stunts .s-top .round{flex:none;font-size:calc(var(--round)*.5);background:linear-gradient(#ffe44e,#ffab00 60%,#ff9302);--dark:#bf5704;box-shadow:inset 0 0 0 2px #f58b02,inset 0 5px 0 #fff387b0,inset 0 -4px 0 #ed6900,0 3px 0 var(--dark),0 6px 6px #71420766}
+#stunts .s-top .round svg{filter:drop-shadow(0 2px 0 #b65a00)}
+.s-map{position:relative;flex:1 1 0;min-height:0;width:min(100%,176dvh,1720px);overflow:hidden;border-radius:clamp(18px,4vmin,46px);border:clamp(3px,.62vmin,8px) solid #fffdf0;background:var(--tint);box-shadow:0 .7vmin 0 #1f5a94,0 1.2vmin 1.6vmin #0b3f6c66}
+#stuntArt{position:absolute;inset:0;width:100%;height:100%}
+.s-ride{position:absolute;width:var(--node);height:var(--node);translate:-50% -50%;border-radius:50%;color:#fff;font-size:calc(var(--node)*.5);line-height:1;font-weight:900;
+ border:calc(var(--node)*.052) solid #fffdf0;background:linear-gradient(#ffe44e,#ffb400 55%,#ff9302);box-shadow:inset 0 0 0 .05em #f58b02,inset 0 .1em 0 #fff387c0,inset 0 -.09em 0 #ed6900,0 .1em 0 #a34a00,0 .2em .22em #0006}
+@media(hover:hover){.s-ride:hover{translate:-50% calc(-50% - 3px)}}
+.s-ride:active{translate:-50% calc(-50% + 3px)}
+.s-ride b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;-webkit-text-stroke:.13em #b14a00;paint-order:stroke fill}
+.s-ride.done{background:linear-gradient(#8fe86a,#3fb53c 55%,#219a36);box-shadow:inset 0 0 0 .05em #2c9a2f,inset 0 .1em 0 #d8ffb8b0,inset 0 -.09em 0 #178030,0 .1em 0 #14602a,0 .2em .22em #0006}
+.s-ride.done b{-webkit-text-stroke-color:#176a26}
+.s-ride:disabled{cursor:default;background:linear-gradient(#e3e8f0,#a9b6c9 60%,#8a9ab2);box-shadow:inset 0 0 0 .05em #7f90ab,inset 0 .1em 0 #ffffffa0,0 .1em 0 #56667f,0 .2em .22em #0005}
+.s-ride:disabled svg{width:.86em;height:.86em;color:#fff;filter:drop-shadow(0 .05em 0 #56667f)}
+.s-ride.next:after{content:"";position:absolute;inset:-.2em;border-radius:50%;border:.09em solid #fff;box-shadow:0 0 .3em .05em #ffe45a;animation:s-ring 1.5s infinite ease-out;pointer-events:none}
+@keyframes s-ring{0%{scale:.9;opacity:0}30%{opacity:1}100%{scale:1.32;opacity:0}}
+.s-ride.busy{animation:s-busy .6s infinite alternate}@keyframes s-busy{to{filter:brightness(1.16) saturate(1.2);scale:.95}}
+.s-three{position:absolute;left:50%;top:calc(100% - .2em);translate:-50% 0;display:flex;gap:.02em}
+.s-three i,#catch i{flex:none;width:.68em;height:.68em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%233a4a78c4' stroke='%23fffdf0' stroke-width='6' stroke-linejoin='round' d='M32 5L41 23L60 26L46 39L50 58L32 49L14 58L18 39L4 26L23 23Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.s-three i:nth-child(2){translate:0 .14em}
+.s-three .on,#catch .on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23fffdf0' stroke='%23fffdf0' stroke-width='11' stroke-linejoin='round' d='M32 5L41 23L60 26L46 39L50 58L32 49L14 58L18 39L4 26L23 23Z'/%3E%3Cpath fill='%23ffcf22' stroke='%23e07a00' stroke-width='4.5' stroke-linejoin='round' d='M32 5L41 23L60 26L46 39L50 58L32 49L14 58L18 39L4 26L23 23Z'/%3E%3Cpath fill='%23fff3a6' d='M31 12L25 25L12 28Q24 24 31 12Z'/%3E%3C/svg%3E")}
+.s-crown{position:absolute;left:50%;top:-.62em;width:.98em;height:.7em;translate:-50% 0;z-index:1;filter:drop-shadow(0 .05em .03em #0005)}
+#stuntRider{position:absolute;width:calc(var(--node)*1.66);height:auto;translate:-50% calc(-100% - var(--node)*.36);transition:left .44s ease-in-out,top .44s ease-in-out;filter:drop-shadow(0 .3vmin .3vmin #0004)}
+#stuntRider.jump{transition:none}
+#stuntCount{position:absolute;left:clamp(8px,1.6vmin,20px);top:clamp(8px,1.6vmin,20px);display:flex;align-items:center;gap:.24em;padding:.12em .7em .16em .38em;border-radius:2em;background:#154c9cdf;border:.1em solid #fffdf6;color:#fff;font-size:clamp(14px,3vmin,34px);line-height:1.35;font-variant-numeric:tabular-nums;text-shadow:0 .08em #123979;pointer-events:none}
+#stuntCount svg{color:#ffd23f}
+.s-wait{position:absolute;left:50%;top:34%;translate:-50% -50%;display:none;gap:1.4vmin}
+.waiting .s-wait{display:flex}
+.s-wait i{width:3.6vmin;aspect-ratio:1;background:linear-gradient(#fff48b,#ffae00);clip-path:polygon(50% 0,64% 34%,100% 36%,72% 61%,81% 98%,50% 78%,19% 98%,28% 61%,0 36%,36% 34%);animation:shine .75s infinite alternate}
+.s-wait i:nth-child(2){animation-delay:.15s}.s-wait i:last-child{animation-delay:.3s}
+.s-bar{--mini:clamp(30px,8.4vmin,66px);flex:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(5px,1vmin,12px) clamp(12px,3.4vmin,46px);font-size:clamp(13px,2.5vmin,29px)}
+#stuntWorlds,#stuntTeam{display:flex;gap:clamp(4px,.8vmin,10px)}
+.s-bar canvas{width:100%;height:100%;border-radius:50%}
+#stuntWorlds button,#stuntTeam button{position:relative;flex:none;width:var(--mini);height:var(--mini);border-radius:50%;box-shadow:0 0 0 clamp(2px,.36vmin,4px) #fffdf0,0 .5vmin .5vmin #0b3f6c77}
+#stuntTeam button:not([aria-pressed=true]){filter:saturate(.45) brightness(1.02);opacity:.82}
+#stuntWorlds [aria-pressed=true],#stuntTeam [aria-pressed=true]{scale:1.13;box-shadow:0 0 0 clamp(2px,.36vmin,4px) #fffdf0,0 0 0 clamp(5px,.86vmin,9px) #ff9d14,0 .7vmin .6vmin #0b3f6c88}
+#stuntWorlds .full:after{content:"";position:absolute;right:-12%;top:-14%;width:46%;height:46%;background:linear-gradient(#ffe95a,#ffab00);clip-path:polygon(50% 0,64% 34%,100% 36%,72% 61%,81% 98%,50% 78%,19% 98%,28% 61%,0 36%,36% 34%)}
+#training{display:flex;align-items:center;gap:.5em;padding:.3em 1em .34em .4em;border-radius:3em;color:#13467c;background:#fffdf0;box-shadow:0 .16em 0 #1f5a94aa;white-space:nowrap}
+#training i{position:relative;flex:none;width:2.5em;height:1.4em;border-radius:1em;background:#9fb3cb;transition:background .2s}
+#training i:after{content:"";position:absolute;left:.15em;top:.15em;width:1.1em;height:1.1em;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:left .2s}
+#training[aria-pressed=true] i{background:#2fc45a}#training[aria-pressed=true] i:after{left:1.25em}
+#stuntNote{position:absolute;left:50%;bottom:24%;translate:-50% 0;z-index:3;color:#fff;background:#c21857;border-radius:1em;padding:.25em .9em;font-size:clamp(14px,2.7vmin,32px)}#stuntNote:empty{display:none}
+
+/* Over the ride: the stars, the points and how far it still is. */
+#stuntHud{position:absolute;inset:0;display:none;pointer-events:none;overflow:hidden;font-variant-numeric:tabular-nums}
+[data-game="14"] #stuntHud{display:block}#stuntHud p{margin:0}
+.s-dash{position:absolute;top:max(var(--space),env(safe-area-inset-top));left:max(var(--space),env(safe-area-inset-left));right:calc(var(--round)*4 + var(--space)*4.4);height:var(--round);display:flex;align-items:center;gap:clamp(8px,2vmin,28px);font-size:clamp(15px,3.7vmin,42px)}
+#catch{display:flex;align-items:center;flex:none;gap:.02em;font-size:calc(var(--round)*.98)}
+#catch i{width:.92em;height:.92em;filter:drop-shadow(0 .05em .04em #123a6a88)}
+#catch .on{animation:s-pop .6s ease-out}
+#catch .was{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffe9a8a8' stroke='%23fffdf0' stroke-width='6' stroke-linejoin='round' d='M32 5L41 23L60 26L46 39L50 58L32 49L14 58L18 39L4 26L23 23Z'/%3E%3C/svg%3E")}
+@keyframes s-pop{0%{scale:.2;rotate:-50deg}50%{scale:1.7;rotate:14deg}100%{scale:1}}
+#stuntPoints{flex:none;min-width:3em;text-align:center;background:#ffbb24;color:#743913;border:.11em solid #fffdf6;border-radius:3em;padding:.02em .5em .08em;line-height:1.4;box-shadow:0 .1em .24em #083d7c4a;text-shadow:0 1px #ffdb91}
+#way{position:relative;flex:1;max-width:min(40vw,680px);height:.62em;border-radius:1em;background:#fffdf0;border:.1em solid #fffdf0;box-shadow:0 .1em .24em #083d7c66,inset 0 0 0 1px #174f9c44;margin:0 1em}
+#way:before{content:"";position:absolute;inset:0;border-radius:inherit;background:#174f9c55}
+#way:after{content:"";position:absolute;right:-.62em;top:50%;width:.95em;height:.95em;translate:0 -50%;border:.09em solid #fff;border-radius:.2em;background:repeating-conic-gradient(#23264d 0 25%,#fff 0 50%) 50%/.44em .44em}
+#wayDone{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:linear-gradient(#ffe44e,#ff9d14)}
+#wayStars i{position:absolute;top:50%;width:.66em;height:.66em;translate:-50% -50%;background:#fff;clip-path:polygon(50% 0,64% 34%,100% 36%,72% 61%,81% 98%,50% 78%,19% 98%,28% 61%,0 36%,36% 34%)}
+#wayStars .on{background:#ff8a00}
+#wayMark{position:absolute;top:50%;left:0;width:1.7em;height:1.7em;translate:-50% -50%;filter:drop-shadow(0 2px 1px #123a6a77)}
+#hurray{position:absolute;left:50%;top:27%;translate:-50% -50%;opacity:0;white-space:nowrap;font-size:min(13.5vmin,11vw,132px);line-height:1;font-weight:900;color:#ff5aa0;-webkit-text-stroke:.17em #fffdf4;paint-order:stroke fill;filter:drop-shadow(0 .05em 0 #8a1f5c) drop-shadow(0 .08em .05em #4a103888)}
+#hurray.gold{color:#ffb800;filter:drop-shadow(0 .05em 0 #a04c00) drop-shadow(0 .08em .05em #4a1c0088)}
+#hurray.wide{font-size:min(11.5vmin,8.6vw,112px)}
+#hurray.show{animation:s-hurray 1.5s ease-out both}#hurray.wide.show{animation-duration:3.4s}
+@keyframes s-hurray{0%{opacity:0;scale:.3;rotate:-7deg}14%{opacity:1;scale:1.16;rotate:3deg}24%,76%{opacity:1;scale:1;rotate:0deg}100%{opacity:0;scale:1.06}}
+#rideCard{position:absolute;left:50%;top:32%;translate:-50% -50%;display:flex;align-items:center;gap:.55em;width:max-content;max-width:88vw;padding:.36em 1.3em .46em .5em;opacity:0;color:#13467c;font-size:clamp(18px,4.5vmin,54px);line-height:1.15;border-radius:1.5em;background:linear-gradient(#fffefa,#fff3cf);box-shadow:0 0 0 .08em #ffba26,0 0 0 .2em #fff,0 .32em 0 .08em #da810a,0 .52em .7em #00386755}
+#rideCard b{flex:none;width:1.95em;height:1.95em;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1em;background:linear-gradient(#ffe44e,#ffb400 55%,#ff9302);border:.1em solid #fffdf0;box-shadow:inset 0 0 0 .06em #f58b02,0 .09em 0 #a34a00;-webkit-text-stroke:.14em #b14a00;paint-order:stroke fill}
+#rideCard small,#rideCard strong{display:block}#rideCard small{font-size:.66em;color:#1f79d3}#rideCard strong{color:#ea2168;font-weight:900}
+#rideCard.show{animation:s-card 2.5s ease-out both}
+@keyframes s-card{0%{opacity:0;scale:.5}10%{opacity:1;scale:1.07}16%,84%{opacity:1;scale:1}100%{opacity:0;scale:.92;translate:-50% -80%}}
+#nudge{position:absolute;right:max(16vmin,14%);bottom:27%;display:flex;flex-direction:column;align-items:center;gap:.1em;font-size:clamp(17px,4vmin,46px);color:#fff;text-shadow:0 0 .3em #10356b,0 .08em .1em #10356b}
+#nudge svg{width:3.4em;height:3.4em;filter:drop-shadow(0 .1em .1em #0005);animation:s-tap .7s infinite ease-in-out}
+#nudge kbd{display:none;width:9em;height:2.3em;margin:0;animation:s-tap .7s infinite ease-in-out}
+@media(hover:hover) and (pointer:fine){#nudge svg{display:none}#nudge kbd{display:flex}}
+@keyframes s-tap{50%{translate:0 .5em;scale:.93}}
+[data-game="14"] .fire.call{animation:s-call .7s infinite ease-in-out;opacity:1}
+@keyframes s-call{50%{scale:1.14;filter:brightness(1.15)}}
+[data-game="14"] .pack .right{margin-left:0}
+
+/* The result: the way on is the largest button. */
+[data-game="14"] #end .actions .main:not([hidden])~.main{font-size:1.1em}
+[data-game="14"] #end .actions .secondary svg{color:#fff}[data-game="14"] #end .actions [data-go="ranking"] svg{color:#ffe640}
+
+@media(max-aspect-ratio:1/1){
+ #stunts{--node:clamp(46px,min(9.4dvh,15.5vw),108px);gap:1.5dvh}
+ .s-top{margin-top:calc(var(--round) + 1.6dvh);height:auto;gap:3vw}
+ .s-top h2{font-size:min(8.2vw,5.4dvh);line-height:1.25;min-width:6.1em}
+ .s-map{width:min(100%,70dvh)}
+ .s-bar{--mini:clamp(34px,min(11vw,6.2dvh),62px);width:min(100%,62dvh);font-size:clamp(13px,min(3.7vw,2.1dvh),27px)}
+ #stuntWorlds{order:3;display:grid;grid-template-columns:repeat(5,auto);gap:clamp(6px,1.1dvh,14px) clamp(12px,4.4vw,34px)}
+ .s-dash{right:max(var(--space),env(safe-area-inset-right));height:auto;flex-wrap:wrap;gap:clamp(12px,1.9dvh,24px) 0;font-size:clamp(15px,min(4.6vw,2.7dvh),36px)}
+ #catch{width:100%;height:var(--round);font-size:min(calc(var(--round)*.98),11.4vw)}
+ #stuntPoints{order:3}#way{order:2;max-width:none;flex:1 1 40%;margin:0 1.4em 0 .8em}
+ #hurray{top:31%}#rideCard{top:33%;font-size:clamp(17px,min(5.4vw,3.2dvh),44px)}
+}
+/* An upright phone keeps the stars and the round buttons in one row, down to 320 wide. */
+@media(max-aspect-ratio:1/1) and (max-width:380px){[data-game="14"][data-screen="run"]{--round:42px}}
+@media(max-height:540px) and (orientation:landscape){
+ #stunts{--node:clamp(38px,min(15.5dvh,8vw),80px);gap:1.8dvh;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ .s-top h2{font-size:8dvh}.s-map{width:min(100%,236dvh)}
+ .s-bar{--mini:clamp(26px,min(9.6dvh,4.9vw),46px);font-size:clamp(12px,min(3.7dvh,2.2vw),18px);flex-wrap:nowrap;gap:0 clamp(7px,1.9vw,34px)}
+ .s-dash{font-size:clamp(14px,5dvh,24px)}
+}
+@media(prefers-reduced-motion:reduce){#hurray.show,#rideCard.show{opacity:1}.s-ride.next:after{opacity:.8}}

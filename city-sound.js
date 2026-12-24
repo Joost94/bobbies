@@ -1,5 +1,5 @@
 'use strict';
-// Stadshelden, part 7. Every sound is calculated on the spot: animals, sirens, water, bells, children who cheer.
+// Politie en boefje, part 7. Every sound is calculated on the spot: animals, sirens, water, bells, children who cheer.
 // They go to the effects bus of music.js, so the button for sound effects works on all of them.
 // Only Bobbie's bark is a recording: the one that he also gives in the menu.
 const CitySound=(()=>{
@@ -94,6 +94,11 @@ const CitySound=(()=>{
         .flatMap(([k,g,s])=>[[k,g*.6,s],[k*1.0051,g*.4,s*.9]]),low={long:2.4,hz:392,tones},high={long:2.4,hz:493.9,tones};
       return [[0,low],[.948,high,.9],[1.9,low],[2.84,high,.9]];
     },
+    // The bell of a school, shaken by hand: many quick strokes that grow and fade.
+    school:()=>{
+      const ding={long:.62,hz:1318.5,tones:[[1,1,.55],[1.006,.5,.5],[2.02,.34,.34],[2.76,.42,.26],[3.9,.16,.17],[5.4,.22,.11]]};
+      return Array.from({length:22},(_,i)=>[.105*i+.012*luck(i+400),ding,(.45+.55*sin(PI*(i+1.5)/24))*(i%2?.74:1),i%2?.985:1]);
+    },
     // Ten children shout "Hoera!", all in their own voice, and some of them clap.
     children:()=>{
       const list=[],kids=[0,1,2,3,4,5].map(i=>{
@@ -152,11 +157,11 @@ const CitySound=(()=>{
   return {
     siren,water,
     // The longest ones are made while the loading picture is there.
-    prepare(hero){for(const name of ['children','church',...hero===0?Object.keys(pets):[],...hero<2?['toet'+hero+0,'toet'+hero+1]:[]])make(name)},
+    prepare(hero,bell='church'){for(const name of ['children',bell,...hero===0?Object.keys(pets):[],...hero<2?['toet'+hero+0,'toet'+hero+1]:[]])make(name)},
     pet:name=>play(name,pets[name]),
     bark:()=>Sound.voice(2),
     steam:()=>play('steam',.135),
-    church:()=>play('church',.19),
+    church:()=>play('church',.19),school:()=>play('school',.13),
     crowd:()=>play('children',.26),
     bell:()=>say([0,.21].flatMap(at=>[0,.045,.09].flatMap((k,i)=>[[2350,.042],[3140,.027],[4700,.012]].map(([f,vol])=>({at:at+k,d:.17,f:[[0,f],[1,f]],vol:vol*(1-i*.2),up:.003,down:.15}))))),
     rip:()=>say([{d:.24,vol:.13,down:.03,band:[[[0,1500],[1,3300]],1.6]},{at:.16,d:.42,f:[[0,1250],[1,420]],vol:.06,down:.12,wob:22,rate:13}]),

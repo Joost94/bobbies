@@ -1,9 +1,22 @@
-/* Stadshelden: tile, words on the screen, big buttons. */
+/* Politie en boefje: tile, words on the screen, big buttons. */
 #city{position:absolute;inset:0;width:100%;height:100%;background:#8fd4ff}
 .town{background:linear-gradient(#54bdff,#ffe1a6);box-shadow:0 .7vmin 0 #14607a,0 1.1vmin 1.7vmin #0b3f5a77}
 .town .caption{background:linear-gradient(#27c4c0,#0c8797);text-shadow:0 .08em #075a66}
 .game.town .caption svg{filter:drop-shadow(0 2px 0 #075a66)}
 [data-game="10"] #demo{border-radius:8%;overflow:hidden}
+#app:not([data-game="10"]) .touring{display:none}
+
+/* Which town: two large pictures with the own car in front of them. */
+#towns{flex-direction:column;gap:clamp(8px,2.4vmin,30px);padding:max(var(--space),env(safe-area-inset-top)) max(3vw,env(safe-area-inset-left),env(safe-area-inset-right)) max(2.4vmin,env(safe-area-inset-bottom))}
+#towns h2{font-size:min(7vmin,68px);line-height:var(--round)}
+#townCards{--card:min(43vw,82dvh,860px);display:flex;justify-content:center;gap:clamp(14px,3.4vmin,46px);width:100%}
+.t-card{position:relative;flex:none;width:var(--card);aspect-ratio:480/372;overflow:hidden;border-radius:clamp(20px,4.4vmin,54px);background:#46b8ff;color:#fff;font-size:clamp(20px,calc(var(--card)*.092),70px);line-height:1;box-shadow:0 .8vmin 0 #075a66,0 1.4vmin 2vmin #0b3f5a88}
+.t-card i{position:absolute;inset:0 0 19%;background:url(assets/kaarten.webp) 0 0/200% 100%}.t-card[data-town="weezenhof"] i{background-position:100% 0}
+.t-card canvas{position:absolute;right:0;bottom:15.5%;width:47%;height:auto}
+.t-card span{position:absolute;inset:auto 0 0;height:21%;display:flex;align-items:center;justify-content:center;font-weight:900;background:linear-gradient(#27c4c0,#0c8797);text-shadow:0 .08em #075a66}
+.t-card:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 clamp(4px,.75vmin,9px) #fffdf0}
+.t-card.last:after{box-shadow:inset 0 0 0 clamp(5px,.95vmin,11px) #ffc21a}
+#credits{margin:0;padding:.3em 1em;max-width:min(94vw,86em);font-size:clamp(9px,1.5vmin,15px);line-height:1.25;text-align:center;text-wrap:balance;color:#0d4a8f;background:#fffdf0e6;border-radius:1.1em}
 
 #town{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #town p{margin:0}
@@ -56,6 +69,7 @@
 @keyframes press{from{scale:1}to{scale:1.16}}
 #app:has(#town[data-phase="scene"]) .pack .round:not(.lit){opacity:.35}
 @media(max-aspect-ratio:1/1){
+ #towns{padding-top:calc(max(var(--space),env(safe-area-inset-top)) + clamp(40px,9vmin,96px))}#townCards{--card:min(84vw,43dvh,760px);flex-direction:column;align-items:center}#towns h2{font-size:min(7.4vw,5dvh)}
  .tour{font-size:clamp(15px,min(4.4vw,2.7dvh),36px);flex-wrap:nowrap}
  #quest{font-size:clamp(18px,min(5.6vw,3.6dvh),46px);width:max-content;white-space:normal;text-wrap:balance}
  #hooray{top:36%;font-size:min(14vw,120px)}#hooray.high{top:25%}#hooray.long{font-size:min(10.8vw,120px)}
@@ -71,6 +85,7 @@
  #quest{top:calc(max(var(--space),env(safe-area-inset-top)) + var(--round)*2 + 3.4vw)}
 }
 @media(max-height:540px) and (orientation:landscape){
+ #towns{gap:1.8vh}#towns h2{font-size:8.4vh;line-height:1.1}#townCards{--card:min(41vw,78dvh)}
  .tour{font-size:clamp(14px,5vh,26px)}#quest{font-size:clamp(17px,6vh,32px)}
  [data-game="10"] .touch .round:not(.fire){font-size:clamp(24px,8.6vh,42px)}[data-game="10"] .touch .fire{font-size:clamp(23px,8.2vh,40px)}
 }
