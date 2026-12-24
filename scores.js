@@ -55,7 +55,8 @@ const Scores=(()=>{
     $('best').textContent=write(table,list[0].points);
     $('holder').replaceChildren(...portraits(list[0]));$('holder').setAttribute('aria-label',who(list[0])||'Onbekend');
     $('height').textContent=detail;
-    $('stars').textContent=format(stars);
+    // A game without stars leaves them out of its result.
+    $('gold').hidden=$('stars').hidden=stars===undefined;$('stars').textContent=stars===undefined?'':format(stars);
     $('names').reset();$('names').hidden=!rank;
     $('nameLabel').textContent=duo?'Namen (mag ook leeg)':'Naam (mag ook leeg)';
     $('name1').placeholder=duo?'Speler 1':'Jouw naam';

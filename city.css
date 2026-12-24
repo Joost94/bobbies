@@ -16,7 +16,6 @@
 .t-card span{position:absolute;inset:auto 0 0;height:21%;display:flex;align-items:center;justify-content:center;font-weight:900;background:linear-gradient(#27c4c0,#0c8797);text-shadow:0 .08em #075a66}
 .t-card:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 clamp(4px,.75vmin,9px) #fffdf0}
 .t-card.last:after{box-shadow:inset 0 0 0 clamp(5px,.95vmin,11px) #ffc21a}
-#credits{margin:0;padding:.3em 1em;max-width:min(94vw,86em);font-size:clamp(9px,1.5vmin,15px);line-height:1.25;text-align:center;text-wrap:balance;color:#0d4a8f;background:#fffdf0e6;border-radius:1.1em}
 
 #town{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 #town p{margin:0}

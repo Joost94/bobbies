@@ -1,0 +1,13 @@
+Kaart van Weezenhof in "Politie en boefje": bronnen en licenties
+
+Straten en paden: (c) OpenStreetMap contributors (https://www.openstreetmap.org/copyright)
+en Overture Maps Foundation, Open Database License (ODbL) 1.0,
+https://opendatacommons.org/licenses/odbl/1-0/
+Het bestand weezenhof-data.js is hiervan gemaakt en valt zelf ook onder de ODbL.
+
+Gebouwen en daken: (c) Kadaster, 3D Basisvoorziening, CC BY 4.0, bewerkt.
+Gesloopte gebouwen: (c) 3DBAG by tudelft3d and 3DGI, CC BY 4.0, bewerkt.
+Kleuren en groen: (c) Beeldmateriaal Nederland, luchtfoto 2026, CC BY 4.0, bewerkt.
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+Basiskaart BGT, hoogtes AHN4 en perceelgrenzen: CC0, zonder voorwaarden.

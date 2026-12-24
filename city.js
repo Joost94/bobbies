@@ -34,8 +34,7 @@ const City=(()=>{
   /* ---- Where to go ----------------------------------------------------------------------------- */
   // Two towns to choose from: the round one with its canals, and a real neighbourhood. "Nog eens" stays in the same one.
   const towns=[['amsterdam','Amsterdam'],['weezenhof','Weezenhof']];
-  $('tracks').insertAdjacentHTML('afterend',`<section class="screen" id="towns" aria-label="Waar gaan we heen?" hidden><h2>Waar gaan we heen?</h2><div id="townCards">${towns.map(([id,name])=>`<button type="button" class="t-card" data-town="${id}"><i></i><canvas width="420" height="300"></canvas><span>${name}</span></button>`).join('')}</div>
-   <p id="credits">Kaart van Weezenhof naar gegevens van ©&nbsp;OpenStreetMap contributors (openstreetmap.org/copyright), Overture Maps Foundation · ©&nbsp;Kadaster (3D&nbsp;Basisvoorziening), ©&nbsp;3DBAG by tudelft3d and 3DGI, ©&nbsp;Beeldmateriaal Nederland (luchtfoto 2026): alle drie CC&nbsp;BY&nbsp;4.0, bewerkt</p></section>`);
+  $('tracks').insertAdjacentHTML('afterend',`<section class="screen" id="towns" aria-label="Waar gaan we heen?" hidden><h2>Waar gaan we heen?</h2><div id="townCards">${towns.map(([id,name])=>`<button type="button" class="t-card" data-town="${id}"><i></i><canvas width="420" height="300"></canvas><span>${name}</span></button>`).join('')}</div></section>`);
   // The way back to this choice, on the pause page and after a round.
   for(const page of ['rest','end'])$(page).querySelector('[data-go="heroes"]').insertAdjacentHTML('beforebegin','<button class="secondary touring" data-go="towns"><svg><use href="#left"/></svg>Kaarten</button>');
   function list(){

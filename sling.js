@@ -431,7 +431,7 @@ const Sling=(()=>{
     const from=a.x+clamp(a.wide*.2,205,275),to=a.wide-34,top=Math.min(840,(arcade.floor-headroom())*a.wide/arcade.w);
     Object.assign(a,{turn:'aim',hop:1,clear:0,intro:1.5,help:false,shake:0,idle:0,wobble:0,theme:Math.floor((n-1)/3)%3,
       clouds:0,cheered:0,combo:0,hero:null,drag:null,key:null,pull:[0,0],
-      balloons:[],treats:[],happy:[],caps:[],trail:[],old:[],tips:[],tall:330,
+      balloons:[],happy:[],caps:[],trail:[],old:[],tips:[],tall:330,
       force:Math.max(1150,Math.sqrt(2*G*(top+70)))});  // a full pull reaches every corner
     Tumble.add(world,{x:a.wide/2,y:300,pts:Tumble.box(9000,600),fixed:true,grip:.8,kind:'gras'});
     const slots=places(from,to,top),used=new Set(),hats=n>8?Math.min(.5,(n-7)*.06):0;
@@ -456,15 +456,6 @@ const Sling=(()=>{
       if(!free(x,y,100)||a.balloons.some(b=>Math.hypot(b.x-x,b.y0-y)<150))continue;
       a.balloons.push({x,y,x0:x,y0:y,sway:clamp((n-9)*8,0,60),n:Math.floor(rnd()*7),phase:rnd(0,TAU)});a.clouds++;i--;a.tall=Math.max(a.tall,95-y);
     }
-    // Stars show a good way to one of the clouds. Later on they are a detour for fans.
-    const goals=[...world.bodies.filter(b=>b.kind==='wolk'),...a.balloons];
-    for(let tries=0;tries<24&&!a.treats.length;tries++){
-      const goal=pick(goals),[vx,vy]=aimAt(goal.x,goal.y,n<4?.9-tries*.03:rnd(.35,1.15));
-      const arc=(n<4?[.34,.52,.7]:[.4,.6]).map(f=>{
-        const s=f*(goal.x-a.x)/vx;return {x:a.x+vx*s,y:-TIP+vy*s+G*s*s/2};
-      });
-      if(arc.every(({x,y})=>y<-60&&y>35-top&&free(x,y,46)))a.treats=arc;
-    }
     a.shots=a.quiver=clamp(Math.round(a.clouds*Math.max(.4,.68-.011*n))+1,n<7?4:3,5);
     a.tall=Math.min(a.tall,Math.max(top,330));a.see=n<4?1:clamp(1.02-.05*n,.45,.85);
     Tumble.sleep(world);fit();livesUI(a);scoreUI(a);
@@ -485,7 +476,7 @@ const Sling=(()=>{
   /* ---------- playing ---------- */
   function start(){
     fitArcade();
-    a={level:1,clock:0,power:0,spin:0,step:0,lives:5,points:0,stars:0,tricks:0,combo:0,bits:[],over:0,ready:false,seed:Math.floor(Math.random()*2**31)};
+    a={level:1,clock:0,power:0,spin:0,step:0,lives:5,points:0,tricks:0,combo:0,bits:[],over:0,ready:false,seed:Math.floor(Math.random()*2**31)};
     build();
     // Calculate the recording now, so the first launch does not have to wait for it.
     hush();if(Sound.effects)tape(Sound.effects.audio);
@@ -784,9 +775,6 @@ const Sling=(()=>{
       const aim=Math.atan2(b.vy,b.vx)*[.62,.85,.16][chosen];
       a.angle=mix(a.angle,aim,1-Math.exp(-dt*12));
     }
-    for(const s of a.treats)if(!s.taken&&Math.hypot(s.x-b.x,s.y-b.y)<R+30){
-      s.taken=true;a.stars++;a.points+=25;scoreUI(a);Sound.fx('star');fireworks(a,s.x,s.y,9);
-    }
     for(const o of a.balloons)if(Math.min(Math.hypot(o.x-b.x,o.y+BASKET-b.y),Math.hypot(o.x-b.x,o.y-b.y))<R+28)pop(o);
     const slow=Math.hypot(b.vx,b.vy)<38;
     a.still=b.bumped&&slow?a.still+dt:0;
@@ -873,7 +861,6 @@ const Sling=(()=>{
       sprite(c,a.theme===0?'turf':'cloud',b.x,b.y+(a.theme===0?6:4),b.size.w+26,a.theme===0?66:60);
     }
     for(const [x,y] of a.old)oval(c,x,y,4,4,'#ffffffaa','#3f7fc455',1.5);
-    for(const s of a.treats)if(!s.taken)star(c,s.x,s.y+3*Math.sin(t*3+s.x),44,.2*Math.sin(t*2.4+s.x));
     for(const b of a.balloons){balloon(c,b.x,b.y,b.n,t);face(c,b.x,b.y+BASKET,CLOUD-2,b,t)}
     if(a.hero)ribbon(c,a.trail.slice(-34).concat(a.hero.bumped?[]:[[a.hero.x,a.hero.y]]),chosen,t);
     const p=pouch(),aiming=a.turn==='aim'&&(a.drag||a.key)&&p.power>=.13;
@@ -949,14 +936,13 @@ const Sling=(()=>{
     c.save();c.translate(96,392);c.scale(1.35,1.35);forkBack(c);bandage(c,-25,-TIP+7,30,-TIP+22,paints[1],9);forkFront(c);c.restore();
     c.save();c.globalAlpha=.9;for(let i=0;i<5;i++)puff(c,120+i*24,246-i*17,46-i*3,.9);c.restore();
     stack(c,410,386,1.05,1.2);flyer(c,1,268,152,.66,.42,{angle:-.22,power:1});
-    star(c,428,86,58,.2);sparkle(c,60,92,20);sparkle(c,352,266,16);
+    sparkle(c,60,92,20);sparkle(c,352,266,16);
   }
   function portrait(c,id){
     oval(c,240,290,207,207,band(c,0,74,0,502,['#2f9dfb','#c6f1ff']),'white',11);
     c.save();c.beginPath();c.arc(240,290,202,0,TAU);c.clip();
     puff(c,90,420,250,.9);puff(c,400,440,270,.9);puff(c,390,150,150,.7);c.restore();
     flyer(c,id,[226,232,246][id],[318,300,306][id],[.98,.98,.92][id],[.3,.42,.36][id],{angle:[-.1,-.13,0][id],power:1,spin:STILL[id]});
-    star(c,92,170,58,-.3);star(c,402,478,66,.2);
   }
   function preview(c,t){
     // One turn in 3.4 seconds. Time zero shows the hero pulled back and ready.
@@ -988,7 +974,7 @@ const Sling=(()=>{
   }
   function prize(c){
     cloud(c,322,74,34,1,{mood:0});cloud(c,56,92,26,2,{mood:0});
-    flyer(c,chosen,[186,186,196][chosen],[168,164,158][chosen],[.68,.7,.6][chosen],.42,{power:1,spin:STILL[chosen]});star(c,330,226,56,.2);
+    flyer(c,chosen,[186,186,196][chosen],[168,164,158][chosen],[.68,.7,.6][chosen],.42,{power:1,spin:STILL[chosen]});
   }
   // The sticker book draws in a square of 256 around the middle.
   const toy=(c,kind,name,w,h,k,look,x=0,y=0)=>{
@@ -1006,5 +992,5 @@ const Sling=(()=>{
     ['gift','Verrassing',c=>toy(c,'doos','hout',S,S,4,0,0,16)]
   ];
   return {buttons:false,start,resize,update,draw,tile,preview,guide,prize,portrait,stickers,
-    result:()=>({points:a.points,stars:a.stars,detail:'Level '+a.level})};
+    result:()=>({points:a.points,detail:'Level '+a.level})};
 })();

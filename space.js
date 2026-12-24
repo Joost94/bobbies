@@ -167,7 +167,7 @@ const Space=(()=>{
   }
   function start(){
     fitArcade();
-    a={x:0,v:0,clock:0,trip:0,hue:hazes[0],haze:0,timer:.28,row:0,turn:0,lives:5,points:0,stars:0,saved:0,
+    a={x:0,v:0,clock:0,trip:0,hue:hazes[0],haze:0,timer:.28,row:0,turn:0,lives:5,points:0,saved:0,
       level:1,pace:pace(1),known:hazards.slice(0,4),fresh:null,bits:[],objects:[],
       shield:0,charge:0,recharge:1,safe:1,joy:0,cheer:0,ending:0};
     status();Sound.fx('launch');actionReady(1);
@@ -189,9 +189,6 @@ const Space=(()=>{
       add('pod',here);
     }
     const way=a.route[slot],last=a.way;a.way=way;
-    // Stars show the way. Early on, one star points straight at the next animal.
-    if(slot&&a.level>3)add('star',way);
-    else if(slot===1)add('star',a.next);
     const open=[way];
     if(Math.random()>=narrow)open.push(a.route[0],a.next);
     let free=lanes.filter(x=>!open.includes(x));
@@ -244,17 +241,17 @@ const Space=(()=>{
         o.kind==='comet'?.07*(1-2*o.y):o.kind==='spikes'?.125*Math.sin(7*o.y+o.spin):0;
       o.x=clamp(o.lane+wiggle,-.5,.5);
       const d=Math.hypot((o.x-a.x)*span(),(o.at-1)*height());
-      if(d>(danger?(a.shield?92:reach[o.kind]):o.kind==='pod'?116:72))continue;
+      if(d>(danger?(a.shield?92:reach[o.kind]):116))continue;
       if(danger){
         if(a.shield){a.points+=20;Sound.fx('pop',2)}
         else if(!a.safe){a.lives--;a.safe=a.pace.mercy;Sound.fx('impact')}
         if(!a.lives)a.ending=.92;
-      }else if(o.kind==='pod'){
+      }else{
         a.saved++;a.points+=100+20*a.level;a.joy=.78;
         a.safe=Math.max(a.safe,a.pace.safe);
         Sound.fx('rescue');
         if(a.saved%3===0)levelUp();
-      }else{a.stars++;a.points+=15;Sound.fx('star')}
+      }
       o.gone=true;fireworks(a,screenX(o.x),o.at*height(),o.kind==='pod'?36:14);
       status();if(a.ending)break;
     }
@@ -267,7 +264,6 @@ const Space=(()=>{
     for(const o of a.objects){
       const u=screenX(o.x),v=o.at*y;
       if(hazards.includes(o.kind))obstacle(c,o.kind,u,v,t+o.spin);
-      if(o.kind==='star')star(c,u,v,49,Math.sin(t)*.18);
       if(o.kind==='pod'){
         if(Math.hypot(u-x,v-y)<185){
           c.save();c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle='#fffa9b';c.lineWidth=7;
@@ -286,7 +282,7 @@ const Space=(()=>{
   }
   function tile(c){
     sky(c,500,452,2);rock(c,417,284,49,.35);pod(c,103,114,76,0,1);
-    ship(c,259,243,2.58,1,1,.76);star(c,406,93,67);
+    ship(c,259,243,2.58,1,1,.76);
   }
   function preview(c,t){
     sky(c,400,540,t);
@@ -302,5 +298,5 @@ const Space=(()=>{
   }
   return {start,resize:fitArcade,draw,update,tile,preview,guide,ship,pod,obstacle,hazards,
     prize:c=>ship(c,190,154,1.85,chosen,1,.6),
-    result:()=>({points:a.points,stars:a.stars,detail:a.saved+(a.saved===1?' dier gered':' dieren gered')})};
+    result:()=>({points:a.points,detail:a.saved+(a.saved===1?' dier gered':' dieren gered')})};
 })();
